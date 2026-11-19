@@ -54,10 +54,10 @@ public class LimeLight extends Subsystem {
     }
 
     public Pose getVisionPose() {
-        double x = botpose.getPosition().x * 39.3701;
-        double y = botpose.getPosition().y * 39.3701;
+        double x = 70.75 - botpose.getPosition().y * 39.3701;
+        double y = 70.75 - botpose.getPosition().x * 39.3701;
         double heading_deg = botpose.getOrientation().getYaw();
-        double heading_rad = Math.toRadians(heading_deg);
+        double heading_rad = Math.toRadians(heading_deg + 180.0);
         return new Pose(x, y, heading_rad);
     }
 
