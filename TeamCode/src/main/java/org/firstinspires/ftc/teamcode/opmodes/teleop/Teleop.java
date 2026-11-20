@@ -5,6 +5,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
@@ -21,6 +22,8 @@ public class Teleop extends LinearOpMode {
         robot.usePreviousOpModePose();
         robot.turret.enable().schedule();
 //        robot.drivetrain.setPose();
+
+        Gamepad gamepad = gamepad1;
 
         while (opModeIsActive()) {
             // Update subsystems and log to driver station

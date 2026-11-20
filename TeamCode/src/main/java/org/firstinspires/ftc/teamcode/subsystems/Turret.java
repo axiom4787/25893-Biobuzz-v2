@@ -148,6 +148,7 @@ public class Turret extends Subsystem {
         r.telemetry.addLine("Turret:");
         r.telemetry.addData("- Angle", "Actual=%3.2f°, Target=%3.2f°, Error=%3.2f°", actualAngleDeg, targetAngleDeg, angleErrorDeg);
         r.telemetry.addData("- Turret power", turret.getPower());
+        r.telemetry.addData("- Current position (ticks)", turret.getCurrentPosition());
         r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
         r.telemetry.addData("- Is enabled", isEnabled() ? "Yes" : "No");
     }
