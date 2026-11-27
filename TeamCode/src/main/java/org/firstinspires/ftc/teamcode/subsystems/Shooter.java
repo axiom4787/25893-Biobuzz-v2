@@ -34,13 +34,23 @@ public class Shooter extends Subsystem {
     private static final double DEFAULT_VOLTAGE = 12.5;
     private boolean voltageSensorInitialized = false;
 
+    private enum State {
+        AUTO_VELOCITY_REGRESSION,
+        AUTO_VELOCITY_SOTM,
+        FIXED_VELOCITY,
+        DISABLED,
+        TUNING,
+    }
+    private State state;
+
     public Shooter(Robot r) {
         super(r);
 
         shooter = new CachingDcMotorEx(r.hardwareMap.get(DcMotorEx.class, "shooter"));
-        shooter.setDirection(DcMotorSimple.Direction.FORWARD); // TODO: Verify direction
+        shooter.setDirection(DcMotorSimple.Direction.FORWARD);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
+        state = State.AUTO_VELOCITY_REGRESSION;
         initVoltageSensor(); // TODO: move this call to optimal location in robot init
     }
 
@@ -76,11 +86,9 @@ public class Shooter extends Subsystem {
         return targetVelocity - getActualVelocity();
     }
 
-    @Override
-    public void periodic() {
+    private double getVelocityForDistance(double dist) {
         double slope = (1160 - 1040.0) / (60 - 35);
         double t = 0;
-        double dist = r.drivetrain.getDistanceToGoal();
         if (dist <= 35) {
             t = 1040;
         } else if (dist >= 60) {
@@ -88,47 +96,56 @@ public class Shooter extends Subsystem {
         } else {
             t = slope * (dist - 35) + 1040;
         }
-        targetVelocity = t;
 
-        if (!active) {
-            shooter.setPower(0);
-        } else {
-//            if (r.gamepad.dpadUpWasPressed()) {
-//                targetVelocity += 20;
-//            } else if (r.gamepad.dpadDownWasPressed()) {
-//                targetVelocity -= 20;
-//            } else if (r.gamepad.dpadLeftWasPressed()) {
-//                targetVelocity -= 200;
-//            } else if (r.gamepad.dpadRightWasPressed()) {
-//                targetVelocity += 200;
-//            } else if (r.gamepad.y) {
-//                targetVelocity = 0;
-//            }
+        return t;
+    }
 
-//            targetVelocity = r.sotm.getFlywheelTPS();
-//            targetVelocity = 1120;
-
-            double velocityError = getVelocityError();
-            double power = velocityController.calculate(targetVelocity, velocityError);
-
-            double currentVoltage = DEFAULT_VOLTAGE;
-            if (voltageSensorInitialized) {
-                try {
-                    double sensorVoltage = voltageSensor.getVoltage();
-                    if (sensorVoltage > 0)
-                        currentVoltage = sensorVoltage;
-                } catch (Exception ignored) {}
-            }
-
-            power = power * (VOLTAGE_WHEN_TUNED / currentVoltage);
-
-            if (targetVelocity == 0) {
+    @Override
+    public void periodic() {
+        switch (state) {
+            case DISABLED:
                 shooter.setPower(0);
-            } else {
-                shooter.setPower(power);
-            }
-
+                return;
+            case FIXED_VELOCITY:
+                targetVelocity = 1040;
+                break;
+            case AUTO_VELOCITY_REGRESSION:
+                double dist = r.drivetrain.getDistanceToGoal();
+                targetVelocity = getVelocityForDistance(dist);
+                break;
+            case AUTO_VELOCITY_SOTM:
+                targetVelocity = r.sotm.getFlywheelTPS();
+                break;
+            case TUNING:
+                if (r.gamepad.dpadUpWasPressed()) {
+                    targetVelocity += 20;
+                } else if (r.gamepad.dpadDownWasPressed()) {
+                    targetVelocity -= 20;
+                } else if (r.gamepad.dpadLeftWasPressed()) {
+                    targetVelocity -= 200;
+                } else if (r.gamepad.dpadRightWasPressed()) {
+                    targetVelocity += 200;
+                } else if (r.gamepad.y) {
+                    targetVelocity = 0;
+                }
+                break;
         }
+
+        double velocityError = getVelocityError();
+        double power = velocityController.calculate(targetVelocity, velocityError);
+
+        double currentVoltage = DEFAULT_VOLTAGE;
+        if (voltageSensorInitialized) {
+            try {
+                double sensorVoltage = voltageSensor.getVoltage();
+                if (sensorVoltage > 0)
+                    currentVoltage = sensorVoltage;
+            } catch (Exception ignored) {}
+        }
+
+        power = power * (VOLTAGE_WHEN_TUNED / currentVoltage);
+
+        shooter.setPower(power > 0 ? power : 0);
     }
 
     @SuppressLint("DefaultLocale")
