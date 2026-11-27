@@ -4,8 +4,10 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
-import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+//import com.acmerobotics.dashboard.FtcDashboard;
+//import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.Scheduler;
@@ -31,6 +33,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.Constants;
 
 import java.util.List;
@@ -40,10 +43,11 @@ import java.util.List;
 public class Robot {
     public static final Pose RELOCALIZATION_PARK_CORNER = new Pose(8,141.5-8,0);
     public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
+    public static Alliance alliance = Alliance.RED;
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
-    public final Telemetry telemetry;
+    public final TelemetryManager telemetry;
     public final Gamepad gamepad;
 
     private final List<LynxModule> allHubs;
@@ -64,7 +68,7 @@ public class Robot {
 
     public Robot(OpMode o) {
         this.o = o;
-        telemetry = new MultipleTelemetry(o.telemetry, FtcDashboard.getInstance().getTelemetry());
+        telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
@@ -130,7 +134,7 @@ public class Robot {
         limeLight.debug();
 
         telemetry.addData("Misc - Last loop time (ms)", lastLoopTime);
-        telemetry.update();
+        telemetry.update(o.telemetry);
     }
 
 
