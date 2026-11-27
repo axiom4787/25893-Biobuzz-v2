@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 
+import android.annotation.SuppressLint;
+
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -129,11 +131,12 @@ public class Shooter extends Subsystem {
         }
     }
 
+    @SuppressLint("DefaultLocale")
     @Override
     public void debug() {
         r.telemetry.addLine("Shooter");
-        r.telemetry.addData("- Actual Velocity", "%4f", getActualVelocity());
-        r.telemetry.addData("- Target Velocity", "%4f", targetVelocity);
-        r.telemetry.addData("- Velocity Error", "%4f", getVelocityError());
+        r.telemetry.addData("- Actual Velocity", String.format("%4f", getActualVelocity()));
+        r.telemetry.addData("- Target Velocity", String.format("%4f", targetVelocity));
+        r.telemetry.addData("- Velocity Error", String.format("%4f", getVelocityError()));
     }
 }

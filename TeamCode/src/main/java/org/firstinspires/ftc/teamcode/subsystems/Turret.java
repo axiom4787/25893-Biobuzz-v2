@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
+import android.annotation.SuppressLint;
+
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.ivy.Command;
@@ -139,6 +141,7 @@ public class Turret extends Subsystem {
         }
     }
 
+    @SuppressLint("DefaultLocale")
     @Override
     public void debug() {
         double targetAngleDeg = Math.toDegrees(clippedTargetAngleRadians);
@@ -146,7 +149,7 @@ public class Turret extends Subsystem {
         double angleErrorDeg = Math.toDegrees(getErrorRadians());
 
         r.telemetry.addLine("Turret:");
-        r.telemetry.addData("- Angle", "Actual=%3.2f°, Target=%3.2f°, Error=%3.2f°", actualAngleDeg, targetAngleDeg, angleErrorDeg);
+        r.telemetry.addData("- Angle", String.format("Actual=%3.2f°, Target=%3.2f°, Error=%3.2f°", actualAngleDeg, targetAngleDeg, angleErrorDeg));
         r.telemetry.addData("- Turret power", turret.getPower());
         r.telemetry.addData("- Current position (ticks)", turret.getCurrentPosition());
         r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));

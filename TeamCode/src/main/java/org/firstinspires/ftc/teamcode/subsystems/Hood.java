@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
+import android.annotation.SuppressLint;
+
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
@@ -40,8 +42,9 @@ public class Hood extends Subsystem {
         hood.setPosition(actualPos);
     }
 
+    @SuppressLint("DefaultLocale")
     @Override
     public void debug() {
-        r.telemetry.addData("Hood - Position", "%1.2f", percentPos);
+        r.telemetry.addData("Hood - Position", String.format("%1.2f", percentPos));
     }
 }

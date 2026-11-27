@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
+import android.annotation.SuppressLint;
+
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -68,22 +70,27 @@ public class Drivetrain extends Subsystem {
         follower.update();
     }
 
+    @SuppressLint("DefaultLocale")
     @Override
     public void debug() {
         r.telemetry.addLine("Drivetrain:");
         r.telemetry.addData(
                 "- Position",
-                "X=%3.2f, Y=%3.2f, H=%5.2f°",
-                getPose().x(),
-                getPose().y(),
-                Math.toDegrees(getPose().heading())
+                String.format(
+                    "X=%3.2f, Y=%3.2f, H=%5.2f°",
+                    getPose().x(),
+                    getPose().y(),
+                    Math.toDegrees(getPose().heading())
+                )
         );
         r.telemetry.addData(
                 "- Velocity",
-                "X=%2.2f, Y=%2.2f, H=%3.2f",
-                follower.velocity().vx,
-                follower.velocity().vy,
-                follower.velocity().omega
+                String.format(
+                    "X=%2.2f, Y=%2.2f, H=%3.2f",
+                    follower.velocity().vx,
+                    follower.velocity().vy,
+                    follower.velocity().omega
+                )
         );
         r.telemetry.addData("- Distance to goal", r.drivetrain.getDistanceToGoal());
         r.telemetry.addData("- Follower state", follower.mode().name());
