@@ -65,7 +65,7 @@ public class Lights extends Subsystem {
         int startIndex = (12 - width) / 2;
         int stopIndex = startIndex + width - 1;
 
-        greenBar.setIndexes(startIndex, stopIndex);
+        greenBar.setIndexes(startIndex + offset, stopIndex + offset);
         greenBar.setBrightness(50);
 
         return greenBar;
@@ -98,6 +98,7 @@ public class Lights extends Subsystem {
             state = State.AIM_BAR_EMPTY;
         }
 
+        // Don't update the lights if the state is the same as before
         if (state == lastState) return;
 
         lights.clearAllAnimations();

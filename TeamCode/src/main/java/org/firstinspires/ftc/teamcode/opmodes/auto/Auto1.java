@@ -6,9 +6,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -29,7 +27,7 @@ public class Auto1 extends LinearOpMode {
         robot.drivetrain.setPose(p.of(25.000, 9.250, 180));
 
         Scheduler.schedule(sequential(
-                robot.turret.enable(),
+                robot.turret.autoAim(),
 
                 robot.shooter.enable(),
                 waitMs(2000),
@@ -46,7 +44,7 @@ public class Auto1 extends LinearOpMode {
 
                 robot.follow(Paths.GeorgePark),
 
-                robot.turret.zero_(),
+                robot.turret.zero(),
 
                 waitMs(2000),
 

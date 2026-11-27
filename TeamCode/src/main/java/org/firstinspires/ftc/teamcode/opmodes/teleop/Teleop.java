@@ -21,7 +21,7 @@ public class Teleop extends OpMode {
     public void start() {
         robot.start();
         robot.usePreviousOpModePose();
-        robot.turret.enable().schedule();
+        robot.turret.autoAim().schedule();
     }
 
     @Override
@@ -72,7 +72,7 @@ public class Teleop extends OpMode {
         }
 
         if (gamepad1.y) {
-            robot.turret.zero_().schedule();
+            robot.turret.zero().schedule();
         }
     }
 }

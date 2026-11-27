@@ -6,7 +6,6 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 import android.annotation.SuppressLint;
 
 import com.pedropathing.controllers.Controller;
-import com.pedropathing.controllers.PIDController;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Angle;
@@ -59,10 +58,10 @@ public class Turret extends Subsystem {
         turret = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "turret"));
         turret.setDirection(DcMotorSimple.Direction.FORWARD);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        zero();
+        resetPosition(); // Maybe we don't reset the position between auto and teleop?
     }
 
-    public void zero() {
+    public void resetPosition() {
         turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
@@ -75,7 +74,7 @@ public class Turret extends Subsystem {
         return canAchieveTarget;
     }
 
-    public Command enable() {
+    public Command autoAim() {
         return instant(() -> state = State.AUTO_AIM);
     }
 
@@ -83,9 +82,9 @@ public class Turret extends Subsystem {
         return instant(() -> state = State.DISABLED);
     }
 
-    public Command zero_() { return instant(() -> state = State.ZERO); }
+    public Command zero() { return instant(() -> state = State.ZERO); }
 
-    public boolean isEnabled() {
+    public boolean isAutoAiming() {
         return state == State.AUTO_AIM;
     }
 
@@ -105,25 +104,30 @@ public class Turret extends Subsystem {
 
     @Override
     public void periodic() {
-        Pose robotPose = r.drivetrain.getPose();
-        double robotHeading = robotPose.heading();
-        double robotX = robotPose.x();
-        double robotY = robotPose.y();
-
-        // Get turret in field space using the robot's pose and how far behind the center of the robot the turret is
-        double turretOffset = 0.762;
-        double turretX = robotX - turretOffset * Math.cos(robotHeading);
-        double turretY = robotY - turretOffset * Math.sin(robotHeading);
-
-        // Get the heading towards the goal using trig
-        Position goalPose = r.drivetrain.getGoalPos();
-        double diffX = turretX - goalPose.x;
-        double diffY = turretY - goalPose.y;
-        double headingTowardsGoal = Math.atan2(diffY, diffX);
+        if (state == State.DISABLED) {
+            turret.setPower(0);
+            return;
+        }
 
         if (state == State.ZERO) {
             unclippedTargetAngleRadians = 0;
         } else {
+            Pose robotPose = r.drivetrain.getPose();
+            double robotHeading = robotPose.heading();
+            double robotX = robotPose.x();
+            double robotY = robotPose.y();
+
+            // Get turret in field space using the robot's pose and how far behind the center of the robot the turret is
+            double turretOffset = 0.762;
+            double turretX = robotX - turretOffset * Math.cos(robotHeading);
+            double turretY = robotY - turretOffset * Math.sin(robotHeading);
+
+            // Get the heading towards the goal using trig
+            Position goalPose = r.drivetrain.getGoalPos();
+            double diffX = turretX - goalPose.x;
+            double diffY = turretY - goalPose.y;
+            double headingTowardsGoal = Math.atan2(diffY, diffX);
+
             unclippedTargetAngleRadians = Angle.normalizeSigned(headingTowardsGoal - robotHeading);
         }
 
@@ -134,11 +138,7 @@ public class Turret extends Subsystem {
         clippedTargetAngleRadians = clipped;
         double power = turnController.calculate(getClippedTargetAngleRadians(), getErrorRadians());
 
-        if (state != State.DISABLED) {
-            turret.setPower(power);
-        } else {
-            turret.setPower(0);
-        }
+        turret.setPower(power);
     }
 
     @SuppressLint("DefaultLocale")
@@ -153,6 +153,6 @@ public class Turret extends Subsystem {
         r.telemetry.addData("- Turret power", turret.getPower());
         r.telemetry.addData("- Current position (ticks)", turret.getCurrentPosition());
         r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
-        r.telemetry.addData("- Is enabled", isEnabled() ? "Yes" : "No");
+        r.telemetry.addData("- Is enabled", isAutoAiming() ? "Yes" : "No");
     }
 }

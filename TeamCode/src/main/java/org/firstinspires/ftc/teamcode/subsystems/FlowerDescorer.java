@@ -15,8 +15,16 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 public class FlowerDescorer extends Subsystem {
     private final CachingServo left, right;
 
-    private static final double STOWED_POSITION = 0.05;
-    private static final double DEPLOYED_POSITION = 0.5;
+    private enum State {
+        STOWED(0.05), DEPLOYED(0.5);
+
+        State(double pos) {
+            this.pos = pos;
+        }
+
+        final double pos;
+    }
+    private State state = State.STOWED;
 
     public FlowerDescorer(Robot r) {
         super(r);
@@ -24,26 +32,24 @@ public class FlowerDescorer extends Subsystem {
         left = new CachingServo(r.hardwareMap.get(Servo.class, "leftFlower"));
         right = new CachingServo(r.hardwareMap.get(Servo.class, "rightFlower"));
         right.setDirection(Servo.Direction.REVERSE);
-
-        stow().schedule();
     }
 
     public Command stow() {
-        return instant(() -> {
-            left.setPosition(STOWED_POSITION);
-            right.setPosition(STOWED_POSITION);
-        });
+        return instant(() -> state = State.STOWED);
     }
 
     public Command deploy() {
-        return instant(() -> {
-            left.setPosition(DEPLOYED_POSITION);
-            right.setPosition(DEPLOYED_POSITION);
-        });
+        return instant(() -> state = State.DEPLOYED);
     }
 
     public boolean isDeployed() {
-        return left.getPosition() == DEPLOYED_POSITION;
+        return state == State.DEPLOYED;
+    }
+
+    @Override
+    public void periodic() {
+        left.setPosition(state.pos);
+        right.setPosition(state.pos);
     }
 
     @Override

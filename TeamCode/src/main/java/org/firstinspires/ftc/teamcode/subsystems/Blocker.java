@@ -15,35 +15,38 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 public class Blocker extends Subsystem {
     private final CachingServo blocker;
 
-    private static final double BLOCKING_POSITION = 0.25;
-    private static final double UNBLOCKING_POSITION = 0.5;
+    private enum State {
+        BLOCKING(0.25), UNBLOCKING(0.5);
 
-    private boolean isBlocking = false;
+        State(double pos) {
+            this.pos = pos;
+        }
+
+        public final double pos;
+    }
+    private State state = State.BLOCKING;
 
     public Blocker(Robot r) {
         super(r);
 
         blocker = new CachingServo(r.hardwareMap.get(Servo.class, "blocker"));
-
-        block().schedule();
     }
 
     public Command block() {
-        return instant(() -> {
-            blocker.setPosition(BLOCKING_POSITION);
-            isBlocking = true;
-        });
+        return instant(() -> state = State.BLOCKING);
     }
 
     public Command unblock() {
-        return instant(() -> {
-            blocker.setPosition(UNBLOCKING_POSITION);
-            isBlocking = false;
-        });
+        return instant(() -> state = State.UNBLOCKING);
     }
 
     public boolean isBlocking() {
-        return isBlocking;
+        return state == State.BLOCKING;
+    }
+
+    @Override
+    public void periodic() {
+        blocker.setPosition(state.pos);
     }
 
     @Override
