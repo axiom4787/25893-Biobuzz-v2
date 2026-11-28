@@ -23,18 +23,17 @@ public class Lights extends Subsystem {
         AIM_BAR_4(4),
         AIM_BAR_2(2),
         AIM_BAR_EMPTY(0),
-        OUTSIDE_LAUNCH_ZONE(-1),
-        OUTSIDE_TURRET_RANGE(-1),
-        SHOOTING(-1),
-        OFF(-1);
+        OUTSIDE_LAUNCH_ZONE,
+        OUTSIDE_TURRET_RANGE,
+        SHOOTING,
+        OFF;
 
         State(int aimBarWidth) {
             this.aimBarWidth = aimBarWidth;
         }
+        State() {}
 
-        final int aimBarWidth;
-
-        static final int NO_BAR_SENTINEL = -1;
+        int aimBarWidth = -1;
     }
 
     private static final PrismAnimations.Solid RED_BACKGROUND = new PrismAnimations.Solid(Color.RED);
@@ -103,19 +102,31 @@ public class Lights extends Subsystem {
 
         lights.clearAllAnimations();
 
-        if (state.aimBarWidth != State.NO_BAR_SENTINEL) {
-            lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RED_BACKGROUND);
+        switch (state) {
+            case OFF: break;
+            case SHOOTING:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RAINBOW);
+                break;
 
-            if (state.aimBarWidth > 0) {
+            case OUTSIDE_LAUNCH_ZONE:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_YELLOW);
+                break;
+
+            case OUTSIDE_TURRET_RANGE:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, PURPLE_BLINK);
+                break;
+
+            case AIM_BAR_EMPTY:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RED_BACKGROUND);
+            case AIM_BAR_2:
+            case AIM_BAR_4:
+            case AIM_BAR_6:
+            case AIM_BAR_8:
+            case AIM_BAR_10:
+            case AIM_BAR_FULL:
                 lights.insertAndUpdateAnimation(LayerHeight.LAYER_1, greenBar(state.aimBarWidth, 0));
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_1, greenBar(state.aimBarWidth, 12));
-            }
-        } else if (state == State.OUTSIDE_TURRET_RANGE) {
-            lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, PURPLE_BLINK);
-        } else if (state == State.OUTSIDE_LAUNCH_ZONE) {
-            lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_YELLOW);
-        } else if (state == State.SHOOTING) {
-            lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RAINBOW);
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_2, greenBar(state.aimBarWidth, 12));
+                break;
         }
     }
 
