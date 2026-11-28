@@ -54,6 +54,6 @@ public class Transfer extends Subsystem {
 
     @Override
     public void debug() {
-        r.telemetry.addData("Transfer - State", state.name());
+        r.telemetry.addData("Transfer - State", state);
     }
 }

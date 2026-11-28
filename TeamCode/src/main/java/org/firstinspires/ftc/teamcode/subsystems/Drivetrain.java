@@ -93,6 +93,6 @@ public class Drivetrain extends Subsystem {
                 )
         );
         r.telemetry.addData("- Distance to goal", r.drivetrain.getDistanceToGoal());
-        r.telemetry.addData("- Follower state", follower.mode().name());
+        r.telemetry.addData("- Follower state", follower.mode());
     }
 }

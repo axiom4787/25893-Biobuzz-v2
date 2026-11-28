@@ -59,10 +59,10 @@ public class Robot {
     public final Transfer transfer;
     public final Blocker blocker;
     public final FlowerDescorer descorer;
+    public final SOTM sotm;
     public final Shooter shooter;
     public final Turret turret;
     public final Hood hood;
-    public final SOTM sotm;
     public final Lights lights;
     public final LimeLight limeLight;
 
@@ -77,10 +77,10 @@ public class Robot {
         transfer = new Transfer(this);
         blocker = new Blocker(this);
         descorer = new FlowerDescorer(this);
+        sotm = new SOTM(this);
         shooter = new Shooter(this);
         turret = new Turret(this);
         hood = new Hood(this);
-        sotm = new SOTM(this);
         lights = new Lights(this);
         limeLight = new LimeLight(this, drivetrain.follower());
 
@@ -97,10 +97,10 @@ public class Robot {
             transfer.periodic();
             blocker.periodic();
             descorer.periodic();
+            sotm.periodic();
             shooter.periodic();
             turret.periodic();
             hood.periodic();
-            sotm.periodic();
             limeLight.periodic();
 //            lights.periodic();
         }));

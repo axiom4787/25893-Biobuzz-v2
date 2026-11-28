@@ -54,6 +54,6 @@ public class Intake extends Subsystem {
 
     @Override
     public void debug() {
-        r.telemetry.addData("Intake - State", state.name());
+        r.telemetry.addData("Intake - State", state);
     }
 }

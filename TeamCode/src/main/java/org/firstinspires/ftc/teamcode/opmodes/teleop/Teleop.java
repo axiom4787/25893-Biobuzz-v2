@@ -15,6 +15,7 @@ public class Teleop extends OpMode {
     @Override
     public void init() {
         robot = new Robot(this);
+        gamepad1.setTriggerThreshold(0.2f);
     }
 
     @Override

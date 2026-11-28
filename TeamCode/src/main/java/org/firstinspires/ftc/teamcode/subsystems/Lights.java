@@ -121,6 +121,6 @@ public class Lights extends Subsystem {
 
     @Override
     public void debug() {
-        r.telemetry.addData("Lights - State", state.name());
+        r.telemetry.addData("Lights - State", state);
     }
 }

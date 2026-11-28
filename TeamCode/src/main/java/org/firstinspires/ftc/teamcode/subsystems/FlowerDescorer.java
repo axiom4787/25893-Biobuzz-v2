@@ -54,6 +54,6 @@ public class FlowerDescorer extends Subsystem {
 
     @Override
     public void debug() {
-        r.telemetry.addData("Flower Descorer - Position", isDeployed() ? "Deployed" : "Stowed");
+        r.telemetry.addData("Flower Descorer - State", state);
     }
 }

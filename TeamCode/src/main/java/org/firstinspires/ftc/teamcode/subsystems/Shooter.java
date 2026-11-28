@@ -152,8 +152,8 @@ public class Shooter extends Subsystem {
     @Override
     public void debug() {
         r.telemetry.addLine("Shooter");
-        r.telemetry.addData("- Actual Velocity", String.format("%4f", getActualVelocity()));
-        r.telemetry.addData("- Target Velocity", String.format("%4f", targetVelocity));
-        r.telemetry.addData("- Velocity Error", String.format("%4f", getVelocityError()));
+        r.telemetry.addData("- Actual Velocity", (int) getActualVelocity());
+        r.telemetry.addData("- Target Velocity", (int) targetVelocity);
+        r.telemetry.addData("- Velocity Error", (int) getVelocityError());
     }
 }

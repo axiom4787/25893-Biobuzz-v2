@@ -27,8 +27,6 @@ public class Auto1 extends LinearOpMode {
         robot.drivetrain.setPose(p.of(25.000, 9.250, 180));
 
         Scheduler.schedule(sequential(
-                robot.turret.autoAim(),
-
                 robot.shooter.enable(),
                 waitMs(2000),
                 robot.shootAll(),

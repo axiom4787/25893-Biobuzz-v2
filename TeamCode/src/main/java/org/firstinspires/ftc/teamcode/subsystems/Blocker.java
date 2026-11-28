@@ -51,6 +51,6 @@ public class Blocker extends Subsystem {
 
     @Override
     public void debug() {
-        r.telemetry.addData("Blocker - State", isBlocking() ? "Blocking" : "Not blocking");
+        r.telemetry.addData("Blocker - State", state);
     }
 }
