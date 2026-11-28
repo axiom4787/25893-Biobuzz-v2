@@ -16,6 +16,9 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
 public class Drivetrain extends Subsystem {
+    public static final Pose RELOCALIZATION_PARK_CORNER = new Pose(8,141.5-8,0);
+    public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
+
     private final Follower follower;
 
     public Drivetrain(Robot r) {
@@ -66,8 +69,17 @@ public class Drivetrain extends Subsystem {
     }
 
     @Override
+    public void resetForTeleOp() {
+        setPose(poseStorage);
+    }
+
+    @Override
     public void periodic() {
         follower.update();
+
+        if (getPose() != Pose.zero()) {
+            poseStorage = getPose();
+        }
     }
 
     @SuppressLint("DefaultLocale")

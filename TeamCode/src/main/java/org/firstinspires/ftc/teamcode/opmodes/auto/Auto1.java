@@ -12,7 +12,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Constants;
 
@@ -26,6 +25,7 @@ public class Auto1 extends LinearOpMode {
         waitForStart();
 
         robot.start();
+        robot.resetForAutonomous();
         robot.drivetrain.setPose(p.of(25.000, 9.250, 180));
 
         Scheduler.schedule(sequential(

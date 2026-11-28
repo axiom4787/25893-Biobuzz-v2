@@ -60,7 +60,12 @@ public class Turret extends Subsystem {
         turret.setDirection(DcMotorSimple.Direction.FORWARD);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         state = State.AUTO_AIM;
-        resetPosition(); // Maybe we don't reset the position between auto and teleop?
+        // Don't reset the position for teleop, we want to carry over the previous position from auto
+    }
+
+    @Override
+    public void resetForAutonomous() {
+        resetPosition();
     }
 
     public void resetPosition() {

@@ -13,7 +13,6 @@ import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.pedro.PedroCommands;
-import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -21,7 +20,6 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerDescorer;
@@ -41,8 +39,6 @@ import java.util.List;
 
 
 public class Robot {
-    public static final Pose RELOCALIZATION_PARK_CORNER = new Pose(8,141.5-8,0);
-    public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
     public static Alliance alliance = Alliance.RED;
 
     public final OpMode o;
@@ -101,8 +97,8 @@ public class Robot {
             shooter.periodic();
             turret.periodic();
             hood.periodic();
+            lights.periodic();
             limeLight.periodic();
-//            lights.periodic();
         }));
 
         loopTimer.reset();
@@ -114,10 +110,6 @@ public class Robot {
         loopTimer.reset();
 
         Scheduler.execute();
-
-        if (drivetrain.getPose() != Pose.zero()) {
-            poseStorage = drivetrain.getPose();
-        }
     }
 
     public void debug() {
@@ -138,9 +130,35 @@ public class Robot {
     }
 
 
-    /// In theory this should set the robot's pose to the last opmode's last robot pose
-    public void usePreviousOpModePose() {
-        drivetrain.setPose(poseStorage);
+    /// Run code to reset all subsystems for teleop after running an auto opmode
+    public void resetForTeleop() {
+        drivetrain.resetForTeleOp();
+        intake.resetForTeleOp();
+        transfer.resetForTeleOp();
+        blocker.resetForTeleOp();
+        descorer.resetForTeleOp();
+        sotm.resetForTeleOp();
+        shooter.resetForTeleOp();
+        turret.resetForTeleOp();
+        hood.resetForTeleOp();
+        lights.resetForTeleOp();
+        limeLight.resetForTeleOp();
+    }
+
+
+    /// Run code to reset all subsystems for autonomous
+    public void resetForAutonomous() {
+        drivetrain.resetForAutonomous();
+        intake.resetForAutonomous();
+        transfer.resetForAutonomous();
+        blocker.resetForAutonomous();
+        descorer.resetForAutonomous();
+        sotm.resetForAutonomous();
+        shooter.resetForAutonomous();
+        turret.resetForAutonomous();
+        hood.resetForAutonomous();
+        lights.resetForAutonomous();
+        limeLight.resetForAutonomous();
     }
 
 

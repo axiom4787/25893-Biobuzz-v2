@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 
@@ -22,7 +23,7 @@ public class Teleop extends OpMode {
     @Override
     public void start() {
         robot.start();
-        robot.usePreviousOpModePose();
+        robot.resetForTeleop();
     }
 
     @Override
@@ -69,7 +70,7 @@ public class Teleop extends OpMode {
         }
 
         if (gamepad1.a) {
-            robot.drivetrain.setPose(Robot.RELOCALIZATION_PARK_CORNER);
+            robot.drivetrain.setPose(Drivetrain.RELOCALIZATION_PARK_CORNER);
         }
 
         if (gamepad1.y) {
