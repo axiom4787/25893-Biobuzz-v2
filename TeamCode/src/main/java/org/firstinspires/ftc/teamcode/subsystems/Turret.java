@@ -27,13 +27,13 @@ public class Turret extends Subsystem {
     private double unclippedTargetAngleRadians = 0;
     private boolean canAchieveTarget = true;
 
-    private enum State {
+    public enum State {
         DISABLED,
         AUTO_AIM,
         AUTO_AIM_WITH_SOTM,
         ZERO;
     }
-    private State state = State.AUTO_AIM;
+    private State state;
 
     private final Controller turnController =
             Controller.pid(0.45, 0, 0)
@@ -59,6 +59,7 @@ public class Turret extends Subsystem {
         turret = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "turret"));
         turret.setDirection(DcMotorSimple.Direction.FORWARD);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        state = State.AUTO_AIM;
         resetPosition(); // Maybe we don't reset the position between auto and teleop?
     }
 
@@ -75,21 +76,7 @@ public class Turret extends Subsystem {
         return canAchieveTarget;
     }
 
-    public Command autoAim() {
-        return instant(() -> state = State.AUTO_AIM);
-    }
-
-    public Command autoAimSotm() { return instant(() -> state = State.AUTO_AIM_WITH_SOTM); }
-
-    public Command disable() {
-        return instant(() -> state = State.DISABLED);
-    }
-
-    public Command zero() { return instant(() -> state = State.ZERO); }
-
-    public boolean isAutoAiming() {
-        return state == State.AUTO_AIM;
-    }
+    public Command setState(State state) { return instant(() -> this.state = state ); }
 
     public double getActualAngleRadians() {
         double currentTicks = turret.getCurrentPosition();

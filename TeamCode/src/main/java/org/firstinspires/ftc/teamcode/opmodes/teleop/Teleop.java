@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 
 @TeleOp
@@ -22,7 +23,6 @@ public class Teleop extends OpMode {
     public void start() {
         robot.start();
         robot.usePreviousOpModePose();
-        robot.turret.autoAim().schedule();
     }
 
     @Override
@@ -73,7 +73,7 @@ public class Teleop extends OpMode {
         }
 
         if (gamepad1.y) {
-            robot.turret.zero().schedule();
+            robot.turret.setState(Turret.State.ZERO).schedule();
         }
     }
 }

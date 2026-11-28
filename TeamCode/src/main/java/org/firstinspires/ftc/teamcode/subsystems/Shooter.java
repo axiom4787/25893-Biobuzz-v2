@@ -21,7 +21,6 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 public class Shooter extends Subsystem {
     private final CachingDcMotorEx shooter;
     private VoltageSensor voltageSensor;
-    private boolean active = true;
     private double targetVelocity = 0;
 
     private final Controller velocityController = Controller.sum(
@@ -34,7 +33,7 @@ public class Shooter extends Subsystem {
     private static final double DEFAULT_VOLTAGE = 12.5;
     private boolean voltageSensorInitialized = false;
 
-    private enum State {
+    public enum State {
         AUTO_VELOCITY_REGRESSION,
         AUTO_VELOCITY_SOTM,
         FIXED_VELOCITY,
@@ -66,12 +65,8 @@ public class Shooter extends Subsystem {
         }
     }
 
-    public Command disable() {
-        return instant(() -> active = false);
-    }
-
-    public Command enable() {
-        return instant(() -> active = true);
+    public Command setState(State state) {
+        return instant(() -> this.state = state);
     }
 
     public boolean isReady() {

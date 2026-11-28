@@ -249,8 +249,8 @@ public class Robot {
         return instant(() -> Scheduler.schedule(
                 intake.idle(),
                 transfer.idle(),
-                turret.disable(),
-                shooter.disable(),
+                turret.setState(Turret.State.DISABLED),
+                shooter.setState(Shooter.State.DISABLED),
                 instant(() -> drivetrain.follower().stop())
         )).setPriority(25893).requiring(intake, transfer, blocker, descorer, turret, shooter, drivetrain);
     }
