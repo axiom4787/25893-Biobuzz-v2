@@ -78,7 +78,7 @@ public class Robot {
         turret = new Turret(this);
         hood = new Hood(this);
         lights = new Lights(this);
-        limeLight = new LimeLight(this, drivetrain.follower());
+        limeLight = new LimeLight(this);
 
         allHubs = o.hardwareMap.getAll(LynxModule.class);
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));

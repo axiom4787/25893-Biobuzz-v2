@@ -110,7 +110,7 @@ public class Turret extends Subsystem {
                 unclippedTargetAngleRadians = Angle.normalizeSigned(r.sotm.getTurretAngleRad());
                 break;
             case AUTO_AIM:
-                Pose robotPose = r.drivetrain.getPose();
+                Pose robotPose = r.drivetrain.pose();
                 double robotHeading = robotPose.heading();
                 double robotX = robotPose.x();
                 double robotY = robotPose.y();

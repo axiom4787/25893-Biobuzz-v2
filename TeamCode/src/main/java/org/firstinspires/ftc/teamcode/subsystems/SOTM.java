@@ -48,7 +48,7 @@ public class SOTM extends Subsystem {
     @Override
     public void periodic()
     {
-        Pose robotPose = r.drivetrain.getPose();
+        Pose robotPose = r.drivetrain.pose();
         Velocity robotVel = r.drivetrain.follower().velocity();
 
         double heading = robotPose.heading();

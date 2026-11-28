@@ -7,6 +7,7 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.math.Velocity;
 import com.skeletonarmy.marrow.zones.Point;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
@@ -35,8 +36,12 @@ public class Drivetrain extends Subsystem {
         }
     }
 
-    public Pose getPose() {
+    public Pose pose() {
         return follower.pose();
+    }
+
+    public Velocity velocity() {
+        return follower.velocity();
     }
 
     public void setPose(Pose pose) {
@@ -44,11 +49,11 @@ public class Drivetrain extends Subsystem {
     }
 
     public Position getGoalPos() {
-        return getPose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL : Constants.RIGHT_GOAL;
+        return pose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL : Constants.RIGHT_GOAL;
     }
 
     public double getDistanceToGoal() {
-        Pose robotPose = getPose();
+        Pose robotPose = pose();
         Position goalPose = getGoalPos();
 
         double dx = robotPose.x() - goalPose.x;
@@ -58,7 +63,7 @@ public class Drivetrain extends Subsystem {
     }
 
     public boolean isInScoringZone() {
-        Pose robotPose = getPose();
+        Pose robotPose = pose();
         Point robot = new Point(robotPose.x(), robotPose.y());
         return Constants.LEFT_SCORING_ZONE.contains(robot)
                 || Constants.RIGHT_SCORING_ZONE.contains(robot);
@@ -77,8 +82,8 @@ public class Drivetrain extends Subsystem {
     public void periodic() {
         follower.update();
 
-        if (getPose() != Pose.zero()) {
-            poseStorage = getPose();
+        if (pose() != Pose.zero()) {
+            poseStorage = pose();
         }
     }
 
@@ -90,9 +95,9 @@ public class Drivetrain extends Subsystem {
                 "- Position",
                 String.format(
                     "X=%3.2f, Y=%3.2f, H=%5.2f°",
-                    getPose().x(),
-                    getPose().y(),
-                    Math.toDegrees(getPose().heading())
+                    pose().x(),
+                    pose().y(),
+                    Math.toDegrees(pose().heading())
                 )
         );
         r.telemetry.addData(

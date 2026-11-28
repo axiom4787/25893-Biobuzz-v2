@@ -24,16 +24,14 @@ public class LimeLight extends Subsystem {
     private static final int SCORE_SIDE_PIPELINE = 1;
     private static final double MINIMUM_CONF = 0.7;
     private static final boolean isRedAlliance = true; // TODO: make selectable
-    private final Follower follower;
     private final Limelight3A limeLight;
 
     private LLResult current_result;
     private Pose3D botpose;
 
-    public LimeLight(Robot r, Follower follower) {
+    public LimeLight(Robot r) {
         super(r);
 
-        this.follower = follower;
         this.limeLight = r.hardwareMap.get(Limelight3A.class, "limelight");
 
         LLStatus status = limeLight.getStatus();
@@ -45,7 +43,7 @@ public class LimeLight extends Subsystem {
     }
 
     public int getPipelineByPose() {
-        boolean onRightSide = follower().pose().y() < Constants.HALF_FIELD_WIDTH;
+        boolean onRightSide = r.drivetrain.pose().y() < Constants.HALF_FIELD_WIDTH;
 
         // right side red alliance and left side blue alliance is audience tags
         // left side red alliance and right side blue alliance is scoring tags
@@ -64,8 +62,8 @@ public class LimeLight extends Subsystem {
     }
 
     public boolean shouldUpdate() {
-        if (Math.hypot(follower.velocity().vx, follower.velocity().vy) > 2.0) return false;
-        if (follower.velocity().omega > 1.0) return false;
+        if (Math.hypot(r.drivetrain.velocity().vx, r.drivetrain.velocity().vy) > 2.0) return false;
+        if (r.drivetrain.velocity().omega > 0.5) return false;
         if (current_result.getFiducialResults().size() < 2) return false;
 
         /*List<LLResultTypes.FiducialResult> results = current_result.getFiducialResults();
@@ -79,18 +77,14 @@ public class LimeLight extends Subsystem {
         return true;
     }
 
-    public void updateRobotPoseToVisionPose() { follower.setPose(getVisionPose()); }
-
-    public Follower follower() {
-        return follower;
-    }
+    public void updateRobotPoseToVisionPose() { r.drivetrain.setPose(getVisionPose()); }
 
     @Override
     public void periodic() {
         int pipelineIndex = getPipelineByPose();
         if (limeLight.getStatus().getPipelineIndex() != pipelineIndex) limeLight.pipelineSwitch(pipelineIndex);
 
-        double robotYawDeg = Math.toDegrees(follower.pose().heading());
+        double robotYawDeg = Math.toDegrees(r.drivetrain.pose().heading());
         limeLight.updateRobotOrientation(robotYawDeg);
         current_result = limeLight.getLatestResult();
 
@@ -113,6 +107,5 @@ public class LimeLight extends Subsystem {
         }
 
         r.telemetry.addData("Botpose", getVisionPose());
-        r.telemetry.addData("PedroPose", follower.pose());
     }
 }
