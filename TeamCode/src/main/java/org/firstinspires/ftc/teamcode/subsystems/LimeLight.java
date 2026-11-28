@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
@@ -10,6 +9,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.Constants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
@@ -17,7 +17,7 @@ import java.util.List;
 
 
 public class LimeLight extends Subsystem {
-    private static final boolean ACTIVE = false;
+    public boolean active = false;
     private static final double ACCEPTABLE_FIDUCIAL_PITCH = 0.0;
     private static final double ACCEPTABLE_FIDUCIAL_PITCH_PM_RANGE = 2.0; // The +- range that a fiducial's yaw must be within at ACCEPTABLE_FIDUCIAL_YAW to be valid
     private static final int AUDI_SIDE_PIPELINE = 0;
@@ -47,7 +47,7 @@ public class LimeLight extends Subsystem {
 
         // right side red alliance and left side blue alliance is audience tags
         // left side red alliance and right side blue alliance is scoring tags
-        boolean onAudiSide = onRightSide == isRedAlliance;
+        boolean onAudiSide = onRightSide == (r.alliance == Alliance.RED);
 
         if (onAudiSide) return AUDI_SIDE_PIPELINE;
         return SCORE_SIDE_PIPELINE;
@@ -91,7 +91,7 @@ public class LimeLight extends Subsystem {
         botpose = current_result.getBotpose();
 
         // Maybe move to drivetrain?
-        if (ACTIVE && shouldUpdate()) {
+        if (active && shouldUpdate()) {
             updateRobotPoseToVisionPose();
         }
     }

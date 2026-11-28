@@ -40,7 +40,7 @@ public class Shooter extends Subsystem {
         DISABLED,
         TUNING,
     }
-    private State state;
+    private State state = State.AUTO_VELOCITY_REGRESSION;
 
     public Shooter(Robot r) {
         super(r);
@@ -49,7 +49,6 @@ public class Shooter extends Subsystem {
         shooter.setDirection(DcMotorSimple.Direction.FORWARD);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        state = State.AUTO_VELOCITY_REGRESSION;
         initVoltageSensor(); // TODO: move this call to optimal location in robot init
     }
 

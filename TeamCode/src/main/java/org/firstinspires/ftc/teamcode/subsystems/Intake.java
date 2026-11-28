@@ -14,16 +14,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
 
 
 public class Intake extends Subsystem {
-    private State state = State.IDLE;
-
     private final CachingDcMotor intake;
-
-    public Intake(Robot r) {
-        super(r);
-
-        intake = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "intake"));
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);
-    }
 
     private enum State {
         IN(1), OUT(-1), IDLE(0);
@@ -33,6 +24,14 @@ public class Intake extends Subsystem {
         }
 
         private final int power;
+    }
+    private State state = State.IDLE;
+
+    public Intake(Robot r) {
+        super(r);
+
+        intake = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "intake"));
+        intake.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public Command in() {

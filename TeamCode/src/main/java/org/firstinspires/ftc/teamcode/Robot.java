@@ -4,8 +4,6 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
-//import com.acmerobotics.dashboard.FtcDashboard;
-//import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
@@ -26,20 +24,19 @@ import org.firstinspires.ftc.teamcode.subsystems.FlowerDescorer;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Lights;
+import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
 import org.firstinspires.ftc.teamcode.subsystems.SOTM;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.Constants;
 
 import java.util.List;
 
 
-
 public class Robot {
-    public static Alliance alliance = Alliance.RED;
+    public Alliance alliance = Alliance.RED;
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
@@ -259,6 +256,21 @@ public class Robot {
                 .requiring(intake, transfer, blocker, descorer)
                 .setConflictBehavior(ConflictBehavior.CANCEL)
                 .setPriority(9);
+    }
+
+
+    /// Lower the flower arm
+    public Command lowerFlowerArm() {
+        return new CommandBuilder()
+                .setStart(() -> Scheduler.schedule(
+                        descorer.deploy()
+                ))
+                .setEnd((endCondition -> Scheduler.schedule(
+                        descorer.stow()
+                )))
+                .requiring(descorer)
+                .setConflictBehavior(ConflictBehavior.CANCEL)
+                .setPriority(6);
     }
 
 

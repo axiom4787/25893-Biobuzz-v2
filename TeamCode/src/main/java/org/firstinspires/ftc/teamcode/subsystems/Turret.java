@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
-import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.*;
 
 import android.annotation.SuppressLint;
 
@@ -33,7 +33,7 @@ public class Turret extends Subsystem {
         AUTO_AIM_WITH_SOTM,
         ZERO;
     }
-    private State state;
+    private State state = State.AUTO_AIM;
 
     private final Controller turnController =
             Controller.pid(0.45, 0, 0)
@@ -59,7 +59,6 @@ public class Turret extends Subsystem {
         turret = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "turret"));
         turret.setDirection(DcMotorSimple.Direction.FORWARD);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        state = State.AUTO_AIM;
         // Don't reset the position for teleop, we want to carry over the previous position from auto
     }
 
@@ -91,10 +90,6 @@ public class Turret extends Subsystem {
 
     public double getErrorRadians() {
         return getClippedTargetAngleRadians() - getActualAngleRadians();
-    }
-
-    public double getErrorDegrees() {
-        return Math.toDegrees(getErrorRadians());
     }
 
     @Override

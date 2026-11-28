@@ -13,8 +13,6 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 public class Lights extends Subsystem {
     private final GoBildaPrismDriver lights;
 
-    private State state = State.OFF;
-
     private enum State {
         AIM_BAR_FULL(12),
         AIM_BAR_10(10),
@@ -31,10 +29,12 @@ public class Lights extends Subsystem {
         State(int aimBarWidth) {
             this.aimBarWidth = aimBarWidth;
         }
+
         State() {}
 
         int aimBarWidth = -1;
     }
+    private State state = State.OFF;
 
     private static final PrismAnimations.Solid RED_BACKGROUND = new PrismAnimations.Solid(Color.RED);
     private static final PrismAnimations.Blink PURPLE_BLINK = new PrismAnimations.Blink(Color.PURPLE, Color.TRANSPARENT);
@@ -54,8 +54,6 @@ public class Lights extends Subsystem {
 
         lights = r.hardwareMap.get(GoBildaPrismDriver.class, "lights");
         lights.setStripLength(24);
-
-        state = State.AIM_BAR_EMPTY;
     }
 
     private PrismAnimations.Solid greenBar(int width, int offset) {
