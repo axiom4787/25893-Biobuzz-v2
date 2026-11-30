@@ -15,8 +15,8 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Constants;
 
 
-@Autonomous
-public class TwoTip extends LinearOpMode {
+@Autonomous(name = "Solo | 2-Tip | R Start | Aggressive", preselectTeleOp = "Teleop")
+public class SoloRightTwoTipAggressive extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         Robot robot = new Robot(this);
