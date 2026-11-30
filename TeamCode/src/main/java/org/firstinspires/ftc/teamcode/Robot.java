@@ -45,7 +45,7 @@ public class Robot {
 
     private final List<LynxModule> allHubs;
     private final ElapsedTime loopTimer = new ElapsedTime();
-    private double lastLoopTime = 0;
+    public double lastLoopTimeMs = 0;
 
     public final Drivetrain drivetrain;
     public final Intake intake;
@@ -103,7 +103,7 @@ public class Robot {
 
     public void periodic() {
         allHubs.forEach(LynxModule::clearBulkCache);
-        lastLoopTime = loopTimer.milliseconds();
+        lastLoopTimeMs = loopTimer.milliseconds();
         loopTimer.reset();
 
         Scheduler.execute();
@@ -122,8 +122,8 @@ public class Robot {
         lights.debug();
         limeLight.debug();
 
-        telemetry.addData("Misc - Last loop time (ms)", lastLoopTime);
-        telemetry.update(o.telemetry);
+        telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
+        telemetry.update();
     }
 
 

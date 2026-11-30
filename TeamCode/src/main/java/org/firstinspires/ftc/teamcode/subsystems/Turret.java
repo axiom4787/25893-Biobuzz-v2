@@ -38,6 +38,7 @@ public class Turret extends Subsystem {
     private final Controller turnController =
             Controller.pid(0.45, 0, 0)
                     .plus(Controller.staticFeedforward(0.05));
+    private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.00);
 
     private static final double CCW_LIMIT_RAD = Math.toRadians(90);
     private static final double CW_LIMIT_RAD = Math.toRadians(-145);
@@ -94,6 +95,8 @@ public class Turret extends Subsystem {
 
     @Override
     public void periodic() {
+        double lastClippedTargetAngleRadians = clippedTargetAngleRadians;
+
         switch (state) {
             case DISABLED:
                 turret.setPower(0);
@@ -130,6 +133,16 @@ public class Turret extends Subsystem {
         canAchieveTarget = unclippedTargetAngleRadians == clipped;
         clippedTargetAngleRadians = clipped;
         double power = turnController.calculate(getClippedTargetAngleRadians(), getErrorRadians());
+
+        if (r.lastLoopTimeMs > 0.01) {
+            double dtSec = r.lastLoopTimeMs / 1000;
+            // How fast the setpoint (clippedTargetAngleRadians) is changing, radians per second
+            double deltaAngle = Angle.normalizeSigned(clippedTargetAngleRadians - lastClippedTargetAngleRadians);
+            double targetVelocity = deltaAngle / dtSec;
+
+            double velocityFeedforwardPower = turnControllerVelocity.calculate(targetVelocity, 0);
+            power += velocityFeedforwardPower;
+        }
 
         turret.setPower(power);
     }
