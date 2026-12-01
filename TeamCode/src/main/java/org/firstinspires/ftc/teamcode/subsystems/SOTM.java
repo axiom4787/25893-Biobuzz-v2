@@ -22,7 +22,7 @@ public class SOTM extends Subsystem {
 
     public static final double FLYWHEEL_RADIUS = 1.89; // inches
     // comes from compression, uneven surface of pollen (holes) and being a single-flywheel system
-    public static final double EFFICIENCY_FACTOR = 1.0; // TODO: Tune
+    public static final double EFFICIENCY_FACTOR = 0.92; // TODO: Tune
     public static final double RADS_TO_TPS = 28.0 / (2.0 * Math.PI);
 
     /**

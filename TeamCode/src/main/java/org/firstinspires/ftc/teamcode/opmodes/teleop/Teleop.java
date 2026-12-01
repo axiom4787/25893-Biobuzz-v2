@@ -28,6 +28,8 @@ public class Teleop extends OpMode {
 //        robot.turret.resetPosition();
 //        robot.shooter.state = Shooter.State.DISABLED;
         robot.turret.state = Turret.State.DISABLED;
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY_SOTM;
+
     }
 
     @Override
