@@ -33,12 +33,12 @@ public class Turret extends Subsystem {
         AUTO_AIM_WITH_SOTM,
         ZERO;
     }
-    private State state = State.AUTO_AIM;
+    public State state = State.AUTO_AIM;
 
     private final Controller turnController =
-            Controller.pid(0.45, 0, 0)
-                    .plus(Controller.staticFeedforward(0.05));
-    private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.00);
+            Controller.pid(0.6, 0, 0)
+                    .plus(Controller.staticFeedforward(0.10));
+    private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.10);
 
     private static final double CCW_LIMIT_RAD = Math.toRadians(90);
     private static final double CW_LIMIT_RAD = Math.toRadians(-145);
@@ -46,9 +46,10 @@ public class Turret extends Subsystem {
 
     static {
         double TICKS_PER_MOTOR_ROTATION = 537.7; // 537.7 ticks per full drive motor rotation (312 RPM motor).
+        double TICKS_PER_REV_ABSOLUTE_ENCODER_ROTATION = -8192;
         double GEAR_RATIO = 26.0 / 60.0; // Input gear teeth / output gear teeth
 
-        MOTOR_TICKS_PER_TURRET_ROTATION = TICKS_PER_MOTOR_ROTATION / GEAR_RATIO;
+        MOTOR_TICKS_PER_TURRET_ROTATION = TICKS_PER_REV_ABSOLUTE_ENCODER_ROTATION / GEAR_RATIO;
         // A target angle of zero should be facing straight backwards
         // Positive should be ccw,
         // Negative should be cw
@@ -134,8 +135,8 @@ public class Turret extends Subsystem {
         clippedTargetAngleRadians = clipped;
         double power = turnController.calculate(getClippedTargetAngleRadians(), getErrorRadians());
 
+        double dtSec = r.lastLoopTimeMs / 1000;
         if (r.lastLoopTimeMs > 0.01) {
-            double dtSec = r.lastLoopTimeMs / 1000;
             // How fast the setpoint (clippedTargetAngleRadians) is changing, radians per second
             double deltaAngle = Angle.normalizeSigned(clippedTargetAngleRadians - lastClippedTargetAngleRadians);
             double targetVelocity = deltaAngle / dtSec;
@@ -144,7 +145,10 @@ public class Turret extends Subsystem {
             power += velocityFeedforwardPower;
         }
 
-        turret.setPower(power);
+        if (Math.abs(getErrorRadians()) < Math.toRadians(0.75)) {
+        } else {
+            turret.setPower(power);
+        }
     }
 
     @SuppressLint("DefaultLocale")

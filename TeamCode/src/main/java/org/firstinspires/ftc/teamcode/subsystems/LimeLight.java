@@ -81,6 +81,8 @@ public class LimeLight extends Subsystem {
 
     @Override
     public void periodic() {
+        if (false == true) return;
+
         int pipelineIndex = getPipelineByPose();
         if (limeLight.getStatus().getPipelineIndex() != pipelineIndex) limeLight.pipelineSwitch(pipelineIndex);
 

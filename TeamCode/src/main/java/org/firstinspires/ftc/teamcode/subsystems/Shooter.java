@@ -40,7 +40,7 @@ public class Shooter extends Subsystem {
         DISABLED,
         TUNING,
     }
-    private State state = State.AUTO_VELOCITY_REGRESSION;
+    public State state = State.AUTO_VELOCITY_REGRESSION;
 
     public Shooter(Robot r) {
         super(r);

@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerDescorer;
@@ -40,7 +41,7 @@ public class Robot {
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
-    public final TelemetryManager telemetry;
+    public final Telemetry telemetry;
     public final Gamepad gamepad;
 
     private final List<LynxModule> allHubs;
@@ -56,12 +57,13 @@ public class Robot {
     public final Shooter shooter;
     public final Turret turret;
     public final Hood hood;
-    public final Lights lights;
-    public final LimeLight limeLight;
+//    public final Lights lights;
+//    public final LimeLight limeLight;
 
     public Robot(OpMode o) {
         this.o = o;
-        telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+//        telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+        telemetry = o.telemetry;
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
@@ -74,8 +76,8 @@ public class Robot {
         shooter = new Shooter(this);
         turret = new Turret(this);
         hood = new Hood(this);
-        lights = new Lights(this);
-        limeLight = new LimeLight(this);
+//        lights = new Lights(this);
+//        limeLight = new LimeLight(this);
 
         allHubs = o.hardwareMap.getAll(LynxModule.class);
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
@@ -94,8 +96,8 @@ public class Robot {
             shooter.periodic();
             turret.periodic();
             hood.periodic();
-            lights.periodic();
-            limeLight.periodic();
+//            lights.periodic();
+//            limeLight.periodic();
         }));
 
         loopTimer.reset();
@@ -119,8 +121,8 @@ public class Robot {
         turret.debug();
         hood.debug();
         sotm.debug();
-        lights.debug();
-        limeLight.debug();
+//        lights.debug();
+//        limeLight.debug();
 
         telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
         telemetry.update();
@@ -138,8 +140,8 @@ public class Robot {
         shooter.resetForTeleOp();
         turret.resetForTeleOp();
         hood.resetForTeleOp();
-        lights.resetForTeleOp();
-        limeLight.resetForTeleOp();
+//        lights.resetForTeleOp();
+//        limeLight.resetForTeleOp();
     }
 
 
@@ -154,8 +156,8 @@ public class Robot {
         shooter.resetForAutonomous();
         turret.resetForAutonomous();
         hood.resetForAutonomous();
-        lights.resetForAutonomous();
-        limeLight.resetForAutonomous();
+//        lights.resetForAutonomous();
+//        limeLight.resetForAutonomous();
     }
 
 
