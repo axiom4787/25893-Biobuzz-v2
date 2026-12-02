@@ -14,38 +14,21 @@ public class Lights extends Subsystem {
     private final GoBildaPrismDriver lights;
 
     private enum State {
-        AIM_BAR_FULL(12),
-        AIM_BAR_10(10),
-        AIM_BAR_8(8),
-        AIM_BAR_6(6),
-        AIM_BAR_4(4),
-        AIM_BAR_2(2),
-        AIM_BAR_EMPTY(0),
-        OUTSIDE_LAUNCH_ZONE,
-        OUTSIDE_TURRET_RANGE,
-        SHOOTING,
-        OFF;
-
-        State(int aimBarWidth) {
-            this.aimBarWidth = aimBarWidth;
-        }
-
-        State() {}
-
-        int aimBarWidth = -1;
+        OFF,
+        READY,
+        GETTING_THERE,
+        UNABLE_TO_SCORE,
     }
     private State state = State.OFF;
 
-    private static final PrismAnimations.Solid RED_BACKGROUND = new PrismAnimations.Solid(Color.RED);
-    private static final PrismAnimations.Blink PURPLE_BLINK = new PrismAnimations.Blink(Color.PURPLE, Color.TRANSPARENT);
+    private static final PrismAnimations.Solid SOLID_RED = new PrismAnimations.Solid(Color.RED);
     private static final PrismAnimations.Solid SOLID_YELLOW = new PrismAnimations.Solid(Color.YELLOW);
-    private static final PrismAnimations.Rainbow RAINBOW = new PrismAnimations.Rainbow();
+    private static final PrismAnimations.Solid SOLID_GREEN = new PrismAnimations.Solid(Color.GREEN);
 
     static {
-        RED_BACKGROUND.setIndexes(0, 23);
-        PURPLE_BLINK.setIndexes(0, 23);
+        SOLID_RED.setIndexes(0, 23);
         SOLID_YELLOW.setIndexes(0, 23);
-        RAINBOW.setIndexes(0, 23);
+        SOLID_GREEN.setIndexes(0, 23);
     }
 
 
@@ -56,75 +39,50 @@ public class Lights extends Subsystem {
         lights.setStripLength(24);
     }
 
-    private PrismAnimations.Solid greenBar(int width, int offset) {
-        PrismAnimations.Solid greenBar = new PrismAnimations.Solid(Color.GREEN);
-
-        int startIndex = (12 - width) / 2;
-        int stopIndex = startIndex + width - 1;
-
-        greenBar.setIndexes(startIndex + offset, stopIndex + offset);
-        greenBar.setBrightness(50);
-
-        return greenBar;
-    }
-
     @Override
+    @SuppressWarnings("StatementWithEmptyBody")
     public void periodic() {
         State lastState = state;
 
         double turretErrDeg = Math.toDegrees(Math.abs(r.turret.getErrorRadians()));
-        if (!r.drivetrain.isInScoringZone()) {
-            state = State.OUTSIDE_LAUNCH_ZONE;
-        } else if (!r.blocker.isBlocking()) {
-            state = State.SHOOTING;
+
+        if (state == State.OFF) {
+            // Don't do any checking if lights are supposed to be off
+
+        } else if (!r.drivetrain.isInScoringZone()) {
+            state = State.UNABLE_TO_SCORE;
+
         } else if (!r.turret.canAchieveUnclippedTarget()) {
-            state = State.OUTSIDE_TURRET_RANGE;
-        } else if (turretErrDeg <= 1) {
-            state = State.AIM_BAR_FULL;
-        } else if (turretErrDeg <= 2) {
-            state = State.AIM_BAR_10;
-        } else if (turretErrDeg <= 4) {
-            state = State.AIM_BAR_8;
-        } else if (turretErrDeg <= 8) {
-            state = State.AIM_BAR_6;
-        } else if (turretErrDeg <= 12) {
-            state = State.AIM_BAR_4;
-        } else if (turretErrDeg <= 20) {
-            state = State.AIM_BAR_2;
+            state = State.UNABLE_TO_SCORE;
+
+        } else if (!r.shooter.isReady()) {
+            state = State.GETTING_THERE;
+
+        } else if (turretErrDeg > 8) {
+            state = State.GETTING_THERE;
+
         } else {
-            state = State.AIM_BAR_EMPTY;
+            state = State.READY;
         }
 
         // Don't update the lights if the state is the same as before
         if (state == lastState) return;
-        if (false) return;
 
         lights.clearAllAnimations();
 
         switch (state) {
             case OFF: break;
-            case SHOOTING:
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RAINBOW);
+
+            case READY:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_GREEN);
                 break;
 
-            case OUTSIDE_LAUNCH_ZONE:
+            case GETTING_THERE:
                 lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_YELLOW);
                 break;
 
-            case OUTSIDE_TURRET_RANGE:
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, PURPLE_BLINK);
-                break;
-
-            case AIM_BAR_EMPTY:
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, RED_BACKGROUND);
-            case AIM_BAR_2:
-            case AIM_BAR_4:
-            case AIM_BAR_6:
-            case AIM_BAR_8:
-            case AIM_BAR_10:
-            case AIM_BAR_FULL:
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_1, greenBar(state.aimBarWidth, 0));
-                lights.insertAndUpdateAnimation(LayerHeight.LAYER_2, greenBar(state.aimBarWidth, 12));
+            case UNABLE_TO_SCORE:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_RED);
                 break;
         }
     }
