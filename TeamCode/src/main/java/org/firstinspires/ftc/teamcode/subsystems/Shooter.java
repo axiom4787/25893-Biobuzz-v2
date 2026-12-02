@@ -103,12 +103,14 @@ public class Shooter extends Subsystem {
             case FIXED_VELOCITY:
                 targetVelocity = 1040;
                 break;
+            case AUTO_VELOCITY_SOTM:
+                if (r.drivetrain.isInScoringZone()) {
+                    targetVelocity = r.sotm.getFlywheelTPS();
+                    break;
+                }
             case AUTO_VELOCITY_REGRESSION:
                 double dist = r.drivetrain.getDistanceToGoal();
                 targetVelocity = getVelocityForDistance(dist);
-                break;
-            case AUTO_VELOCITY_SOTM:
-                targetVelocity = r.sotm.getFlywheelTPS();
                 break;
             case TUNING:
                 if (r.gamepad.dpadUpWasPressed()) {
@@ -139,7 +141,11 @@ public class Shooter extends Subsystem {
 
         power = power * (VOLTAGE_WHEN_TUNED / currentVoltage);
 
-        shooter.setPower(power > 0 ? power : 0);
+        if (Double.isFinite(power)) {
+            shooter.setPower(power > 0 ? power : 0);
+        } else {
+            r.telemetry.addData("shooter bad :(", power);
+        }
     }
 
     @SuppressLint("DefaultLocale")

@@ -25,11 +25,9 @@ public class Teleop extends OpMode {
     public void start() {
         robot.start();
         robot.resetForTeleop();
-//        robot.turret.resetPosition();
-//        robot.shooter.state = Shooter.State.DISABLED;
         robot.turret.state = Turret.State.DISABLED;
-        robot.shooter.state = Shooter.State.AUTO_VELOCITY_SOTM;
-
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY_REGRESSION;
+        robot.limeLight.active = true;
     }
 
     @Override
@@ -84,10 +82,10 @@ public class Teleop extends OpMode {
         }
 
         if (gamepad1.bWasPressed()) {
-            if (robot.turret.state == Turret.State.AUTO_AIM) {
-                robot.turret.state = Turret.State.DISABLED;
-            } else {
+            if (robot.turret.state == Turret.State.DISABLED) {
                 robot.turret.state = Turret.State.AUTO_AIM;
+            } else {
+                robot.turret.state = Turret.State.DISABLED;
             }
         }
     }

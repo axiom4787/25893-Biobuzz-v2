@@ -54,25 +54,26 @@ public class Constants {
             )
     );
 
-    public static final double RIGHT_GOAL_Y = 55;
-    public static final double LEFT_GOAL_Y = FIELD_WIDTH - 55;
+    public static final double RIGHT_GOAL_Y = 55.1654;
+    public static final double LEFT_GOAL_Y = FIELD_WIDTH - RIGHT_GOAL_Y;
+    public static final double SCORING_ZONE_WIDTH = 48;
     public static final PolygonZone RIGHT_SCORING_ZONE = new PolygonZone(
             new Point(0, 0),
             new Point(FIELD_WIDTH, 0),
-            new Point(FIELD_WIDTH, RIGHT_GOAL_Y),
-            new Point(0, RIGHT_GOAL_Y)
+            new Point(FIELD_WIDTH, SCORING_ZONE_WIDTH),
+            new Point(0, SCORING_ZONE_WIDTH)
     );
     public static final PolygonZone LEFT_SCORING_ZONE = new PolygonZone(
             new Point(0, FIELD_WIDTH),
             new Point(FIELD_WIDTH, FIELD_WIDTH),
-            new Point(FIELD_WIDTH, LEFT_GOAL_Y),
-            new Point(0, LEFT_GOAL_Y)
+            new Point(FIELD_WIDTH, FIELD_WIDTH - SCORING_ZONE_WIDTH),
+            new Point(0, FIELD_WIDTH - SCORING_ZONE_WIDTH)
     );
 
     // center of the hive's front face
     // adjusted a bit down because there is less valid scoring area in the top triangle than in the bottom rectangle
     public static final Position RIGHT_GOAL = new Position(DistanceUnit.INCH,
-            58.8976, 55.1654, 58.3307, 0);
+            58.8976, RIGHT_GOAL_Y, 58.3307, 0);
     public static final Position LEFT_GOAL = new Position(DistanceUnit.INCH,
             RIGHT_GOAL.x, FIELD_WIDTH-RIGHT_GOAL.y, RIGHT_GOAL.z, 0);
 

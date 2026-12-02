@@ -25,6 +25,7 @@ public class LimeLight extends Subsystem {
     private static final double MINIMUM_CONF = 0.7;
     private static final boolean isRedAlliance = true; // TODO: make selectable
     private final Limelight3A limeLight;
+    private int loop;
 
     private LLResult current_result;
     private Pose3D botpose;
@@ -54,16 +55,17 @@ public class LimeLight extends Subsystem {
     }
 
     public Pose getVisionPose() {
-        double x = 70.75 - botpose.getPosition().y * 39.3701;
+        double x = 70.75 + botpose.getPosition().y * 39.3701;
         double y = 70.75 - botpose.getPosition().x * 39.3701;
         double heading_deg = botpose.getOrientation().getYaw();
-        double heading_rad = Math.toRadians(heading_deg + 180.0);
+        double heading_rad = Math.toRadians(heading_deg + 270.0);
         return new Pose(x, y, heading_rad);
     }
 
     public boolean shouldUpdate() {
+        if (true) return false;
         if (Math.hypot(r.drivetrain.velocity().vx, r.drivetrain.velocity().vy) > 2.0) return false;
-        if (r.drivetrain.velocity().omega > 0.5) return false;
+        if (Math.abs(r.drivetrain.velocity().omega) > Math.toRadians(20)) return false;
         if (current_result.getFiducialResults().size() < 2) return false;
 
         /*List<LLResultTypes.FiducialResult> results = current_result.getFiducialResults();
@@ -81,7 +83,7 @@ public class LimeLight extends Subsystem {
 
     @Override
     public void periodic() {
-        if (false == true) return;
+        if (++loop % 50 != 0) return;
 
         int pipelineIndex = getPipelineByPose();
         if (limeLight.getStatus().getPipelineIndex() != pipelineIndex) limeLight.pipelineSwitch(pipelineIndex);
@@ -100,6 +102,7 @@ public class LimeLight extends Subsystem {
 
     @Override
     public void debug() {
+        if (current_result == null) return;
         r.telemetry.addLine("== Lime Light ==");
 
         List<LLResultTypes.FiducialResult> res = current_result.getFiducialResults();

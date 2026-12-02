@@ -97,7 +97,7 @@ public class Lights extends Subsystem {
 
         // Don't update the lights if the state is the same as before
         if (state == lastState) return;
-        if (false == true) return;
+        if (false) return;
 
         lights.clearAllAnimations();
 

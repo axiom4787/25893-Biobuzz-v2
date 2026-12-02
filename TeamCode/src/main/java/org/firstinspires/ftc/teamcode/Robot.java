@@ -4,8 +4,6 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
-import com.bylazar.telemetry.PanelsTelemetry;
-import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.Scheduler;
@@ -57,8 +55,8 @@ public class Robot {
     public final Shooter shooter;
     public final Turret turret;
     public final Hood hood;
-//    public final Lights lights;
-//    public final LimeLight limeLight;
+    public final Lights lights;
+    public final LimeLight limeLight;
 
     public Robot(OpMode o) {
         this.o = o;
@@ -76,8 +74,8 @@ public class Robot {
         shooter = new Shooter(this);
         turret = new Turret(this);
         hood = new Hood(this);
-//        lights = new Lights(this);
-//        limeLight = new LimeLight(this);
+        lights = new Lights(this);
+        limeLight = new LimeLight(this);
 
         allHubs = o.hardwareMap.getAll(LynxModule.class);
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
@@ -96,8 +94,8 @@ public class Robot {
             shooter.periodic();
             turret.periodic();
             hood.periodic();
-//            lights.periodic();
-//            limeLight.periodic();
+            lights.periodic();
+            limeLight.periodic();
         }));
 
         loopTimer.reset();
@@ -121,8 +119,8 @@ public class Robot {
         turret.debug();
         hood.debug();
         sotm.debug();
-//        lights.debug();
-//        limeLight.debug();
+        lights.debug();
+        limeLight.debug();
 
         telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
         telemetry.update();
@@ -140,8 +138,8 @@ public class Robot {
         shooter.resetForTeleOp();
         turret.resetForTeleOp();
         hood.resetForTeleOp();
-//        lights.resetForTeleOp();
-//        limeLight.resetForTeleOp();
+        lights.resetForTeleOp();
+        limeLight.resetForTeleOp();
     }
 
 
@@ -156,8 +154,8 @@ public class Robot {
         shooter.resetForAutonomous();
         turret.resetForAutonomous();
         hood.resetForAutonomous();
-//        lights.resetForAutonomous();
-//        limeLight.resetForAutonomous();
+        lights.resetForAutonomous();
+        limeLight.resetForAutonomous();
     }
 
 
