@@ -49,7 +49,7 @@ public class Drivetrain extends Subsystem {
     }
 
     public Position getGoalPos() {
-        return pose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL : Constants.RIGHT_GOAL;
+        return pose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL_TARGET : Constants.RIGHT_GOAL_TARGET;
     }
 
     public double getDistanceToGoal() {
