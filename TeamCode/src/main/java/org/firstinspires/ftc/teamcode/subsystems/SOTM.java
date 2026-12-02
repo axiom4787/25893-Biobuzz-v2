@@ -50,20 +50,26 @@ public class SOTM extends Subsystem {
         double heading = robotPose.heading();
         double omega = robotVel.omega;
 
-        // tangential velocity of the turret due to forward offset and robot rotational velocity
-        double vRotFieldX = -omega * Constants.TURRET_FORWARD_OFFSET * Math.sin(heading);
-        double vRotFieldY = omega * Constants.TURRET_FORWARD_OFFSET * Math.cos(heading);
+        // account for input/output latency: predict heading and position at launch time
+        double futureHeading = heading + omega * SYSTEM_LATENCY_SEC;
+        double futureRobotX = robotPose.x() + robotVel.vx * SYSTEM_LATENCY_SEC;
+        double futureRobotY = robotPose.y() + robotVel.vy * SYSTEM_LATENCY_SEC;
 
-        // combined robot velocity + turret tangential velocity = ultimate crandall capabilities
+        // tangential velocity of the turret at future heading when ball is released
+        double vRotFieldX = -omega * Constants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
+        double vRotFieldY = omega * Constants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
+
+        // combined robot velocity + turret tangential velocity at launch time = ultimate butter chicken order
         double turretVelX = robotVel.vx + vRotFieldX;
         double turretVelY = robotVel.vy + vRotFieldY;
 
-        // account for input/output lag (we will have none because we are Too Good)
-        Pose futurePose = robotPose.plus(robotVel.toVector2D().toPose().times(SYSTEM_LATENCY_SEC));
+        double futureTurretX = futureRobotX + Constants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
+        double futureTurretY = futureRobotY + Constants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
+
         Position targetPos = r.drivetrain.getGoalPos();
 
-        double dx = targetPos.x - futurePose.x();
-        double dy = targetPos.y - futurePose.y();
+        double dx = targetPos.x - futureTurretX;
+        double dy = targetPos.y - futureTurretY;
         double dz = Constants.GOAL_ABOVE_TURRET;
 
         // Deming approved Kinematic Equations
@@ -108,7 +114,7 @@ public class SOTM extends Subsystem {
         this.flywheelTPS = TPSFromLaunchVel(launchVel3D);
         this.hoodPosition = (Constants.MAX_HOOD_ANGLE - hoodAngle)
                 / (Constants.MAX_HOOD_ANGLE - Constants.MIN_HOOD_ANGLE); // map 65 deg to 0, 17.5 deg to 1
-        this.turretAngleRad = Angle.normalizeSigned(turretAngleFieldRel - (robotPose.heading() + Math.PI));
+        this.turretAngleRad = Angle.normalizeSigned(turretAngleFieldRel - (futureHeading + Math.PI));
     }
 
     @Override

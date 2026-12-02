@@ -70,7 +70,7 @@ public class Constants {
     // turret constraints
     public static final double MAX_SAFE_SHOOTER_TPS = 2200;
     public static final double FLYWHEEL_RADIUS = 1.89;
-    public static final double TURRET_FORWARD_OFFSET = 0.762; // the cad does not lie
+    public static final double TURRET_FORWARD_OFFSET = -0.762; // the cad does not lie
     public static final double BALL_LAUNCH_HEIGHT = 11.36; // top of turret-ish, inches
     public static final double MAX_HOOD_ANGLE = Math.toRadians(65); // radians
     public static final double MIN_HOOD_ANGLE = Math.toRadians(17.5); // radians, just for ref
