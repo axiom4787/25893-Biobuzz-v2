@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.CachingVoltageSensor;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
@@ -20,7 +21,8 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 public class Shooter extends Subsystem {
     private final CachingDcMotorEx shooter;
-    private VoltageSensor voltageSensor;
+    private final CachingVoltageSensor voltageSensor;
+
     private double targetVelocity = 0;
 
     private final Controller velocityController = Controller.sum(
@@ -30,8 +32,6 @@ public class Shooter extends Subsystem {
     );
 
     private static final double VOLTAGE_WHEN_TUNED = 13.6;
-    private static final double DEFAULT_VOLTAGE = 12.5;
-    private boolean voltageSensorInitialized = false;
 
     public enum State {
         AUTO_VELOCITY_REGRESSION,
@@ -49,19 +49,7 @@ public class Shooter extends Subsystem {
         shooter.setDirection(DcMotorSimple.Direction.FORWARD);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        initVoltageSensor(); // TODO: move this call to optimal location in robot init
-    }
-
-    public void initVoltageSensor() {
-        for (VoltageSensor v : r.hardwareMap.voltageSensor) {
-            try {
-                if (v.getVoltage() > 0.0) {
-                    voltageSensor = v;
-                    voltageSensorInitialized = true;
-                    break;
-                }
-            } catch (Exception ignored) {}
-        }
+        voltageSensor = new CachingVoltageSensor(r.hardwareMap);
     }
 
     public Command setState(State state) {
@@ -130,14 +118,7 @@ public class Shooter extends Subsystem {
         double velocityError = getVelocityError();
         double power = velocityController.calculate(targetVelocity, velocityError);
 
-        double currentVoltage = DEFAULT_VOLTAGE;
-        if (voltageSensorInitialized) {
-            try {
-                double sensorVoltage = voltageSensor.getVoltage();
-                if (sensorVoltage > 0)
-                    currentVoltage = sensorVoltage;
-            } catch (Exception ignored) {}
-        }
+        double currentVoltage = voltageSensor.getVoltage();
 
         power = power * (VOLTAGE_WHEN_TUNED / currentVoltage);
 
