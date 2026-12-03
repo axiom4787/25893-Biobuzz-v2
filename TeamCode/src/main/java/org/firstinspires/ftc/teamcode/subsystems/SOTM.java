@@ -37,9 +37,10 @@ public class SOTM extends Subsystem {
     }
 
     public static final double g = 386.09; // gravity, inches/sec/sec
-    public static final double SYSTEM_LATENCY_SEC = 0.015; // loop times
+    public static final double SYSTEM_LATENCY_SEC = 0.075;
 
     private double launchVel3D = 0;
+    private boolean isShotValid = false;
 
     @Override
     public void periodic()
@@ -90,17 +91,17 @@ public class SOTM extends Subsystem {
 
             // butter chicken is extra
             double dhClamped = Math.max(dh, Constants.MIN_HORIZONTAL_FROM_GOAL);
-            double scale = dhClamped / Math.max(dh, 1e-4);
+//            double scale = dhClamped / Math.max(dh, 1e-4);
 
             // naan is extra
-            double effectiveDx = dx * scale;
-            double effectiveDy = dy * scale;
+//            double effectiveDx = dx * scale;
+//            double effectiveDy = dy * scale;
 
             timeOfFlight = Math.sqrt(2*(dhClamped*Math.tan(Constants.MAX_HOOD_ANGLE)-dz)/g); // works on my machine
 
             // recalc velocities using new TOF + turret velocity
-            launchVelX = effectiveDx/timeOfFlight - turretVelX;
-            launchVelY = effectiveDy/timeOfFlight - turretVelY;
+            launchVelX = dx/timeOfFlight - turretVelX;
+            launchVelY = dy/timeOfFlight - turretVelY;
             launchVelXY = Math.hypot(launchVelX, launchVelY);
             launchVelZ = launchVelXY*Math.tan(Constants.MAX_HOOD_ANGLE);
         }
@@ -115,11 +116,22 @@ public class SOTM extends Subsystem {
         this.hoodPosition = (Constants.MAX_HOOD_ANGLE - hoodAngle)
                 / (Constants.MAX_HOOD_ANGLE - Constants.MIN_HOOD_ANGLE); // map 65 deg to 0, 17.5 deg to 1
         this.turretAngleRad = Angle.normalizeSigned(turretAngleFieldRel - (futureHeading + Math.PI));
+
+        // Shot is valid if turret distance clears dynamic cutoff and flywheel TPS is not saturated
+        double robotSpeed = robotVel.toVector2D().magnitude();
+        double dynamicMinDistance = Constants.MIN_HORIZONTAL_FROM_GOAL + 0.08 * robotSpeed;
+        double dhReal = Math.hypot(dx, dy);
+        this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < Constants.MAX_SAFE_SHOOTER_TPS);
     }
 
     @Override
     public void debug() {
         r.telemetry.addData("Shooter Commanded Vel", launchVel3D);
+        r.telemetry.addData("SOTM - Shot Valid", isShotValid);
+    }
+
+    public boolean isShotValid() {
+        return isShotValid;
     }
 
     public double getFlywheelTPS() {

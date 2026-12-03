@@ -59,7 +59,7 @@ public class Constants {
     public static final double RIGHT_GOAL_LIP_Y = 52.3622;
     public static final double LEFT_GOAL_LIP_Y = FIELD_WIDTH - RIGHT_GOAL_LIP_Y;
     public static final double GOAL_LIP_HEIGHT = 53.4645; // bot dogs reference
-    public static final double GOAL_VERT_CLEARANCE = 2; // how much to clear lip by
+    public static final double GOAL_VERT_CLEARANCE = 2.75; // how much to clear lip by
     public static final double TARGET_HEIGHT = GOAL_LIP_HEIGHT + GOAL_VERT_CLEARANCE;
     public static final double GOAL_CENTER_X = 58.8976;
     public static final Position RIGHT_GOAL_TARGET = new Position(DistanceUnit.INCH,
@@ -76,21 +76,21 @@ public class Constants {
     public static final double MIN_HOOD_ANGLE = Math.toRadians(17.5); // radians, just for ref
     public static final double GOAL_ABOVE_TURRET = TARGET_HEIGHT - BALL_LAUNCH_HEIGHT;
     public static final double MIN_HORIZONTAL_FROM_GOAL = 30.5; // calculated with desmos I promise
-    public static final double RIGHT_SCORING_ZONE_BOUND
-            = RIGHT_GOAL_LIP_Y - MIN_HORIZONTAL_FROM_GOAL;
-    public static final double LEFT_SCORING_ZONE_BOUND = FIELD_WIDTH - RIGHT_SCORING_ZONE_BOUND;
+//    public static final double RIGHT_SCORING_ZONE_BOUND
+//            = RIGHT_GOAL_LIP_Y - MIN_HORIZONTAL_FROM_GOAL;
+//    public static final double LEFT_SCORING_ZONE_BOUND = FIELD_WIDTH - RIGHT_SCORING_ZONE_BOUND;
 
     public static final PolygonZone RIGHT_SCORING_ZONE = new PolygonZone(
             new Point(0, 0),
             new Point(FIELD_WIDTH, 0),
-            new Point(FIELD_WIDTH, RIGHT_SCORING_ZONE_BOUND),
-            new Point(0, RIGHT_SCORING_ZONE_BOUND)
+            new Point(FIELD_WIDTH, RIGHT_GOAL_LIP_Y),
+            new Point(0, RIGHT_GOAL_LIP_Y)
     );
     public static final PolygonZone LEFT_SCORING_ZONE = new PolygonZone(
             new Point(0, FIELD_WIDTH),
             new Point(FIELD_WIDTH, FIELD_WIDTH),
-            new Point(FIELD_WIDTH, LEFT_SCORING_ZONE_BOUND),
-            new Point(0, LEFT_SCORING_ZONE_BOUND)
+            new Point(FIELD_WIDTH, LEFT_GOAL_LIP_Y),
+            new Point(0, LEFT_GOAL_LIP_Y)
     );
 
 

@@ -18,7 +18,7 @@ public class Teleop extends OpMode {
     @Override
     public void init() {
         robot = new Robot(this);
-        gamepad1.setTriggerThreshold(0.2f);
+        gamepad1.setTriggerThreshold(0.3f);
     }
 
     @Override
@@ -26,7 +26,7 @@ public class Teleop extends OpMode {
         robot.start();
         robot.resetForTeleop();
         robot.turret.state = Turret.State.DISABLED;
-        robot.shooter.state = Shooter.State.AUTO_VELOCITY_REGRESSION;
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY_SOTM;
         robot.limeLight.active = true;
     }
 
@@ -36,11 +36,15 @@ public class Teleop extends OpMode {
         robot.periodic();
         robot.debug();
 
+        double trigger = gamepad1.right_trigger;
+        double slowdownMultiplier = (trigger > 0.05f) ? 0.5 : 1;
+
+
         // Field centric driving
         robot.drivetrain.drive(ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                -gamepad1.left_stick_y * slowdownMultiplier,
+                -gamepad1.left_stick_x * slowdownMultiplier,
+                -gamepad1.right_stick_x * slowdownMultiplier,
                 robot.drivetrain.pose().heading()
         ), false);
 
@@ -83,7 +87,7 @@ public class Teleop extends OpMode {
 
         if (gamepad1.bWasPressed()) {
             if (robot.turret.state == Turret.State.DISABLED) {
-                robot.turret.state = Turret.State.AUTO_AIM;
+                robot.turret.state = Turret.State.AUTO_AIM_WITH_SOTM;
             } else {
                 robot.turret.state = Turret.State.DISABLED;
             }

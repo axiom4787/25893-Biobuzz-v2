@@ -40,7 +40,7 @@ public class Shooter extends Subsystem {
         DISABLED,
         TUNING,
     }
-    public State state = State.AUTO_VELOCITY_REGRESSION;
+    public State state = State.AUTO_VELOCITY_SOTM;
 
     public Shooter(Robot r) {
         super(r);
@@ -57,6 +57,9 @@ public class Shooter extends Subsystem {
     }
 
     public boolean isReady() {
+        if (state == State.AUTO_VELOCITY_SOTM && !r.sotm.isShotValid()) {
+            return false;
+        }
         return getVelocityError() < 150;
     }
 
@@ -92,10 +95,8 @@ public class Shooter extends Subsystem {
                 targetVelocity = 1040;
                 break;
             case AUTO_VELOCITY_SOTM:
-                if (r.drivetrain.isInScoringZone()) {
-                    targetVelocity = r.sotm.getFlywheelTPS();
-                    break;
-                }
+                targetVelocity = r.sotm.getFlywheelTPS();
+                break;
             case AUTO_VELOCITY_REGRESSION:
                 double dist = r.drivetrain.getDistanceToGoal();
                 targetVelocity = getVelocityForDistance(dist);
@@ -135,6 +136,8 @@ public class Shooter extends Subsystem {
         r.telemetry.addLine("Shooter");
         r.telemetry.addData("- Actual Velocity", (int) getActualVelocity());
         r.telemetry.addData("- Target Velocity", (int) targetVelocity);
+        r.telemetry.addData("- Regression Velocity",
+                (int) getVelocityForDistance(r.drivetrain.getDistanceToGoal()));
         r.telemetry.addData("- Velocity Error", (int) getVelocityError());
     }
 }

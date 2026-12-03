@@ -10,6 +10,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.skeletonarmy.marrow.zones.Point;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Constants;
@@ -52,21 +53,33 @@ public class Drivetrain extends Subsystem {
         return pose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL_TARGET : Constants.RIGHT_GOAL_TARGET;
     }
 
-    public double getDistanceToGoal() {
+    public Position getTurretPos() {
         Pose robotPose = pose();
+        double heading = robotPose.heading();
+        return new Position(DistanceUnit.INCH,
+                robotPose.x() + Constants.TURRET_FORWARD_OFFSET * Math.cos(heading),
+                robotPose.y() + Constants.TURRET_FORWARD_OFFSET * Math.sin(heading),
+                Constants.BALL_LAUNCH_HEIGHT,
+                0);
+    }
+
+    public double getDistanceToGoal() {
+        Position turretPos = getTurretPos();
         Position goalPose = getGoalPos();
 
-        double dx = robotPose.x() - goalPose.x;
-        double dy = robotPose.y() - goalPose.y;
+        double dx = turretPos.x - goalPose.x;
+        double dy = turretPos.y - goalPose.y;
 
         return Math.hypot(dx, dy);
     }
 
     public boolean isInScoringZone() {
-        Pose robotPose = pose();
-        Point robot = new Point(robotPose.x(), robotPose.y());
-        return Constants.LEFT_SCORING_ZONE.contains(robot)
-                || Constants.RIGHT_SCORING_ZONE.contains(robot);
+        Position turretPos = getTurretPos();
+        Point turret = new Point(turretPos.x, turretPos.y);
+        boolean inZone = Constants.LEFT_SCORING_ZONE.contains(turret)
+                || Constants.RIGHT_SCORING_ZONE.contains(turret);
+        boolean awayFromGoal = getDistanceToGoal() > Constants.MIN_HORIZONTAL_FROM_GOAL;
+        return inZone && awayFromGoal;
     }
 
     public Follower follower() {

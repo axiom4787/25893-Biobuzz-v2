@@ -19,7 +19,7 @@ public class Lights extends Subsystem {
         GETTING_THERE,
         UNABLE_TO_SCORE,
     }
-    private State state = State.OFF;
+    private State state = State.READY;
 
     private static final PrismAnimations.Solid SOLID_RED = new PrismAnimations.Solid(Color.RED);
     private static final PrismAnimations.Solid SOLID_YELLOW = new PrismAnimations.Solid(Color.YELLOW);
@@ -49,7 +49,7 @@ public class Lights extends Subsystem {
         if (state == State.OFF) {
             // Don't do any checking if lights are supposed to be off
 
-        } else if (!r.drivetrain.isInScoringZone()) {
+        } else if (!r.drivetrain.isInScoringZone() || !r.sotm.isShotValid()) {
             state = State.UNABLE_TO_SCORE;
 
         } else if (!r.turret.canAchieveUnclippedTarget()) {
