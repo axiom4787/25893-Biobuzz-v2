@@ -13,9 +13,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 
 
 @Disabled // Run SoloRightTwoTipCareful
@@ -41,7 +42,7 @@ public class SoloRightTwoTipAggressive extends LinearOpMode {
 
                 sequential( // Move to the garden and wait to intake those pollen
                         robot.follow(Paths.StartToGarden),
-                        waitMs(Constants.GARDEN_INTAKE_TIME)
+                        waitMs(RobotConstants.GARDEN_INTAKE_TIME)
                 ).raceWith( // ...while intaking from the ground
                         robot.collectGround()
                 ),
@@ -52,9 +53,9 @@ public class SoloRightTwoTipAggressive extends LinearOpMode {
                 sequential( // Move to flower, score, and move to goal
                         waitMs(800),
 
-                        robot.follow(Paths.LeftToFar.with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.5))),
+                        robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.maxPathSpeed.at(0.5))),
 
-                        robot.shootAll(Constants.FLOWER_INTAKE_TIME),
+                        robot.shootAll(RobotConstants.FLOWER_INTAKE_TIME),
 
                         robot.follow(Paths.FarToPark)
                 ).raceWith( // ...while the flower arm is down

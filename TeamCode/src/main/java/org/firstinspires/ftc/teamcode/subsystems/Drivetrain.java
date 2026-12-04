@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import android.annotation.SuppressLint;
 
-import com.bylazar.field.FieldManager;
-import com.bylazar.field.PanelsField;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -15,7 +13,8 @@ import com.skeletonarmy.marrow.zones.Point;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
+import org.firstinspires.ftc.teamcode.util.FieldConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -28,7 +27,7 @@ public class Drivetrain extends Subsystem {
     public Drivetrain(Robot r) {
         super(r);
 
-        follower = org.firstinspires.ftc.teamcode.pedro.Constants.create(r.hardwareMap);
+        follower = PedroConstants.create(r.hardwareMap);
     }
 
     public void drive(DrivePowers powers, boolean hold) {
@@ -52,16 +51,16 @@ public class Drivetrain extends Subsystem {
     }
 
     public Position getGoalPos() {
-        return pose().y() > Constants.HALF_FIELD_WIDTH ? Constants.LEFT_GOAL_TARGET : Constants.RIGHT_GOAL_TARGET;
+        return pose().y() > FieldConstants.HALF_FIELD_WIDTH ? FieldConstants.LEFT_GOAL_TARGET : FieldConstants.RIGHT_GOAL_TARGET;
     }
 
     public Position getTurretPos() {
         Pose robotPose = pose();
         double heading = robotPose.heading();
         return new Position(DistanceUnit.INCH,
-                robotPose.x() + Constants.TURRET_FORWARD_OFFSET * Math.cos(heading),
-                robotPose.y() + Constants.TURRET_FORWARD_OFFSET * Math.sin(heading),
-                Constants.BALL_LAUNCH_HEIGHT,
+                robotPose.x() + FieldConstants.TURRET_FORWARD_OFFSET * Math.cos(heading),
+                robotPose.y() + FieldConstants.TURRET_FORWARD_OFFSET * Math.sin(heading),
+                FieldConstants.BALL_LAUNCH_HEIGHT,
                 0);
     }
 
@@ -78,9 +77,9 @@ public class Drivetrain extends Subsystem {
     public boolean isInScoringZone() {
         Position turretPos = getTurretPos();
         Point turret = new Point(turretPos.x, turretPos.y);
-        boolean inZone = Constants.LEFT_SCORING_ZONE.contains(turret)
-                || Constants.RIGHT_SCORING_ZONE.contains(turret);
-        boolean awayFromGoal = getDistanceToGoal() > Constants.MIN_HORIZONTAL_FROM_GOAL;
+        boolean inZone = FieldConstants.LEFT_SCORING_ZONE.contains(turret)
+                || FieldConstants.RIGHT_SCORING_ZONE.contains(turret);
+        boolean awayFromGoal = getDistanceToGoal() > FieldConstants.MIN_HORIZONTAL_FROM_GOAL;
         return inZone && awayFromGoal;
     }
 

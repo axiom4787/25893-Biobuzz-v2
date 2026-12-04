@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 
 
 @Autonomous
@@ -32,13 +32,13 @@ public class ColinAuto extends LinearOpMode {
                 robot.descorer.deploy(),
                 robot.follow(Paths.startToFarFlower()), // Go to far flower
                 robot.intake.in(),
-                robot.shootAll(Constants.FLOWER_INTAKE_TIME), // Intake and shoot far flower
+                robot.shootAll(RobotConstants.FLOWER_INTAKE_TIME), // Intake and shoot far flower
                 robot.intake.idle(),
                 robot.follow(Paths.farFlowerToAllianceFLower()), // Go to alliance flower
 
                 race( // Intake from alliance flower (descorer is already down)
                         robot.collectGround(),
-                        waitMs(Constants.FLOWER_INTAKE_TIME)
+                        waitMs(RobotConstants.FLOWER_INTAKE_TIME)
                 ),
 
                 robot.descorer.stow(),

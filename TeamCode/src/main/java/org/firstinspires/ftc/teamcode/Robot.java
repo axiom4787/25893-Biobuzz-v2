@@ -18,7 +18,6 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerDescorer;
@@ -31,7 +30,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Alliance;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
@@ -142,7 +141,7 @@ public class Robot {
                 blocker.unblock(),
                 intake.in(),
                 transfer.in(),
-                waitMs(Constants.SHOOT_TIME + additionalShootTime),
+                waitMs(RobotConstants.SHOOT_TIME + additionalShootTime),
                 blocker.block(),
                 intake.idle(),
                 transfer.idle()

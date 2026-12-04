@@ -8,7 +8,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 
 @SuppressWarnings("SuspiciousNameCombination")
-public class Constants {
+public class FieldConstants {
     public static final double FIELD_WIDTH = 141.5;
     public static final double HALF_FIELD_WIDTH = FIELD_WIDTH / 2;
 
@@ -92,12 +92,4 @@ public class Constants {
             new Point(FIELD_WIDTH, LEFT_GOAL_LIP_Y),
             new Point(0, LEFT_GOAL_LIP_Y)
     );
-
-
-
-
-    // TODO: NEED HEAVY TUNING
-    public static final double SHOOT_TIME = 3000;
-    public static final double FLOWER_INTAKE_TIME = 3000;
-    public static final double GARDEN_INTAKE_TIME = 2000;
 }

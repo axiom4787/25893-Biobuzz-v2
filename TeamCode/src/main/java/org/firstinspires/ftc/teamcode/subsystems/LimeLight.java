@@ -10,7 +10,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Alliance;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.FieldConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
@@ -44,7 +44,7 @@ public class LimeLight extends Subsystem {
     }
 
     public int getPipelineByPose() {
-        boolean onRightSide = r.drivetrain.pose().y() < Constants.HALF_FIELD_WIDTH;
+        boolean onRightSide = r.drivetrain.pose().y() < FieldConstants.HALF_FIELD_WIDTH;
 
         // right side red alliance and left side blue alliance is audience tags
         // left side red alliance and right side blue alliance is scoring tags

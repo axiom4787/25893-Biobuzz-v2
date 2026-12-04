@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 
 
 @Autonomous
@@ -34,7 +34,7 @@ public class Auto1 extends LinearOpMode {
 
                 sequential(
                         robot.follow(Paths.StartGeorge),
-                        waitMs(Constants.GARDEN_INTAKE_TIME)
+                        waitMs(RobotConstants.GARDEN_INTAKE_TIME)
                 ).raceWith(
                         robot.collectGround()
                 ),
