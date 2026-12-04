@@ -16,7 +16,7 @@ public class FlowerDescorer extends Subsystem {
     private final CachingServo left, right;
 
     private enum State {
-        STOWED(0.05), DEPLOYED(0.5);
+        STOWED(0.10), DEPLOYED(0.5);
 
         State(double pos) {
             this.pos = pos;

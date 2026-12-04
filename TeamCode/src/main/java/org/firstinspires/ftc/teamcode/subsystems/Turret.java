@@ -23,6 +23,8 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
 public class Turret extends Subsystem {
     private final CachingDcMotor turret;
 
+    private static double turretZeroOffsetTicks = 0;
+
     private double clippedTargetAngleRadians = 0;
     private double unclippedTargetAngleRadians = 0;
     private boolean canAchieveTarget = true;
@@ -33,12 +35,13 @@ public class Turret extends Subsystem {
         AUTO_AIM_WITH_SOTM,
         ZERO;
     }
+
     public State state = State.AUTO_AIM;
 
     private final Controller turnController =
-            Controller.pid(0.6, 0, 0)
-                    .plus(Controller.staticFeedforward(0.10));
-    private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.10);
+            Controller.pid(0.850, 0, 0.00)
+                    .plus(Controller.staticFeedforward(0.05));
+    private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.075);
 
     private static final double CCW_LIMIT_RAD = Math.toRadians(90);
     private static final double CW_LIMIT_RAD = Math.toRadians(-145);
@@ -70,8 +73,7 @@ public class Turret extends Subsystem {
     }
 
     public void resetPosition() {
-        turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        turretZeroOffsetTicks = turret.getCurrentPosition();
     }
 
     public double getClippedTargetAngleRadians() {
@@ -82,16 +84,22 @@ public class Turret extends Subsystem {
         return canAchieveTarget;
     }
 
-    public Command setState(State state) { return instant(() -> this.state = state ); }
+    public Command setState(State state) {
+        return instant(() -> this.state = state);
+    }
 
     public double getActualAngleRadians() {
-        double currentTicks = turret.getCurrentPosition();
+        double currentTicks = getTurretTicks();
         double rotations = currentTicks / MOTOR_TICKS_PER_TURRET_ROTATION;
         return rotations * Math.PI * 2;
     }
 
     public double getErrorRadians() {
         return getClippedTargetAngleRadians() - getActualAngleRadians();
+    }
+
+    private double getTurretTicks() {
+        return turret.getCurrentPosition() - turretZeroOffsetTicks;
     }
 
     @Override
@@ -136,18 +144,21 @@ public class Turret extends Subsystem {
         double power = turnController.calculate(getClippedTargetAngleRadians(), getErrorRadians());
 
         double dtSec = r.lastLoopTimeMs / 1000;
+        double targetVelocity = Double.NaN;
         if (r.lastLoopTimeMs > 0.01) {
             // How fast the setpoint (clippedTargetAngleRadians) is changing, radians per second
             double deltaAngle = Angle.normalizeSigned(clippedTargetAngleRadians - lastClippedTargetAngleRadians);
-            double targetVelocity = deltaAngle / dtSec;
+            targetVelocity = deltaAngle / dtSec;
 
             double velocityFeedforwardPower = turnControllerVelocity.calculate(targetVelocity, 0);
             power += velocityFeedforwardPower;
         }
 
-        if (Math.abs(getErrorRadians()) < Math.toRadians(0.75)) {
-        } else {
+        // Error is more than one degree from zero, or target velo is more than 10 radians per second from zero
+        if (Math.abs(getErrorRadians()) > Math.toRadians(1) || Math.abs(targetVelocity) > Math.toRadians(10)) {
             turret.setPower(power);
+        } else {
+            turret.setPower(0);
         }
     }
 
@@ -159,9 +170,12 @@ public class Turret extends Subsystem {
         double angleErrorDeg = Math.toDegrees(getErrorRadians());
 
         r.telemetry.addLine("Turret:");
-        r.telemetry.addData("- Angle", String.format("Actual=%3.2f°, Target=%3.2f°, Error=%3.2f°", actualAngleDeg, targetAngleDeg, angleErrorDeg));
+        r.telemetry.addData("- Angle (actual)", actualAngleDeg);
+        r.telemetry.addData("- Angle (target)", targetAngleDeg);
+        r.telemetry.addData("- Angle (error)", angleErrorDeg);
+        r.telemetry.addData("ZERO", 0);
         r.telemetry.addData("- Turret power", turret.getPower());
-        r.telemetry.addData("- Current position (ticks)", turret.getCurrentPosition());
+        r.telemetry.addData("- Current position (ticks)", getTurretTicks());
         r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
         r.telemetry.addData("- State", state);
     }

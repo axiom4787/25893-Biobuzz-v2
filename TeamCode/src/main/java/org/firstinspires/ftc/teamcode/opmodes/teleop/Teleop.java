@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.Lights;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
@@ -26,8 +27,9 @@ public class Teleop extends OpMode {
         robot.start();
         robot.resetForTeleop();
         robot.turret.state = Turret.State.DISABLED;
-        robot.shooter.state = Shooter.State.AUTO_VELOCITY_SOTM;
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY_REGRESSION;
         robot.limeLight.active = true;
+        robot.lights.state = Lights.State.OFF;
     }
 
     @Override

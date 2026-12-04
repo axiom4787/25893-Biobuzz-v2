@@ -13,13 +13,13 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 public class Lights extends Subsystem {
     private final GoBildaPrismDriver lights;
 
-    private enum State {
+    public enum State {
         OFF,
         READY,
         GETTING_THERE,
         UNABLE_TO_SCORE,
     }
-    private State state = State.READY;
+    public State state = State.READY;
 
     private static final PrismAnimations.Solid SOLID_RED = new PrismAnimations.Solid(Color.RED);
     private static final PrismAnimations.Solid SOLID_YELLOW = new PrismAnimations.Solid(Color.YELLOW);

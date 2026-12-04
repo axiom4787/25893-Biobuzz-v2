@@ -13,6 +13,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Constants;
 
 
@@ -26,6 +28,9 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
 
         robot.resetForAutonomous();
         robot.start();
+
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY_REGRESSION;
+        robot.turret.state = Turret.State.AUTO_AIM;
 
         robot.drivetrain.setPose(Paths.StartToGarden.get(0));
 
@@ -44,6 +49,7 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
                 robot.shootAll(),
 
                 sequential( // Move to flower, score, and move to goal
+                        waitMs(800),
                         robot.follow(Paths.LeftToFar.with(org.firstinspires.ftc.teamcode.pedro.Constants.foresightConfig.maxPathSpeed.at(0.5))),
 
                         robot.shootAll(Constants.FLOWER_INTAKE_TIME),
@@ -87,14 +93,14 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
 
         public static final Path LeftToFar = line(
                 p.of(48.500, 121.299, 0.0),
-                p.of(48.500, 128.700, 0.0)
+                p.of(48.500, 127.00, 0.0)
         ).constant(Math.toRadians(90));
 
         public static final Path FarToClose = curve(
-                p.of(48.500, 128.700, 0.0),
+                p.of(48.500, 127.000, 0.0),
                 p.of(26.135, 101.849, 0.0),
                 p.of(28.188, 48.500, 0.0),
-                p.of(15.122, 48.500, 0.0)
+                p.of(16.000, 48.500, 0.0)
         ).heading(
                 Interpolator.piecewise()
                         .until(0.2, Interpolator.constant(Math.toRadians(-270)))
@@ -106,7 +112,7 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
         );
 
         public static final Path CloseToLeft = line(
-                p.of(15.122, 48.500, 0.0),
+                p.of(16.000, 48.500, 0.0),
                 p.of(33.157, 108.490, 0.0)
         ).constant(Math.toRadians(-180));
 

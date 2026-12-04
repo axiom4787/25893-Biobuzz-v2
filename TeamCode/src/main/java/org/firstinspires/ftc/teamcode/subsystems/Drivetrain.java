@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import android.annotation.SuppressLint;
 
+import com.bylazar.field.FieldManager;
+import com.bylazar.field.PanelsField;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -124,5 +126,9 @@ public class Drivetrain extends Subsystem {
         );
         r.telemetry.addData("- Distance to goal", r.drivetrain.getDistanceToGoal());
         r.telemetry.addData("- Follower state", follower.mode());
+
+        // Todo: draw the robot on the Panels field
+//        FieldManager field = PanelsField.INSTANCE.getField();
+//        field.
     }
 }

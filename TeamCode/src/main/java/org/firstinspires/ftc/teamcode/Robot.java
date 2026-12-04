@@ -4,6 +4,8 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.Scheduler;
@@ -30,6 +32,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.Constants;
+import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
 
@@ -39,7 +42,8 @@ public class Robot {
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
-    public final Telemetry telemetry;
+//    public final Telemetry telemetry;
+    public final TelemetryManager telemetry;
     public final Gamepad gamepad;
 
     private final List<LynxModule> allHubs;
@@ -58,10 +62,12 @@ public class Robot {
     public final Lights lights;
     public final LimeLight limeLight;
 
+    public final List<Subsystem> subsystems;
+
     public Robot(OpMode o) {
         this.o = o;
-//        telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
-        telemetry = o.telemetry;
+        telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
+//        telemetry = o.telemetry; // Non panels
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
@@ -77,6 +83,8 @@ public class Robot {
         lights = new Lights(this);
         limeLight = new LimeLight(this);
 
+        subsystems = List.of(drivetrain, intake, transfer, blocker, descorer, sotm, shooter, turret, hood, lights, limeLight);
+
         allHubs = o.hardwareMap.getAll(LynxModule.class);
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
     }
@@ -85,17 +93,7 @@ public class Robot {
         Scheduler.reset();
 
         Scheduler.schedule(infinite(() -> {
-            drivetrain.periodic();
-            intake.periodic();
-            transfer.periodic();
-            blocker.periodic();
-            descorer.periodic();
-            sotm.periodic();
-            shooter.periodic();
-            turret.periodic();
-            hood.periodic();
-            lights.periodic();
-            limeLight.periodic();
+            subsystems.forEach(Subsystem::periodic);
         }));
 
         loopTimer.reset();
@@ -110,52 +108,23 @@ public class Robot {
     }
 
     public void debug() {
-        drivetrain.debug();
-        intake.debug();
-        transfer.debug();
-        blocker.debug();
-        descorer.debug();
-        shooter.debug();
-        turret.debug();
-        hood.debug();
-        sotm.debug();
-        lights.debug();
-        limeLight.debug();
+        subsystems.forEach(Subsystem::debug);
 
         telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
-        telemetry.update();
+//         telemetry.update(); // Non panels
+        telemetry.update(o.telemetry); // Panels
     }
 
 
     /// Run code to reset all subsystems for teleop after running an auto opmode
     public void resetForTeleop() {
-        drivetrain.resetForTeleOp();
-        intake.resetForTeleOp();
-        transfer.resetForTeleOp();
-        blocker.resetForTeleOp();
-        descorer.resetForTeleOp();
-        sotm.resetForTeleOp();
-        shooter.resetForTeleOp();
-        turret.resetForTeleOp();
-        hood.resetForTeleOp();
-        lights.resetForTeleOp();
-        limeLight.resetForTeleOp();
+        subsystems.forEach(Subsystem::resetForTeleOp);
     }
 
 
     /// Run code to reset all subsystems for autonomous
     public void resetForAutonomous() {
-        drivetrain.resetForAutonomous();
-        intake.resetForAutonomous();
-        transfer.resetForAutonomous();
-        blocker.resetForAutonomous();
-        descorer.resetForAutonomous();
-        sotm.resetForAutonomous();
-        shooter.resetForAutonomous();
-        turret.resetForAutonomous();
-        hood.resetForAutonomous();
-        lights.resetForAutonomous();
-        limeLight.resetForAutonomous();
+        subsystems.forEach(Subsystem::resetForAutonomous);
     }
 
 
