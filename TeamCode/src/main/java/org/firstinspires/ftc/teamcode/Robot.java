@@ -35,6 +35,7 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
 
+import dev.anygeneric.blazeftc.BlazeDummyPlug;
 import dev.anygeneric.blazeftc.DummyPlugOpMode;
 import dev.anygeneric.blazeftc.Hub;
 import dev.anygeneric.blazeftc_pedro.Pedro3SingleDataLocalizer;
@@ -44,7 +45,7 @@ import kotlin.Unit;
 public class Robot {
     public Alliance alliance = Alliance.RED;
 
-    public final DummyPlugOpMode o;
+    public final OpMode o;
     public final HardwareMap hardwareMap;
 //    public final Telemetry telemetry;
     public final TelemetryManager telemetry;
@@ -70,7 +71,7 @@ public class Robot {
 
     public final List<Subsystem> subsystems;
 
-    public Robot(DummyPlugOpMode o) {
+    public Robot(OpMode o) {
         this.o = o;
         telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
 //        telemetry = o.telemetry; // Non panels
@@ -98,7 +99,7 @@ public class Robot {
     public void applyAccelerations() {
         Pedro3SingleDataLocalizer.setup(drivetrain.follower(), drivetrain::onNewPinpointDataAvailable);
 
-        o.engageBulkReadAcceleration(Hub.CtrlHub, 1, () -> Unit.INSTANCE);
+        BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> Unit.INSTANCE);
     }
 
     public void start() {
