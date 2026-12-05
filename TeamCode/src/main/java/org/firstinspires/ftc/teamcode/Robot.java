@@ -38,6 +38,7 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
 
+import dev.anygeneric.blazeftc.BlazeDummyPlug;
 import dev.anygeneric.blazeftc.DummyPlugOpMode;
 import dev.anygeneric.blazeftc.Hub;
 import dev.anygeneric.blazeftc_pedro.Pedro3SingleDataLocalizer;
@@ -121,7 +122,7 @@ public class Robot {
     public void applyAccelerations() {
         Pedro3SingleDataLocalizer.setup(drivetrain.follower(), drivetrain::onNewPinpointDataAvailable);
 
-        o.engageBulkReadAcceleration(Hub.CtrlHub, 1, () -> Unit.INSTANCE);
+        BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> Unit.INSTANCE);
     }
 
     public void start() {
