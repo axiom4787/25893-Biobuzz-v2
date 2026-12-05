@@ -8,6 +8,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
+import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.skeletonarmy.marrow.zones.Point;
 
@@ -24,6 +25,9 @@ public class Drivetrain extends Subsystem {
     public static final Pose RELOCALIZATION_PARK_CORNER = new Pose(8,141.5-8,0);
 
     private final Follower follower;
+    private Pose poseToSet = null;
+    private Path pathToSet = null;
+    // Setting poses and paths must be done in onNewPinpointDataAvailable.
     private final GoBildaPinpointDriver pinpoint;
 
     public Drivetrain(Robot robot) {
@@ -50,7 +54,11 @@ public class Drivetrain extends Subsystem {
     }
 
     public void setPose(Pose pose) {
-        follower.setPose(pose);
+        poseToSet = pose;
+    }
+
+    public void follow(Path path) {
+        pathToSet = path;
     }
 
     public Position getGoalPos() {
@@ -90,6 +98,22 @@ public class Drivetrain extends Subsystem {
         return follower;
     }
 
+
+    public void onNewPinpointDataAvailable() {
+        r.lastPinpointLoopTimeMs = r.pinpointLoopTimer.milliseconds();
+        r.pinpointLoopTimer.reset();
+
+        if (poseToSet != null) {
+            follower.setPose(poseToSet);
+            poseToSet = null;
+        }
+        if (pathToSet != null) {
+            follower.follow(pathToSet);
+            pathToSet = null;
+        }
+
+        follower.update();
+    }
 
     @Override
     public void init(OpModeType opModeType) {
