@@ -35,11 +35,16 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
 
+import dev.anygeneric.blazeftc.DummyPlugOpMode;
+import dev.anygeneric.blazeftc.Hub;
+import dev.anygeneric.blazeftc_pedro.Pedro3SingleDataLocalizer;
+import kotlin.Unit;
+
 
 public class Robot {
     public Alliance alliance = Alliance.RED;
 
-    public final OpMode o;
+    public final DummyPlugOpMode o;
     public final HardwareMap hardwareMap;
 //    public final Telemetry telemetry;
     public final TelemetryManager telemetry;
@@ -47,7 +52,9 @@ public class Robot {
 
     private final List<LynxModule> allHubs;
     private final ElapsedTime loopTimer = new ElapsedTime();
+    public final ElapsedTime pinpointLoopTimer = new ElapsedTime();
     public double lastLoopTimeMs = 0;
+    public double lastPinpointLoopTimeMs = 0;
 
     public final Drivetrain drivetrain;
     public final Intake intake;
@@ -63,7 +70,7 @@ public class Robot {
 
     public final List<Subsystem> subsystems;
 
-    public Robot(OpMode o) {
+    public Robot(DummyPlugOpMode o) {
         this.o = o;
         telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
 //        telemetry = o.telemetry; // Non panels
@@ -88,6 +95,12 @@ public class Robot {
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
     }
 
+    public void applyAccelerations() {
+        Pedro3SingleDataLocalizer.setup(drivetrain.follower(), drivetrain::onNewPinpointDataAvailable);
+
+        o.engageBulkReadAcceleration(Hub.CtrlHub, 1, () -> Unit.INSTANCE);
+    }
+
     public void start() {
         Scheduler.reset();
 
@@ -96,6 +109,7 @@ public class Robot {
         }));
 
         loopTimer.reset();
+        pinpointLoopTimer.reset();
     }
 
     public void periodic() {
@@ -110,6 +124,7 @@ public class Robot {
         subsystems.forEach(Subsystem::debug);
 
         telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
+        telemetry.addData("Misc - Last pinpoint loop time (ms)", lastPinpointLoopTimeMs);
 //         telemetry.update(); // Non panels
         telemetry.update(o.telemetry); // Panels
     }
@@ -254,7 +269,8 @@ public class Robot {
     }
 
 
-    /// Follow a path
+    /// Follow a path.
+    /// Note: this may not work perfectly with Blaze
     public Command follow(Path path) {
         return PedroCommands.follow(drivetrain.follower(), path);
     }

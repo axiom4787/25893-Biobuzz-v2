@@ -44,8 +44,8 @@ android {
 dependencies {
     implementation project(':FtcRobotController')
 
-//    implementation 'dev.anygeneric:blazeftc:0.1.67'
-//    implementation 'dev.anygeneric:blazeftc_pedro3:0.1.67'
+    implementation 'dev.anygeneric:blazeftc:0.1.67'
+    implementation 'dev.anygeneric:blazeftc_pedro3:0.1.67'
 
     implementation 'com.pedropathing:revhub:3.0.1'
     implementation 'com.pedropathing:tuning:1.0.3'

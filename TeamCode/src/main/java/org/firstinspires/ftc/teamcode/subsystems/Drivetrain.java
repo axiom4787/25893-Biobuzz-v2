@@ -8,6 +8,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
+import com.pedropathing.paths.Path;
 import com.skeletonarmy.marrow.zones.Point;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -23,6 +24,9 @@ public class Drivetrain extends Subsystem {
     public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
 
     private final Follower follower;
+    private Pose poseToSet = null;
+    private Path pathToSet = null;
+    // Setting poses and paths must be done in onNewPinpointDataAvailable.
 
     public Drivetrain(Robot r) {
         super(r);
@@ -47,7 +51,11 @@ public class Drivetrain extends Subsystem {
     }
 
     public void setPose(Pose pose) {
-        follower.setPose(pose);
+        poseToSet = pose;
+    }
+
+    public void follow(Path path) {
+        pathToSet = path;
     }
 
     public Position getGoalPos() {
@@ -87,6 +95,22 @@ public class Drivetrain extends Subsystem {
         return follower;
     }
 
+    public void onNewPinpointDataAvailable() {
+        r.lastPinpointLoopTimeMs = r.pinpointLoopTimer.milliseconds();
+        r.pinpointLoopTimer.reset();
+
+        if (poseToSet != null) {
+            follower.setPose(poseToSet);
+            poseToSet = null;
+        }
+        if (pathToSet != null) {
+            follower.follow(pathToSet);
+            pathToSet = null;
+        }
+
+        follower.update();
+    }
+
     @Override
     public void resetForTeleOp() {
         setPose(poseStorage);
@@ -94,8 +118,6 @@ public class Drivetrain extends Subsystem {
 
     @Override
     public void periodic() {
-        follower.update();
-
         if (pose() != Pose.zero()) {
             poseStorage = pose();
         }
