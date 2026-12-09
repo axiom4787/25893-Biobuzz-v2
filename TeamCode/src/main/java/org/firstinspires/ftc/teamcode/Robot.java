@@ -25,6 +25,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Lights;
 import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
+import org.firstinspires.ftc.teamcode.subsystems.Radar;
 import org.firstinspires.ftc.teamcode.subsystems.SOTM;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
@@ -55,6 +56,7 @@ public class Robot {
     public final Blocker blocker;
     public final FlowerDescorer descorer;
     public final SOTM sotm;
+    public final Radar radar;
     public final Shooter shooter;
     public final Turret turret;
     public final Hood hood;
@@ -76,6 +78,7 @@ public class Robot {
         blocker = new Blocker(this);
         descorer = new FlowerDescorer(this);
         sotm = new SOTM(this);
+        radar = new Radar(this);
         shooter = new Shooter(this);
         turret = new Turret(this);
         hood = new Hood(this);

@@ -31,7 +31,7 @@ public class SoloRightTwoTipAggressive extends LinearOpMode {
         robot.resetForAutonomous();
         robot.start();
 
-        robot.shooter.state = Shooter.State.AUTO_VELOCITY_REGRESSION;
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.turret.state = Turret.State.AUTO_AIM;
 
         robot.drivetrain.setPose(Paths.StartToGarden.get(0));

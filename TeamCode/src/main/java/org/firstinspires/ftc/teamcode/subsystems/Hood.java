@@ -19,11 +19,11 @@ public class Hood extends Subsystem {
     public static final double DOWN_POSITION = 0.27;
 
     public enum State {
-        SOTM, // Use SOTM to determine the hood angle
+        RADAR, // Use Radar to determine the hood angle
         DOWN, // Force the hood to stay at the down position
         FORCE_DOWN, // Force the hood down by setting the servo's position to 0, causing the gear to possibly skip
     }
-    public State state = State.SOTM;
+    public State state = State.RADAR;
 
     private double percentPos = 0; // scaled, down pos = 0.0, up pos = 1.0
 
@@ -37,8 +37,13 @@ public class Hood extends Subsystem {
     @Override
     public void periodic() {
         switch (state) {
-            case SOTM:
-                percentPos = r.sotm.getHoodPosition();
+            case RADAR:
+                if (r.radar.getIsValid()) {
+                    percentPos = r.radar.getHoodPosition();
+                }
+                else {
+                    percentPos = r.sotm.getHoodPosition();
+                }
                 double actualPos = Range.scale(percentPos, 0, 1, DOWN_POSITION, UP_POSITION);
                 hood.setPosition(actualPos);
                 break;

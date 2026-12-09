@@ -54,12 +54,79 @@ public class FieldConstants {
                     )
             )
     );
-
+    private static Position left(Position p) {
+        return new Position(p.unit, p.x, FIELD_WIDTH - p.y, p.z, 0);
+    }
+    public static final class GoalPoints {
+        private final Position closeBackBottom;
+        private final Position closeBackTop;
+        private final Position midBackTop;
+        private final Position farBackTop;
+        private final Position farBackBottom;
+        private final Position closeFrontBottom;
+        private final Position farFrontBottom;
+        public GoalPoints(boolean left, Position closeBackBottom, Position closeBackTop, Position midBackTop, Position farBackTop, Position farBackBottom, Position closeFrontBottom, Position farFrontBottom) {
+            if (left) {
+                this.closeBackBottom = left(closeBackBottom);
+                this.closeBackTop = left(closeBackTop);
+                this.midBackTop = left(midBackTop);
+                this.farBackTop = left(farBackTop);
+                this.farBackBottom = left(farBackBottom);
+                this.closeFrontBottom = left(closeFrontBottom);
+                this.farFrontBottom = left(farFrontBottom);
+                return;
+            }
+            this.closeBackBottom = closeBackBottom;
+            this.closeBackTop = closeBackTop;
+            this.midBackTop = midBackTop;
+            this.farBackTop = farBackTop;
+            this.farBackBottom = farBackBottom;
+            this.closeFrontBottom = closeFrontBottom;
+            this.farFrontBottom = farFrontBottom;
+        }
+        public Position getCloseBackBottom() {
+            return closeBackBottom;
+        }
+        public Position getCloseBackTop() {
+            return closeBackTop;
+        }
+        public Position getMidBackTop() {
+            return midBackTop;
+        }
+        public Position getFarBackTop() {
+            return farBackTop;
+        }
+        public Position getFarBackBottom() {
+            return farBackBottom;
+        }
+        public Position getCloseFrontBottom() {
+            return closeFrontBottom;
+        }
+        public Position getFarFrontBottom() {
+            return farFrontBottom;
+        }
+    }
+    public static final GoalPoints RIGHT_GOAL_POINTS = new GoalPoints(false,
+            new Position(DistanceUnit.INCH, 50.3,62.2398693,49.3824356, 0),
+            new Position(DistanceUnit.INCH, 50.3,64.9614604,54.0963696, 0),
+            new Position(DistanceUnit.INCH, 58.9,67.7091604,58.8555256, 0),
+            new Position(DistanceUnit.INCH, 67.5,64.9614604,54.0963696, 0),
+            new Position(DistanceUnit.INCH, 67.5,62.2398693,49.3824356, 0),
+            new Position(DistanceUnit.INCH, 48.9,52.36,53.47, 0),
+            new Position(DistanceUnit.INCH, 68.9,52.36,53.47,0));
+    public static final GoalPoints LEFT_GOAL_POINTS = new GoalPoints(true,
+            new Position(DistanceUnit.INCH, 50.3,62.2398693,49.3824356, 0),
+            new Position(DistanceUnit.INCH, 50.3,64.9614604,54.0963696, 0),
+            new Position(DistanceUnit.INCH, 58.9,67.7091604,58.8555256, 0),
+            new Position(DistanceUnit.INCH, 67.5,64.9614604,54.0963696, 0),
+            new Position(DistanceUnit.INCH, 67.5,62.2398693,49.3824356, 0),
+            new Position(DistanceUnit.INCH, 48.9,52.36,53.47, 0),
+            new Position(DistanceUnit.INCH, 68.9,52.36,53.47,0));
     // "goal lip" = center of the bottom lip of the goal, aim lower = less bounceouts
     public static final double RIGHT_GOAL_LIP_Y = 52.3622;
     public static final double LEFT_GOAL_LIP_Y = FIELD_WIDTH - RIGHT_GOAL_LIP_Y;
     public static final double GOAL_LIP_HEIGHT = 53.4645; // bot dogs reference
-    public static final double GOAL_VERT_CLEARANCE = 2.75; // how much to clear lip by
+    public static final double GOAL_VERT_CLEARANCE = 2.4; // how much to clear lip by
     public static final double TARGET_HEIGHT = GOAL_LIP_HEIGHT + GOAL_VERT_CLEARANCE;
     public static final double GOAL_CENTER_X = 58.8976;
     public static final Position RIGHT_GOAL_TARGET = new Position(DistanceUnit.INCH,

@@ -36,6 +36,11 @@ public class SOTM extends Subsystem {
         return Math.min(angVelRadS * RADS_TO_TPS, FieldConstants.MAX_SAFE_SHOOTER_TPS);
     }
 
+    public static double HoodPosFromAngle(double launchAngle) {
+        return (FieldConstants.MAX_HOOD_ANGLE - launchAngle)
+                / (FieldConstants.MAX_HOOD_ANGLE - FieldConstants.MIN_HOOD_ANGLE);
+    }
+
     public static final double g = 386.09; // gravity, inches/sec/sec
     public static final double SYSTEM_LATENCY_SEC = 0.075;
 
@@ -113,8 +118,7 @@ public class SOTM extends Subsystem {
 //        r.telemetry.addData("turret angle field rel", turretAngleFieldRel);
 
         this.flywheelTPS = TPSFromLaunchVel(launchVel3D);
-        this.hoodPosition = (FieldConstants.MAX_HOOD_ANGLE - hoodAngle)
-                / (FieldConstants.MAX_HOOD_ANGLE - FieldConstants.MIN_HOOD_ANGLE); // map 65 deg to 0, 17.5 deg to 1
+        this.hoodPosition = HoodPosFromAngle(hoodAngle); // map 65 deg to 0, 17.5 deg to 1
         this.turretAngleRad = Angle.normalizeSigned(turretAngleFieldRel - (futureHeading + Math.PI));
 
         // Shot is valid if turret distance clears dynamic cutoff and flywheel TPS is not saturated
@@ -123,6 +127,8 @@ public class SOTM extends Subsystem {
         double dhReal = Math.hypot(dx, dy);
         this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < FieldConstants.MAX_SAFE_SHOOTER_TPS);
     }
+
+
 
     @Override
     public void debug() {

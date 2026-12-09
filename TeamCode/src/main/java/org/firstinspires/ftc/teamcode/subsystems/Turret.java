@@ -7,7 +7,6 @@ import android.annotation.SuppressLint;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Angle;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -32,7 +31,6 @@ public class Turret extends Subsystem {
     public enum State {
         DISABLED,
         AUTO_AIM,
-        AUTO_AIM_WITH_SOTM,
         ZERO;
     }
 
@@ -113,27 +111,17 @@ public class Turret extends Subsystem {
             case ZERO:
                 unclippedTargetAngleRadians = 0;
                 break;
-            case AUTO_AIM_WITH_SOTM:
-                unclippedTargetAngleRadians = r.sotm.getTurretAngleRad();
-                break;
             case AUTO_AIM:
-                Pose robotPose = r.drivetrain.pose();
-                double robotHeading = robotPose.heading();
-                double robotX = robotPose.x();
-                double robotY = robotPose.y();
-
-                // Get turret in field space using the robot's pose and how far behind the center of the robot the turret is
-                double turretOffset = 0.762;
-                double turretX = robotX - turretOffset * Math.cos(robotHeading);
-                double turretY = robotY - turretOffset * Math.sin(robotHeading);
-
-                // Get the heading towards the goal using trig
-                Position goalPose = r.drivetrain.getGoalPos();
-                double diffX = turretX - goalPose.x;
-                double diffY = turretY - goalPose.y;
-                double headingTowardsGoal = Math.atan2(diffY, diffX);
-
-                unclippedTargetAngleRadians = Angle.normalizeSigned(headingTowardsGoal - robotHeading);
+                if (r.radar.getIsValid()) {
+                    unclippedTargetAngleRadians = r.radar.getTurretAngleRad();
+                } else {
+                    Position turretPos = r.drivetrain.getTurretPos();
+                    Position goalPose = r.drivetrain.getGoalPos();
+                    double diffX = turretPos.x - goalPose.x;
+                    double diffY = turretPos.y - goalPose.y;
+                    double headingTowardsGoal = Math.atan2(diffY, diffX);
+                    unclippedTargetAngleRadians = Angle.normalizeSigned(headingTowardsGoal - r.drivetrain.pose().heading());
+                }
                 break;
         }
 
