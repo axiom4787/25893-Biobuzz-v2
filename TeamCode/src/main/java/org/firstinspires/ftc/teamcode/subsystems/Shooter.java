@@ -60,7 +60,7 @@ public class Shooter extends Subsystem {
         if (state == State.AUTO_VELOCITY_SOTM && !r.sotm.isShotValid()) {
             return false;
         }
-        return getVelocityError() < 150;
+        return getVelocityError() < 100;
     }
 
     public double getActualVelocity() {
