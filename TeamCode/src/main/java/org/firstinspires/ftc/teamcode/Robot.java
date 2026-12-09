@@ -85,7 +85,7 @@ public class Robot {
         lights = new Lights(this);
         limeLight = new LimeLight(this);
 
-        subsystems = List.of(drivetrain, intake, transfer, blocker, descorer, sotm, shooter, turret, hood, lights, limeLight);
+        subsystems = List.of(drivetrain, intake, transfer, blocker, descorer, radar, sotm, shooter, turret, hood, lights, limeLight);
 
         allHubs = o.hardwareMap.getAll(LynxModule.class);
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
