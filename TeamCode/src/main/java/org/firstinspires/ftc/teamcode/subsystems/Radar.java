@@ -276,6 +276,6 @@ public class Radar extends Subsystem {
         return turretAngleRad;
     }
     public boolean getIsValid() {
-        return isValid;
+        return false;
     }
 }

@@ -49,7 +49,7 @@ public class Lights extends Subsystem {
         if (state == State.OFF) {
             // Don't do any checking if lights are supposed to be off
 
-        } else if (!r.drivetrain.isInScoringZone() || !r.sotm.isShotValid()) {
+        } else if (!r.drivetrain.isInScoringZone()) {
             state = State.UNABLE_TO_SCORE;
 
         } else if (!r.turret.canAchieveUnclippedTarget()) {

@@ -29,7 +29,6 @@ public class Teleop extends OpMode {
         robot.turret.state = Turret.State.DISABLED;
         robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.limeLight.active = true;
-        robot.lights.state = Lights.State.OFF;
     }
 
     @Override
