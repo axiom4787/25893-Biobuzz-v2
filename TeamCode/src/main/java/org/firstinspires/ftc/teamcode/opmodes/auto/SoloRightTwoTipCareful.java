@@ -6,6 +6,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
@@ -50,7 +51,7 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
                 robot.shootAll(),
 
                 sequential( // Move to flower, score, and move to goal
-                        waitMs(800),
+                        waitMs(500),
                         robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.maxPathSpeed.at(0.5))),
 
                         robot.shootAll(RobotConstants.FLOWER_INTAKE_TIME),
@@ -68,6 +69,8 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
                 robot.shootAll(),
 
                 robot.follow(Paths.LeftToPark),
+
+                waitMs(1000),
 
                 robot.disable()
         ));
@@ -94,11 +97,11 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
 
         public static final Path LeftToFar = line(
                 p.of(48.500, 121.299, 0.0),
-                p.of(48.500, 127.00, 0.0)
+                p.of(48.500, 127.500, 0.0)
         ).constant(Math.toRadians(90));
 
         public static final Path FarToClose = curve(
-                p.of(48.500, 127.000, 0.0),
+                p.of(48.500, 127.500, 0.0),
                 p.of(26.135, 101.849, 0.0),
                 p.of(28.188, 48.500, 0.0),
                 p.of(16.000, 48.500, 0.0)

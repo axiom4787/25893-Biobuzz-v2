@@ -34,12 +34,13 @@ public class Shooter extends Subsystem {
     private static final double VOLTAGE_WHEN_TUNED = 13.6;
 
     public enum State {
-        AUTO_VELOCITY,
+        AUTO_VELOCITY_REGRESSION,
+        AUTO_VELOCITY_SOTM,
         FIXED_VELOCITY,
         DISABLED,
         TUNING,
     }
-    public State state = State.AUTO_VELOCITY;
+    public State state = State.AUTO_VELOCITY_SOTM;
 
     public Shooter(Robot r) {
         super(r);
@@ -56,6 +57,9 @@ public class Shooter extends Subsystem {
     }
 
     public boolean isReady() {
+        if (state == State.AUTO_VELOCITY_SOTM && !r.sotm.isShotValid()) {
+            return false;
+        }
         return getVelocityError() < 150;
     }
 
@@ -90,13 +94,12 @@ public class Shooter extends Subsystem {
             case FIXED_VELOCITY:
                 targetVelocity = 1040;
                 break;
-            case AUTO_VELOCITY:
-                if (r.radar.getIsValid()) {
-                    targetVelocity = r.radar.getFlywheelTPS();
-                } else {
-                    double dist = r.drivetrain.getDistanceToGoal();
-                    targetVelocity = getVelocityForDistance(dist);
-                }
+            case AUTO_VELOCITY_SOTM:
+                targetVelocity = r.sotm.getFlywheelTPS();
+                break;
+            case AUTO_VELOCITY_REGRESSION:
+                double dist = r.drivetrain.getDistanceToGoal();
+                targetVelocity = getVelocityForDistance(dist);
                 break;
             case TUNING:
                 if (r.gamepad.dpadUpWasPressed()) {
