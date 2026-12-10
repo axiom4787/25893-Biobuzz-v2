@@ -93,6 +93,12 @@ public class Teleop extends OpMode {
             }
         }
 
+        if (gamepad2.bWasPressed()) {
+            robot.turret.state = Turret.State.ZERO;
+        } else if (gamepad2.bWasReleased()) {
+            robot.turret.state = Turret.State.AUTO_AIM;
+        }
+
         if (robot.turret.state == Turret.State.ZERO) {
             if (gamepad2.dpadLeftWasPressed()) {
                 robot.turret.adjustZeroPosition(-1);
