@@ -18,17 +18,20 @@ public class Lights extends Subsystem {
         READY,
         GETTING_THERE,
         UNABLE_TO_SCORE,
+        ZEROING,
     }
     public State state = State.READY;
 
     private static final PrismAnimations.Solid SOLID_RED = new PrismAnimations.Solid(Color.RED);
     private static final PrismAnimations.Solid SOLID_YELLOW = new PrismAnimations.Solid(Color.YELLOW);
     private static final PrismAnimations.Solid SOLID_GREEN = new PrismAnimations.Solid(Color.GREEN);
+    private static final PrismAnimations.Solid SOLID_BLUE = new PrismAnimations.Solid(Color.BLUE);
 
     static {
         SOLID_RED.setIndexes(0, 23);
         SOLID_YELLOW.setIndexes(0, 23);
         SOLID_GREEN.setIndexes(0, 23);
+        SOLID_BLUE.setIndexes(0, 23);
     }
 
 
@@ -48,6 +51,8 @@ public class Lights extends Subsystem {
 
         if (state == State.OFF) {
             // Don't do any checking if lights are supposed to be off
+        } else if (r.turret.state == Turret.State.ZERO) {
+            state = State.ZEROING;
 
         } else if (!r.drivetrain.isInScoringZone()) {
             state = State.UNABLE_TO_SCORE;
@@ -84,6 +89,9 @@ public class Lights extends Subsystem {
             case UNABLE_TO_SCORE:
                 lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_RED);
                 break;
+
+            case ZEROING:
+                lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_BLUE);
         }
     }
 
