@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
-import org.firstinspires.ftc.teamcode.subsystems.Lights;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
@@ -26,7 +25,7 @@ public class Teleop extends OpMode {
     public void start() {
         robot.start();
         robot.resetForTeleop();
-        robot.turret.state = Turret.State.DISABLED;
+        robot.turret.state = Turret.State.ZERO;
         robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.limeLight.active = true;
     }
@@ -87,10 +86,22 @@ public class Teleop extends OpMode {
         }
 
         if (gamepad1.bWasPressed()) {
-            if (robot.turret.state == Turret.State.DISABLED) {
+            if (robot.turret.state == Turret.State.ZERO) {
                 robot.turret.state = Turret.State.AUTO_AIM;
             } else {
-                robot.turret.state = Turret.State.DISABLED;
+                robot.turret.state = Turret.State.ZERO;
+            }
+        }
+
+        if (robot.turret.state == Turret.State.ZERO) {
+            if (gamepad2.dpadLeftWasPressed()) {
+                robot.turret.adjustZeroPosition(-1);
+            } else if (gamepad2.dpadRightWasPressed()) {
+                robot.turret.adjustZeroPosition(1);
+            } else if (gamepad2.leftTriggerWasPressed()) {
+                robot.turret.adjustZeroPosition(-4);
+            } else if (gamepad2.rightTriggerWasPressed()) {
+                robot.turret.adjustZeroPosition(4);
             }
         }
     }

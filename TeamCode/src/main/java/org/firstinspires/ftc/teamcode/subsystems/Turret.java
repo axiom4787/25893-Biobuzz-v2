@@ -43,14 +43,14 @@ public class Turret extends Subsystem {
 
     private static final double CCW_LIMIT_RAD = Math.toRadians(90);
     private static final double CW_LIMIT_RAD = Math.toRadians(-145);
-    private static final double MOTOR_TICKS_PER_TURRET_ROTATION;
+    private static final double ENCODER_TICKS_PER_TURRET_ROTATION;
 
     static {
         double TICKS_PER_MOTOR_ROTATION = 537.7; // 537.7 ticks per full drive motor rotation (312 RPM motor).
         double TICKS_PER_REV_ABSOLUTE_ENCODER_ROTATION = -8192;
         double GEAR_RATIO = 26.0 / 60.0; // Input gear teeth / output gear teeth
 
-        MOTOR_TICKS_PER_TURRET_ROTATION = TICKS_PER_REV_ABSOLUTE_ENCODER_ROTATION / GEAR_RATIO;
+        ENCODER_TICKS_PER_TURRET_ROTATION = TICKS_PER_REV_ABSOLUTE_ENCODER_ROTATION / GEAR_RATIO;
         // A target angle of zero should be facing straight backwards
         // Positive should be ccw,
         // Negative should be cw
@@ -88,7 +88,7 @@ public class Turret extends Subsystem {
 
     public double getActualAngleRadians() {
         double currentTicks = getTurretTicks();
-        double rotations = currentTicks / MOTOR_TICKS_PER_TURRET_ROTATION;
+        double rotations = currentTicks / ENCODER_TICKS_PER_TURRET_ROTATION;
         return rotations * Math.PI * 2;
     }
 
@@ -150,6 +150,11 @@ public class Turret extends Subsystem {
         }
     }
 
+    public void adjustZeroPosition(double offsetDegrees) {
+        double ticks = ENCODER_TICKS_PER_TURRET_ROTATION * (offsetDegrees / 360);
+        turretZeroOffsetTicks += ticks;
+    }
+
     @SuppressLint("DefaultLocale")
     @Override
     public void debug() {
@@ -161,7 +166,6 @@ public class Turret extends Subsystem {
         r.telemetry.addData("- Angle (actual)", actualAngleDeg);
         r.telemetry.addData("- Angle (target)", targetAngleDeg);
         r.telemetry.addData("- Angle (error)", angleErrorDeg);
-        r.telemetry.addData("ZERO", 0);
         r.telemetry.addData("- Turret power", turret.getPower());
         r.telemetry.addData("- Current position (ticks)", getTurretTicks());
         r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
