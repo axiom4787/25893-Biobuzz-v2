@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -17,6 +18,7 @@ import org.firstinspires.ftc.teamcode.util.RobotConstants;
 
 
 @Autonomous
+@Disabled
 public class ColinAuto extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
