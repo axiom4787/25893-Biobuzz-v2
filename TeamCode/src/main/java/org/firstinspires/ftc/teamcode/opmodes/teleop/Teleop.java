@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
 
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -81,6 +82,10 @@ public class Teleop extends OpMode {
             robot.drivetrain.setPose(Drivetrain.RELOCALIZATION_PARK_CORNER);
         }
 
+        if (gamepad1.x) {
+            robot.drivetrain.setPose(new Pose(8, 8, 0));
+        }
+
         if (gamepad1.y) {
             robot.turret.resetPosition();
         }
@@ -99,16 +104,14 @@ public class Teleop extends OpMode {
             robot.turret.state = Turret.State.AUTO_AIM;
         }
 
-        if (robot.turret.state == Turret.State.ZERO) {
-            if (gamepad2.dpadLeftWasPressed()) {
-                robot.turret.adjustZeroPosition(-1);
-            } else if (gamepad2.dpadRightWasPressed()) {
-                robot.turret.adjustZeroPosition(1);
-            } else if (gamepad2.leftTriggerWasPressed()) {
-                robot.turret.adjustZeroPosition(-4);
-            } else if (gamepad2.rightTriggerWasPressed()) {
-                robot.turret.adjustZeroPosition(4);
-            }
+        if (gamepad2.dpadLeftWasPressed()) {
+            robot.turret.adjustZeroPosition(-1);
+        } else if (gamepad2.dpadRightWasPressed()) {
+            robot.turret.adjustZeroPosition(1);
+        } else if (gamepad2.leftTriggerWasPressed()) {
+            robot.turret.adjustZeroPosition(-4);
+        } else if (gamepad2.rightTriggerWasPressed()) {
+            robot.turret.adjustZeroPosition(4);
         }
     }
 }
