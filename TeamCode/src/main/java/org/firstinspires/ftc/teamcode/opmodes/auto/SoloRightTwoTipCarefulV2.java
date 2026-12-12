@@ -48,7 +48,7 @@ public class SoloRightTwoTipCarefulV2 extends SimpleAutoOpMode {
                         robot.collectGround()
                                 .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
-                        robot.follow(Paths.FarToLeft),
+                        robot.follow(Paths.FarToLeft).raceWith(waitMs(4300)),
 
                         robot.shootAll(),
 
@@ -57,7 +57,7 @@ public class SoloRightTwoTipCarefulV2 extends SimpleAutoOpMode {
                         robot.collectGround()
                                 .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
-                        robot.follow(Paths.CloseToLeft)
+                        robot.follow(Paths.CloseToLeft).raceWith(waitMs(4000))
                 )
                         .raceWith(robot.lowerFlowerArm()),
 
