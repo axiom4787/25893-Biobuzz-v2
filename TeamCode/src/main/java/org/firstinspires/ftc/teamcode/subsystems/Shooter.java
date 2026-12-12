@@ -56,7 +56,7 @@ public class Shooter extends Subsystem {
     }
 
     public boolean isReady() {
-        return getVelocityError() < 100;
+        return getVelocityError() < 40;
     }
 
     public double getActualVelocity() {

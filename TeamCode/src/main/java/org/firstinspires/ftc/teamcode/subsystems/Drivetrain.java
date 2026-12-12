@@ -8,6 +8,8 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.skeletonarmy.marrow.zones.Point;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -23,11 +25,13 @@ public class Drivetrain extends Subsystem {
     public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
 
     private final Follower follower;
+    private final GoBildaPinpointDriver pinpoint;
 
     public Drivetrain(Robot r) {
         super(r);
 
         follower = PedroConstants.create(r.hardwareMap);
+        pinpoint = r.hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
     }
 
     public void drive(DrivePowers powers, boolean hold) {
@@ -87,9 +91,15 @@ public class Drivetrain extends Subsystem {
         return follower;
     }
 
+//    @Override
+//    public void resetForTeleOp() {
+//        setPose(poseStorage);
+//    }
+
+
     @Override
-    public void resetForTeleOp() {
-        setPose(poseStorage);
+    public void resetForAutonomous() {
+        pinpoint.resetPosAndIMU();
     }
 
     @Override

@@ -136,6 +136,23 @@ public class Robot {
         return shootAll(0);
     }
 
+    public Command shootAllSlow() {
+        return shootAllSlow(0);
+    }
+
+    public Command shootAllSlow(double additionalShootTime) {
+        return sequential(
+                blocker.unblock(),
+                intake.slow(),
+                transfer.slow(),
+                waitMs(RobotConstants.SHOOT_TIME + additionalShootTime),
+                blocker.block(),
+                intake.idle(),
+                transfer.idle()
+        ).requiring(shooter, transfer, blocker, shooter);
+    }
+
+
 
     /// Shoot all possessed game elements.
     /// Runs for a configured amount of time + `additionalShootTime`.

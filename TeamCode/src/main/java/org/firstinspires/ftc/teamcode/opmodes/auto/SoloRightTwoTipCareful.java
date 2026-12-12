@@ -7,64 +7,60 @@ import static com.pedropathing.ivy.groups.Groups.*;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.RobotConstants;
+import org.firstinspires.ftc.teamcode.util.SimpleAutoOpMode;
 
 
 @Autonomous(name = "Solo | 2-Tip | R Start | Careful", preselectTeleOp = "Teleop")
-public class SoloRightTwoTipCareful extends LinearOpMode {
+public class SoloRightTwoTipCareful extends SimpleAutoOpMode {
     @Override
-    public void runOpMode() throws InterruptedException {
-        Robot robot = new Robot(this);
+    public Path startPath() {
+        return Paths.StartToGarden;
+    }
 
-        waitForStart();
-
-        robot.resetForAutonomous();
-        robot.start();
-
-        robot.shooter.state = Shooter.State.AUTO_VELOCITY;
-        robot.turret.state = Turret.State.AUTO_AIM;
-
-        robot.drivetrain.setPose(Paths.StartToGarden.get(0));
-
-        Scheduler.schedule(sequential(
+    @Override
+    public Command auto() {
+        return sequential(
                 waitUntil(robot.shooter::isReady),
-                robot.shootAll(),
+                robot.shootAllSlow(),
 
-                sequential( // Move to the garden and wait to intake those pollen
+                sequential(
                         robot.follow(Paths.StartToGarden),
                         waitMs(RobotConstants.GARDEN_INTAKE_TIME)
-                ).raceWith( // ...while intaking from the ground
+                ).raceWith(
                         robot.collectGround()
                 ),
 
                 robot.follow(Paths.GardenToLeft),
                 robot.shootAll(),
 
-                sequential( // Move to flower, score, and move to goal
-                        waitMs(500),
-                        robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.maxPathSpeed.at(0.5))),
+                sequential(
+                        robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))),
 
-                        robot.shootAll(RobotConstants.FLOWER_INTAKE_TIME),
+                        robot.collectGround()
+                                .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
-                        robot.follow(Paths.FarToClose),
+                        robot.follow(Paths.FarToLeft),
+
+                        robot.shootAll(),
+
+                        robot.follow(Paths.LeftToClose.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))),
 
                         robot.collectGround()
                                 .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
                         robot.follow(Paths.CloseToLeft)
-                ).raceWith( // ...while the flower arm is down
-                        robot.lowerFlowerArm()
-                ),
+                )
+                        .raceWith(robot.lowerFlowerArm()),
 
                 robot.shootAll(),
 
@@ -73,12 +69,13 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
                 waitMs(1000),
 
                 robot.disable()
-        ));
+        );
+    }
 
-        while (opModeIsActive()) {
-            robot.periodic();
-            robot.debug();
-        }
+    @Override
+    public void onStart() {
+        robot.shooter.state = Shooter.State.AUTO_VELOCITY;
+        robot.turret.state = Turret.State.AUTO_AIM;
     }
 
     public static class Paths {
@@ -86,43 +83,42 @@ public class SoloRightTwoTipCareful extends LinearOpMode {
 
         public static final Path StartToGarden = line(
                 p.of(25.000, 9.500, 0.0),
-                p.of(10.500, 9.500, 0.0)
+                p.of(11.000, 9.500, 0.0)
         ).constant(Math.toRadians(180));
 
-        public static final Path GardenToLeft = curve(
-                p.of(10.500, 9.500, 0.0),
-                p.of(31.900, 113.979, 0.0),
-                p.of(48.500, 121.299, 0.0)
-        ).linear(Math.toRadians(180), Math.toRadians(90));
+        public static final Path GardenToLeft = line(
+                p.of(11.000, 9.500, 0.0),
+                p.of(33.000, 108.160, 0.0)
+        ).linear(Math.toRadians(-180), Math.toRadians(90));
 
-        public static final Path LeftToFar = line(
-                p.of(48.500, 121.299, 0.0),
-                p.of(48.500, 127.500, 0.0)
-        ).constant(Math.toRadians(90));
+        public static final Path LeftToFar = curve(
+                p.of(33.000, 108.160, 0.0),
+                p.of(48.5, 104.000, 0.0),
+                p.of(48.500, 128.000, 0.0)
+        ).constant(Math.toRadians(-270));
 
-        public static final Path FarToClose = curve(
-                p.of(48.500, 127.500, 0.0),
-                p.of(26.135, 101.849, 0.0),
-                p.of(28.188, 48.500, 0.0),
-                p.of(16.000, 48.500, 0.0)
-        ).heading(
-                Interpolator.piecewise()
-                        .until(0.2, Interpolator.constant(Math.toRadians(-270)))
-                        .until(
-                                0.8,
-                                Interpolator.linear(Math.toRadians(90), Math.toRadians(180))
-                        )
-                        .until(1, Interpolator.constant(Math.toRadians(180)))
-        );
+        public static final Path FarToLeft = curve(
+                p.of(48.500, 128.000, 0.0),
+                p.of(48.5, 113, 0),
+                p.of(33.000, 108.160, 0.0)
+        ).linear(Math.toRadians(-270), Math.toRadians(180));
 
-        public static final Path CloseToLeft = line(
-                p.of(16.000, 48.500, 0.0),
-                p.of(33.157, 108.490, 0.0)
+        public static final Path LeftToClose = curve(
+                p.of(33.000, 108.160, 0.0),
+                p.of(33.000, 82.000, 0.0),
+                p.of(42.500, 48.500, 0.0),
+                p.of(15.500, 48.500, 0.0)
+        ).constant(Math.toRadians(-180));
+
+        public static final Path CloseToLeft = curve(
+                p.of(15.500, 48.500, 0.0),
+                p.of(29, 48.5, 0),
+                p.of(33.000, 108.160, 0.0)
         ).constant(Math.toRadians(-180));
 
         public static final Path LeftToPark = line(
-                p.of(33.157, 108.490, 0.0),
-                p.of(17.411, 91.431, 0.0)
+                p.of(33.000, 108.160, 0.0),
+                p.of(16.000, 92.000, 0.0)
         ).constant(Math.toRadians(-180));
     }
 }

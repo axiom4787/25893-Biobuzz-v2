@@ -20,12 +20,13 @@ public class Teleop extends OpMode {
     public void init() {
         robot = new Robot(this);
         gamepad1.setTriggerThreshold(0.3f);
+
+        robot.resetForTeleop();
     }
 
     @Override
     public void start() {
         robot.start();
-        robot.resetForTeleop();
         robot.turret.state = Turret.State.ZERO;
         robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.limeLight.active = true;

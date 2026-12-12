@@ -17,13 +17,13 @@ public class Transfer extends Subsystem {
     private final CachingDcMotor transfer;
 
     private enum State {
-        IN(1), OUT(-1), IDLE(0);
+        IN(0.8), OUT(-1), IDLE(0), SLOW(0.7);
 
-        State(int power) {
+        State(double power) {
             this.power = power;
         }
 
-        private final int power;
+        private final double power;
     }
     private State state = State.IDLE;
 
@@ -44,6 +44,10 @@ public class Transfer extends Subsystem {
 
     public Command idle() {
         return instant(() -> state = State.IDLE);
+    }
+
+    public Command slow() {
+        return instant(() -> state = State.SLOW);
     }
 
     @Override
