@@ -6,13 +6,10 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
@@ -44,21 +41,21 @@ public class SoloRightTwoTipCareful extends SimpleAutoOpMode {
                 robot.shootAll(),
 
                 sequential(
-                        robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))),
+                        robot.follow(Paths.LeftToFar.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))).raceWith(waitMs(4500)),
 
                         robot.collectGround()
                                 .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
-                        robot.follow(Paths.FarToLeft),
+                        robot.follow(Paths.FarToLeft).raceWith(waitMs(4300)),
 
                         robot.shootAll(),
 
-                        robot.follow(Paths.LeftToClose.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))),
+                        robot.follow(Paths.LeftToClose.with(PedroConstants.foresightConfig.brakeAtEnd.at(false))).raceWith(waitMs(6000)),
 
                         robot.collectGround()
                                 .raceWith(waitMs(RobotConstants.FLOWER_INTAKE_TIME)),
 
-                        robot.follow(Paths.CloseToLeft)
+                        robot.follow(Paths.CloseToLeft).raceWith(waitMs(4000))
                 )
                         .raceWith(robot.lowerFlowerArm()),
 

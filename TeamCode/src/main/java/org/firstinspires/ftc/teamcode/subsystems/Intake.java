@@ -17,7 +17,7 @@ public class Intake extends Subsystem {
     private final CachingDcMotor intake;
 
     private enum State {
-        IN(1), OUT(-1), IDLE(0), SLOW(0.75);
+        IN(1), OUT(-1), IDLE(0), SLOW(0.85);
 
         State(double power) {
             this.power = power;
