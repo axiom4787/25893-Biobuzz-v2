@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
-import android.annotation.SuppressLint;
-
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -27,22 +24,23 @@ public class Hood extends Subsystem {
 
     private double percentPos = 0; // scaled, down pos = 0.0, up pos = 1.0
 
-    public Hood(Robot r) {
-        super(r);
+    public Hood(Robot robot) {
+        super(robot);
 
-        hood = new CachingServo(r.hardwareMap.get(Servo.class, "hood"));
+        hood = context.servo("hood");
     }
 
 
     @Override
+    @SuppressWarnings("DefaultLocale")
     public void periodic() {
         switch (state) {
             case RADAR:
-                if (r.radar.getIsValid()) {
-                    percentPos = r.radar.getHoodPosition();
+                if (robot.radar.getIsValid()) {
+                    percentPos = robot.radar.getHoodPosition();
                 }
                 else {
-                    percentPos = r.sotm.getHoodPosition();
+                    percentPos = robot.sotm.getHoodPosition();
                 }
                 double actualPos = Range.scale(percentPos, 0, 1, DOWN_POSITION, UP_POSITION);
                 hood.setPosition(actualPos);
@@ -55,11 +53,6 @@ public class Hood extends Subsystem {
                 break;
         }
 
-    }
-
-    @SuppressLint("DefaultLocale")
-    @Override
-    public void debug() {
-        r.telemetry.addData("Hood - Position", String.format("%1.2f", percentPos));
+        context.log("Hood - Position", String.format("%1.2f", percentPos));
     }
 }

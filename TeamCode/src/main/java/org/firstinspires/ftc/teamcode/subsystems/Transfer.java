@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -27,10 +26,10 @@ public class Transfer extends Subsystem {
     }
     private State state = State.IDLE;
 
-    public Transfer(Robot r) {
-        super(r);
+    public Transfer(Robot robot) {
+        super(robot);
 
-        transfer = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "transfer"));
+        transfer = context.motor("transfer");
         transfer.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
@@ -53,10 +52,7 @@ public class Transfer extends Subsystem {
     @Override
     public void periodic() {
         transfer.setPower(state.power);
-    }
 
-    @Override
-    public void debug() {
-        r.telemetry.addData("Transfer - State", state);
+        context.log("Transfer - State", state);
     }
 }

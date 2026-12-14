@@ -32,7 +32,9 @@ public class LeftNoTipPark extends SimpleAutoOpMode {
     }
 
     @Override
-    public void onStart() {
+    public void start() {
+        super.start();
+
         robot.turret.state = Turret.State.DISABLED;
         robot.shooter.state = Shooter.State.DISABLED;
     }

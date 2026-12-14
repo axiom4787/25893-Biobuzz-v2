@@ -70,7 +70,9 @@ public class SoloRightTwoTipCareful extends SimpleAutoOpMode {
     }
 
     @Override
-    public void onStart() {
+    public void start() {
+        super.start();
+
         robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.turret.state = Turret.State.AUTO_AIM;
     }

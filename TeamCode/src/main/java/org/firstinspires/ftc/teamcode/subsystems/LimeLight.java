@@ -30,10 +30,10 @@ public class LimeLight extends Subsystem {
     private LLResult current_result;
     private Pose3D botpose;
 
-    public LimeLight(Robot r) {
-        super(r);
+    public LimeLight(Robot robot) {
+        super(robot);
 
-        this.limeLight = r.hardwareMap.get(Limelight3A.class, "limelight");
+        this.limeLight = context.hardwareMap().get(Limelight3A.class, "limelight");
 
         LLStatus status = limeLight.getStatus();
 
@@ -44,11 +44,11 @@ public class LimeLight extends Subsystem {
     }
 
     public int getPipelineByPose() {
-        boolean onRightSide = r.drivetrain.pose().y() < FieldConstants.HALF_FIELD_WIDTH;
+        boolean onRightSide = robot.drivetrain.pose().y() < FieldConstants.HALF_FIELD_WIDTH;
 
         // right side red alliance and left side blue alliance is audience tags
         // left side red alliance and right side blue alliance is scoring tags
-        boolean onAudiSide = onRightSide == (r.alliance == Alliance.RED);
+        boolean onAudiSide = onRightSide == (robot.alliance == Alliance.RED);
 
         if (onAudiSide) return AUDI_SIDE_PIPELINE;
         return SCORE_SIDE_PIPELINE;
@@ -64,8 +64,8 @@ public class LimeLight extends Subsystem {
 
     public boolean shouldUpdate() {
         if (true) return false;
-        if (Math.hypot(r.drivetrain.velocity().vx, r.drivetrain.velocity().vy) > 2.0) return false;
-        if (Math.abs(r.drivetrain.velocity().omega) > Math.toRadians(20)) return false;
+        if (Math.hypot(robot.drivetrain.velocity().vx, robot.drivetrain.velocity().vy) > 2.0) return false;
+        if (Math.abs(robot.drivetrain.velocity().omega) > Math.toRadians(20)) return false;
         if (current_result.getFiducialResults().size() < 2) return false;
 
         /*List<LLResultTypes.FiducialResult> results = current_result.getFiducialResults();
@@ -79,7 +79,7 @@ public class LimeLight extends Subsystem {
         return true;
     }
 
-    public void updateRobotPoseToVisionPose() { r.drivetrain.setPose(getVisionPose()); }
+    public void updateRobotPoseToVisionPose() { robot.drivetrain.setPose(getVisionPose()); }
 
     @Override
     public void periodic() {
@@ -88,7 +88,7 @@ public class LimeLight extends Subsystem {
         int pipelineIndex = getPipelineByPose();
         if (limeLight.getStatus().getPipelineIndex() != pipelineIndex) limeLight.pipelineSwitch(pipelineIndex);
 
-        double robotYawDeg = Math.toDegrees(r.drivetrain.pose().heading());
+        double robotYawDeg = Math.toDegrees(robot.drivetrain.pose().heading());
         limeLight.updateRobotOrientation(robotYawDeg);
         current_result = limeLight.getLatestResult();
 
@@ -98,19 +98,17 @@ public class LimeLight extends Subsystem {
         if (active && shouldUpdate()) {
             updateRobotPoseToVisionPose();
         }
-    }
 
-    @Override
-    public void debug() {
+
         if (current_result == null) return;
-        r.telemetry.addLine("== Lime Light ==");
+        robot.telemetry.addLine("== Lime Light ==");
 
         List<LLResultTypes.FiducialResult> res = current_result.getFiducialResults();
         for (int i = 0; i < res.toArray().length; i++) {
-            r.telemetry.addData("Tag id ", res.get(i).getFiducialId());
-            r.telemetry.addData("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
+            robot.telemetry.addData("Tag id ", res.get(i).getFiducialId());
+            robot.telemetry.addData("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
         }
 
-        r.telemetry.addData("Botpose", getVisionPose());
+        robot.telemetry.addData("Botpose", getVisionPose());
     }
 }

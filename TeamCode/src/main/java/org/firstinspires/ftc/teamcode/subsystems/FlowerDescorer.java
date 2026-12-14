@@ -26,11 +26,11 @@ public class FlowerDescorer extends Subsystem {
     }
     private State state = State.STOWED;
 
-    public FlowerDescorer(Robot r) {
-        super(r);
+    public FlowerDescorer(Robot robot) {
+        super(robot);
 
-        left = new CachingServo(r.hardwareMap.get(Servo.class, "leftFlower"));
-        right = new CachingServo(r.hardwareMap.get(Servo.class, "rightFlower"));
+        left = context.servo("leftFlower");
+        right = context.servo("rightFlower");
         right.setDirection(Servo.Direction.REVERSE);
     }
 
@@ -50,10 +50,7 @@ public class FlowerDescorer extends Subsystem {
     public void periodic() {
         left.setPosition(state.pos);
         right.setPosition(state.pos);
-    }
 
-    @Override
-    public void debug() {
-        r.telemetry.addData("Flower Descorer - State", state);
+        context.log("Flower Descorer - State", state);
     }
 }

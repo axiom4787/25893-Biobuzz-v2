@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -27,10 +26,10 @@ public class Intake extends Subsystem {
     }
     private State state = State.IDLE;
 
-    public Intake(Robot r) {
-        super(r);
+    public Intake(Robot robot) {
+        super(robot);
 
-        intake = new CachingDcMotor(r.hardwareMap.get(DcMotor.class, "intake"));
+        intake = context.motor("intake");
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
@@ -53,10 +52,7 @@ public class Intake extends Subsystem {
     @Override
     public void periodic() {
         intake.setPower(state.power);
-    }
 
-    @Override
-    public void debug() {
-        r.telemetry.addData("Intake - State", state);
+        context.log("Intake - State", state);
     }
 }

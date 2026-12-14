@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+
 import com.pedropathing.utils.Angle;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
@@ -7,13 +8,17 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
+
 public class Radar extends Subsystem {
     private double flywheelTPS; // ticks per second
     private double hoodPosition;
     private double turretAngleRad;
     private boolean isValid;
     public static final double G = 386.09; // gravity, inches/sec/sec
-    public Radar(Robot r) { super(r); }
+    public Radar(Robot robot) {
+        super(robot);
+    }
+
     public static class ShotSolution {
         private final double launchVel; // ticks per second
         private final double pitchAngle;
@@ -231,7 +236,7 @@ public class Radar extends Subsystem {
     }
     @Override
     public void periodic() {
-        Position turretPos = r.drivetrain.getTurretPos();
+        Position turretPos = robot.drivetrain.getTurretPos();
         boolean isLeft = turretPos.y > FieldConstants.HALF_FIELD_WIDTH;
 
         FieldConstants.GoalPoints points = isLeft ? FieldConstants.LEFT_GOAL_POINTS : FieldConstants.RIGHT_GOAL_POINTS;
@@ -259,13 +264,12 @@ public class Radar extends Subsystem {
         }
         flywheelTPS = s.getFlywheelTPS();
         hoodPosition = s.getHoodPosition();
-        turretAngleRad = s.getTurretAngle(r.drivetrain.pose().heading());
+        turretAngleRad = s.getTurretAngle(robot.drivetrain.pose().heading());
         isValid = s.isValid;
+
+        context.log("Radar - Shot Valid", isValid);
     }
-    @Override
-    public void debug() {
-        r.telemetry.addData("Radar - Shot Valid", isValid);
-    }
+
     public double getFlywheelTPS() {
         return flywheelTPS;
     }

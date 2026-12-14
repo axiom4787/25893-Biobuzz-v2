@@ -31,6 +31,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Alliance;
+import org.firstinspires.ftc.teamcode.util.Context;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
@@ -39,6 +41,8 @@ import java.util.List;
 
 public class Robot {
     public Alliance alliance = Alliance.RED;
+    public OpModeType opModeType;
+    public final Context context;
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
@@ -66,6 +70,8 @@ public class Robot {
     public final List<Subsystem> subsystems;
 
     public Robot(OpMode o) {
+        context = new Context(o);
+
         this.o = o;
         telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
 //        telemetry = o.telemetry; // Non panels
@@ -91,12 +97,39 @@ public class Robot {
         allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
     }
 
+    public void init() {
+        Scheduler.reset();
+
+        subsystems.forEach(s -> {
+            switch (opModeType) {
+                case TELEOP: s.teleopInit(); break;
+                case AUTO: s.autoInit(); break;
+            }
+        });
+    }
+
+    public void initPeriodic() {
+        subsystems.forEach(s -> {
+            s.initPeriodic();
+            switch (opModeType) {
+                case TELEOP: s.teleopInitPeriodic(); break;
+                case AUTO: s.autoInitPeriodic(); break;
+            }
+        });
+
+        Scheduler.execute();
+    }
+
     public void start() {
         Scheduler.reset();
 
-        Scheduler.schedule(infinite(() -> {
-            subsystems.forEach(Subsystem::periodic);
-        }));
+        subsystems.forEach(s -> {
+            s.start();
+            switch (opModeType) {
+                case TELEOP: s.teleopStart(); break;
+                case AUTO: s.autoStart(); break;
+            }
+        });
 
         loopTimer.reset();
     }
@@ -106,28 +139,29 @@ public class Robot {
         lastLoopTimeMs = loopTimer.milliseconds();
         loopTimer.reset();
 
+        subsystems.forEach(s -> {
+            s.periodic();
+            switch (opModeType) {
+                case TELEOP: s.teleopPeriodic(); break;
+                case AUTO: s.autoPeriodic(); break;
+            }
+        });
+
         Scheduler.execute();
     }
 
-    public void debug() {
-        subsystems.forEach(Subsystem::debug);
+    public void stop() {
+        subsystems.forEach(s -> {
+            s.stop();
+            switch (opModeType) {
+                case TELEOP: s.teleopStop(); break;
+                case AUTO: s.autoStop(); break;
+            }
+        });
 
-        telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
-//         telemetry.update(); // Non panels
-        telemetry.update(o.telemetry); // Panels
+        Scheduler.reset();
     }
 
-
-    /// Run code to reset all subsystems for teleop after running an auto opmode
-    public void resetForTeleop() {
-        subsystems.forEach(Subsystem::resetForTeleOp);
-    }
-
-
-    /// Run code to reset all subsystems for autonomous
-    public void resetForAutonomous() {
-        subsystems.forEach(Subsystem::resetForAutonomous);
-    }
 
 
     /// Shoot all possessed game elements.

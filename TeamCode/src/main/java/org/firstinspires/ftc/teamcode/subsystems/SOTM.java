@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
 import com.pedropathing.utils.Angle;
@@ -9,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
+
 /**
  * Before reading this code: consider buying the Mustang Bundle, on sale for $9,999.99 at Jostens.
  */
@@ -17,8 +19,8 @@ public class SOTM extends Subsystem {
     private double hoodPosition;
     private double turretAngleRad;
 
-    public SOTM(Robot r) {
-        super(r);
+    public SOTM(Robot robot) {
+        super(robot);
     }
 
     // comes from compression, uneven surface of pollen (holes) and being a single-flywheel system
@@ -50,8 +52,8 @@ public class SOTM extends Subsystem {
     @Override
     public void periodic()
     {
-        Pose robotPose = r.drivetrain.pose();
-        Velocity robotVel = r.drivetrain.follower().velocity();
+        Pose robotPose = robot.drivetrain.pose();
+        Velocity robotVel = robot.drivetrain.follower().velocity();
 
         double heading = robotPose.heading();
         double omega = robotVel.omega;
@@ -72,7 +74,7 @@ public class SOTM extends Subsystem {
         double futureTurretX = futureRobotX + FieldConstants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
         double futureTurretY = futureRobotY + FieldConstants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
 
-        Position targetPos = r.drivetrain.getGoalPos();
+        Position targetPos = robot.drivetrain.getGoalPos();
 
         double dx = targetPos.x - futureTurretX;
         double dy = targetPos.y - futureTurretY;
@@ -126,14 +128,10 @@ public class SOTM extends Subsystem {
         double dynamicMinDistance = FieldConstants.MIN_HORIZONTAL_FROM_GOAL + 0.08 * robotSpeed;
         double dhReal = Math.hypot(dx, dy);
         this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < FieldConstants.MAX_SAFE_SHOOTER_TPS);
-    }
 
 
-
-    @Override
-    public void debug() {
-        r.telemetry.addData("Shooter Commanded Vel", launchVel3D);
-        r.telemetry.addData("SOTM - Shot Valid", isShotValid);
+        context.log("Shooter Commanded Vel", launchVel3D);
+        context.log("SOTM - Shot Valid", isShotValid);
     }
 
     public boolean isShotValid() {

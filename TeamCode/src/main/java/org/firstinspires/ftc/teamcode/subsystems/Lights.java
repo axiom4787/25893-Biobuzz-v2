@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import org.firstinspires.ftc.teamcode.Prism.Color;
 import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver.LayerHeight;
-
 import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
@@ -35,10 +34,10 @@ public class Lights extends Subsystem {
     }
 
 
-    public Lights(Robot r) {
-        super(r);
+    public Lights(Robot robot) {
+        super(robot);
 
-        lights = r.hardwareMap.get(GoBildaPrismDriver.class, "lights");
+        lights = context.hardwareMap().get(GoBildaPrismDriver.class, "lights");
         lights.setStripLength(24);
     }
 
@@ -47,20 +46,20 @@ public class Lights extends Subsystem {
     public void periodic() {
         State lastState = state;
 
-        double turretErrDeg = Math.toDegrees(Math.abs(r.turret.getErrorRadians()));
+        double turretErrDeg = Math.toDegrees(Math.abs(robot.turret.getErrorRadians()));
 
         if (state == State.OFF) {
             // Don't do any checking if lights are supposed to be off
-        } else if (r.turret.state == Turret.State.ZERO) {
+        } else if (robot.turret.state == Turret.State.ZERO) {
             state = State.ZEROING;
 
-        } else if (!r.drivetrain.isInScoringZone()) {
+        } else if (!robot.drivetrain.isInScoringZone()) {
             state = State.UNABLE_TO_SCORE;
 
-        } else if (!r.turret.canAchieveUnclippedTarget()) {
+        } else if (!robot.turret.canAchieveUnclippedTarget()) {
             state = State.UNABLE_TO_SCORE;
 
-        } else if (!r.shooter.isReady()) {
+        } else if (!robot.shooter.isReady()) {
             state = State.GETTING_THERE;
 
         } else if (turretErrDeg > 8) {
@@ -92,11 +91,9 @@ public class Lights extends Subsystem {
 
             case ZEROING:
                 lights.insertAndUpdateAnimation(LayerHeight.LAYER_0, SOLID_BLUE);
+                break;
         }
-    }
 
-    @Override
-    public void debug() {
-        r.telemetry.addData("Lights - State", state);
+        context.log("Lights - State", state);
     }
 }

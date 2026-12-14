@@ -10,33 +10,36 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
+import org.firstinspires.ftc.teamcode.util.RobotOpMode;
 
 
 @TeleOp
-public class Teleop extends OpMode {
-    private Robot robot;
+public class Teleop extends RobotOpMode {
+    @Override
+    public OpModeType opModeType() {
+        return OpModeType.TELEOP;
+    }
 
     @Override
     public void init() {
-        robot = new Robot(this);
-        gamepad1.setTriggerThreshold(0.3f);
+        super.init();
 
-        robot.resetForTeleop();
+        gamepad1.setTriggerThreshold(0.3f);
     }
 
     @Override
     public void start() {
-        robot.start();
+        super.start();
+
         robot.turret.state = Turret.State.ZERO;
         robot.shooter.state = Shooter.State.AUTO_VELOCITY;
         robot.limeLight.active = true;
     }
 
     @Override
-    public void loop() {
-        // Update subsystems and log to driver station
-        robot.periodic();
-        robot.debug();
+    public void periodic() {
+        super.periodic();
 
         double trigger = gamepad1.right_trigger;
         double slowdownMultiplier = (trigger > 0.05f) ? 0.5 : 1;

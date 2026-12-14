@@ -8,7 +8,6 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Velocity;
-import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.skeletonarmy.marrow.zones.Point;
 
@@ -22,16 +21,15 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 public class Drivetrain extends Subsystem {
     public static final Pose RELOCALIZATION_PARK_CORNER = new Pose(8,141.5-8,0);
-    public static Pose poseStorage = RELOCALIZATION_PARK_CORNER;
 
     private final Follower follower;
     private final GoBildaPinpointDriver pinpoint;
 
-    public Drivetrain(Robot r) {
-        super(r);
+    public Drivetrain(Robot robot) {
+        super(robot);
 
-        follower = PedroConstants.create(r.hardwareMap);
-        pinpoint = r.hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        follower = PedroConstants.create(context.hardwareMap());
+        pinpoint = context.hardwareMap().get(GoBildaPinpointDriver.class, "pinpoint");
     }
 
     public void drive(DrivePowers powers, boolean hold) {
@@ -91,53 +89,37 @@ public class Drivetrain extends Subsystem {
         return follower;
     }
 
-//    @Override
-//    public void resetForTeleOp() {
-//        setPose(poseStorage);
-//    }
-
 
     @Override
-    public void resetForAutonomous() {
+    public void autoInit() {
         pinpoint.resetPosAndIMU();
     }
 
     @Override
+    @SuppressLint("DefaultLocale")
     public void periodic() {
         follower.update();
 
-        if (pose() != Pose.zero()) {
-            poseStorage = pose();
-        }
-    }
-
-    @SuppressLint("DefaultLocale")
-    @Override
-    public void debug() {
-        r.telemetry.addLine("Drivetrain:");
-        r.telemetry.addData(
+        context.log("Drivetrain:");
+        context.log(
                 "- Position",
                 String.format(
-                    "X=%3.2f, Y=%3.2f, H=%5.2f°",
-                    pose().x(),
-                    pose().y(),
-                    Math.toDegrees(pose().heading())
+                        "X=%3.2f, Y=%3.2f, H=%5.2f°",
+                        pose().x(),
+                        pose().y(),
+                        Math.toDegrees(pose().heading())
                 )
         );
-        r.telemetry.addData(
+        context.log(
                 "- Velocity",
                 String.format(
-                    "X=%2.2f, Y=%2.2f, H=%3.2f",
-                    follower.velocity().vx,
-                    follower.velocity().vy,
-                    follower.velocity().omega
+                        "X=%2.2f, Y=%2.2f, H=%3.2f",
+                        follower.velocity().vx,
+                        follower.velocity().vy,
+                        follower.velocity().omega
                 )
         );
-        r.telemetry.addData("- Distance to goal", r.drivetrain.getDistanceToGoal());
-        r.telemetry.addData("- Follower state", follower.mode());
-
-        // Todo: draw the robot on the Panels field
-//        FieldManager field = PanelsField.INSTANCE.getField();
-//        field.
+        context.log("- Distance to goal", getDistanceToGoal());
+        context.log("- Follower state", follower.mode());
     }
 }

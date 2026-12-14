@@ -2,49 +2,29 @@ package org.firstinspires.ftc.teamcode.util;
 
 
 import com.pedropathing.ivy.Command;
-import com.pedropathing.math.Pose;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
 
-
-public abstract class SimpleAutoOpMode extends LinearOpMode {
+public abstract class SimpleAutoOpMode extends RobotOpMode {
     public Robot robot;
 
     @Override
-    public void runOpMode() {
-        robot = new Robot(this);
+    public final OpModeType opModeType() {
+        return OpModeType.AUTO;
+    }
 
-        onInit();
+    @Override
+    public void start() {
+        super.start();
 
-        robot.resetForAutonomous();
-
-        waitForStart();
-
-        onStart();
-
-        robot.start();
-
-        Command autoCommand = auto();
-        Pose startPose = startPath().get(0);
-
-        robot.drivetrain.setPose(startPose);
-
-        autoCommand.schedule();
-
-        while (opModeIsActive()) {
-            robot.periodic();
-            robot.debug();
-        }
+        robot.drivetrain.setPose(startPath().get(0));
+        Scheduler.schedule(auto());
     }
 
     public abstract Command auto();
 
     public abstract Path startPath();
-
-    public void onInit() {}
-
-    public void onStart() {}
 }

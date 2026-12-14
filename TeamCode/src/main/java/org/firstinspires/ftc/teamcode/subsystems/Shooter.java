@@ -3,14 +3,10 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 
-import android.annotation.SuppressLint;
-
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.CachingVoltageSensor;
@@ -41,14 +37,14 @@ public class Shooter extends Subsystem {
     }
     public State state = State.AUTO_VELOCITY;
 
-    public Shooter(Robot r) {
-        super(r);
+    public Shooter(Robot robot) {
+        super(robot);
 
-        shooter = new CachingDcMotorEx(r.hardwareMap.get(DcMotorEx.class, "shooter"));
+        shooter = context.motorEx("shooter");
         shooter.setDirection(DcMotorSimple.Direction.FORWARD);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        voltageSensor = new CachingVoltageSensor(r.hardwareMap);
+        voltageSensor = new CachingVoltageSensor(context.hardwareMap());
     }
 
     public Command setState(State state) {
@@ -82,6 +78,7 @@ public class Shooter extends Subsystem {
     }
 
     @Override
+    @SuppressWarnings("DefaultLocale")
     public void periodic() {
         switch (state) {
             case DISABLED:
@@ -91,23 +88,23 @@ public class Shooter extends Subsystem {
                 targetVelocity = 1040;
                 break;
             case AUTO_VELOCITY:
-                if (r.radar.getIsValid()) {
-                    targetVelocity = r.radar.getFlywheelTPS();
+                if (robot.radar.getIsValid()) {
+                    targetVelocity = robot.radar.getFlywheelTPS();
                 } else {
-                    double dist = r.drivetrain.getDistanceToGoal();
+                    double dist = robot.drivetrain.getDistanceToGoal();
                     targetVelocity = getVelocityForDistance(dist);
                 }
                 break;
             case TUNING:
-                if (r.gamepad.dpadUpWasPressed()) {
+                if (robot.gamepad.dpadUpWasPressed()) {
                     targetVelocity += 20;
-                } else if (r.gamepad.dpadDownWasPressed()) {
+                } else if (robot.gamepad.dpadDownWasPressed()) {
                     targetVelocity -= 20;
-                } else if (r.gamepad.dpadLeftWasPressed()) {
+                } else if (robot.gamepad.dpadLeftWasPressed()) {
                     targetVelocity -= 200;
-                } else if (r.gamepad.dpadRightWasPressed()) {
+                } else if (robot.gamepad.dpadRightWasPressed()) {
                     targetVelocity += 200;
-                } else if (r.gamepad.y) {
+                } else if (robot.gamepad.y) {
                     targetVelocity = 0;
                 }
                 break;
@@ -123,18 +120,14 @@ public class Shooter extends Subsystem {
         if (Double.isFinite(power)) {
             shooter.setPower(power > 0 ? power : 0);
         } else {
-            r.telemetry.addData("shooter bad :(", power);
+            context.log("shooter bad :(", power);
         }
-    }
 
-    @SuppressLint("DefaultLocale")
-    @Override
-    public void debug() {
-        r.telemetry.addLine("Shooter");
-        r.telemetry.addData("- Actual Velocity", (int) getActualVelocity());
-        r.telemetry.addData("- Target Velocity", (int) targetVelocity);
-        r.telemetry.addData("- Regression Velocity",
-                (int) getVelocityForDistance(r.drivetrain.getDistanceToGoal()));
-        r.telemetry.addData("- Velocity Error", (int) getVelocityError());
+
+        context.log("Shooter");
+        context.log("- Actual Velocity", (int) getActualVelocity());
+        context.log("- Target Velocity", (int) targetVelocity);
+        context.log("- Regression Velocity", (int) getVelocityForDistance(robot.drivetrain.getDistanceToGoal()));
+        context.log("- Velocity Error", (int) getVelocityError());
     }
 }

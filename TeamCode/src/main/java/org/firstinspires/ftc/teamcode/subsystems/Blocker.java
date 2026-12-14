@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
@@ -14,6 +13,12 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 public class Blocker extends Subsystem {
     private final CachingServo blocker;
+
+    public Blocker(Robot robot) {
+        super(robot);
+
+        blocker = context.servo("blocker");
+    }
 
     private enum State {
         BLOCKING(0.25), UNBLOCKING(0.5);
@@ -26,11 +31,7 @@ public class Blocker extends Subsystem {
     }
     private State state = State.BLOCKING;
 
-    public Blocker(Robot r) {
-        super(r);
 
-        blocker = new CachingServo(r.hardwareMap.get(Servo.class, "blocker"));
-    }
 
     public Command block() {
         return instant(() -> state = State.BLOCKING);
@@ -47,10 +48,7 @@ public class Blocker extends Subsystem {
     @Override
     public void periodic() {
         blocker.setPosition(state.pos);
-    }
 
-    @Override
-    public void debug() {
-        r.telemetry.addData("Blocker - State", state);
+        context.log("Blocker - State", state);
     }
 }

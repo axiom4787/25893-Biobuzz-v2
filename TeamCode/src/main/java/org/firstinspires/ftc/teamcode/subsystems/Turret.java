@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 
-import android.annotation.SuppressLint;
-
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Angle;
@@ -17,7 +15,6 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 import org.firstinspires.ftc.teamcode.util.TrapezoidalMotionProfile;
 
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 
@@ -66,17 +63,17 @@ public class Turret extends Subsystem {
         // Negative should be cw
     }
 
-    public Turret(Robot r) {
-        super(r);
+    public Turret(Robot robot) {
+        super(robot);
 
-        turret = new CachingDcMotorEx(r.hardwareMap.get(DcMotorEx.class, "turret"));
+        turret = context.motorEx("turret");
         turret.setDirection(DcMotorSimple.Direction.FORWARD);
         turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         // Don't reset the position for teleop, we want to carry over the previous position from auto
     }
 
     @Override
-    public void resetForAutonomous() {
+    public void autoInit() {
         resetPosition();
     }
 
@@ -140,15 +137,15 @@ public class Turret extends Subsystem {
                 unclippedTargetAngleRadians = 0;
                 break;
             case AUTO_AIM:
-                if (r.radar.getIsValid()) {
-                    unclippedTargetAngleRadians = r.radar.getTurretAngleRad();
+                if (robot.radar.getIsValid()) {
+                    unclippedTargetAngleRadians = robot.radar.getTurretAngleRad();
                 } else {
-                    Position turretPos = r.drivetrain.getTurretPos();
-                    Position goalPose = r.drivetrain.getGoalPos();
+                    Position turretPos = robot.drivetrain.getTurretPos();
+                    Position goalPose = robot.drivetrain.getGoalPos();
                     double diffX = turretPos.x - goalPose.x;
                     double diffY = turretPos.y - goalPose.y;
                     double headingTowardsGoal = Math.atan2(diffY, diffX);
-                    unclippedTargetAngleRadians = Angle.normalizeSigned(headingTowardsGoal - r.drivetrain.pose().heading());
+                    unclippedTargetAngleRadians = Angle.normalizeSigned(headingTowardsGoal - robot.drivetrain.pose().heading());
                 }
                 break;
         }
@@ -158,7 +155,7 @@ public class Turret extends Subsystem {
         canAchieveTarget = unclippedTargetAngleRadians == clipped;
         clippedTargetAngleRadians = clipped;
 
-        double dtSec = r.lastLoopTimeMs / 1000.0;
+        double dtSec = robot.lastLoopTimeMs / 1000.0;
         if (dtSec > 0.001) {
             profile.setConstraints(
                     Math.toRadians(MAX_VELOCITY_DEG_PER_SEC),
@@ -182,32 +179,28 @@ public class Turret extends Subsystem {
         } else {
             turret.setPower(0);
         }
-    }
 
-    public void adjustZeroPosition(double offsetDegrees) {
-        double ticks = ENCODER_TICKS_PER_TURRET_ROTATION * (offsetDegrees / 360);
-        turretZeroOffsetTicks += ticks;
-        profile.reset(getActualAngleRadians(), 0);
-    }
-
-    @SuppressLint("DefaultLocale")
-    @Override
-    public void debug() {
         double targetAngleDeg = Math.toDegrees(clippedTargetAngleRadians);
         double actualAngleDeg = Math.toDegrees(getActualAngleRadians());
         double angleErrorDeg = Math.toDegrees(getErrorRadians());
         double profilePosDeg = Math.toDegrees(profile.getPosition());
         double profileVelDeg = Math.toDegrees(profile.getVelocity());
 
-        r.telemetry.addLine("Turret:");
-        r.telemetry.addData("- Angle (actual)", actualAngleDeg);
-        r.telemetry.addData("- Angle (target)", targetAngleDeg);
-        r.telemetry.addData("- Angle (profile pos)", profilePosDeg);
-        r.telemetry.addData("- Profile vel (deg/s)", profileVelDeg);
-        r.telemetry.addData("- Angle (error)", angleErrorDeg);
-        r.telemetry.addData("- Turret power", turret.getPower());
-        r.telemetry.addData("- Current position (ticks)", getTurretTicks());
-        r.telemetry.addData("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
-        r.telemetry.addData("- State", state);
+        context.log("Turret:");
+        context.log("- Angle (actual)", actualAngleDeg);
+        context.log("- Angle (target)", targetAngleDeg);
+        context.log("- Angle (profile pos)", profilePosDeg);
+        context.log("- Profile vel (deg/s)", profileVelDeg);
+        context.log("- Angle (error)", angleErrorDeg);
+        context.log("- Turret power", turret.getPower());
+        context.log("- Current position (ticks)", getTurretTicks());
+        context.log("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
+        context.log("- State", state);
+    }
+
+    public void adjustZeroPosition(double offsetDegrees) {
+        double ticks = ENCODER_TICKS_PER_TURRET_ROTATION * (offsetDegrees / 360);
+        turretZeroOffsetTicks += ticks;
+        profile.reset(getActualAngleRadians(), 0);
     }
 }
