@@ -36,26 +36,28 @@ public class Context {
         opMode.telemetry.addData(key, format, args);
     }
 
-    public void updateTelemetry() {
-        opMode.telemetry.update();
-    }
 
+    /// Create a new DcMotor with specified name
     public CachingDcMotor motor(String name) {
         return new CachingDcMotor(opMode.hardwareMap.get(DcMotor.class, name));
     }
 
+    /// Create a new DcMotorEx with specified name
     public CachingDcMotorEx motorEx(String name) {
         return new CachingDcMotorEx(opMode.hardwareMap.get(DcMotorEx.class, name));
     }
 
+    /// Create a new Servo with specified name
     public CachingServo servo(String name) {
         return new CachingServo(opMode.hardwareMap.get(Servo.class, name));
     }
 
+    /// Create a new CRServo with specified name
     public CachingCRServo crServo(String name) {
         return new CachingCRServo(opMode.hardwareMap.get(CRServo.class, name));
     }
 
+    /// Get the caching voltage sensor
     public CachingVoltageSensor voltageSensor() {
         return voltageSensor;
     }

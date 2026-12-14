@@ -118,6 +118,8 @@ public class Robot {
         });
 
         Scheduler.execute();
+
+        telemetry.update();
     }
 
     public void start() {
@@ -148,6 +150,8 @@ public class Robot {
         });
 
         Scheduler.execute();
+
+        telemetry.update();
     }
 
     public void stop() {
