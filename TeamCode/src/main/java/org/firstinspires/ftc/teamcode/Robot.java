@@ -100,22 +100,11 @@ public class Robot {
     public void init() {
         Scheduler.reset();
 
-        subsystems.forEach(s -> {
-            switch (opModeType) {
-                case TELEOP: s.teleopInit(); break;
-                case AUTO: s.autoInit(); break;
-            }
-        });
+        subsystems.forEach(s -> s.init(opModeType));
     }
 
     public void initPeriodic() {
-        subsystems.forEach(s -> {
-            s.initPeriodic();
-            switch (opModeType) {
-                case TELEOP: s.teleopInitPeriodic(); break;
-                case AUTO: s.autoInitPeriodic(); break;
-            }
-        });
+        subsystems.forEach(s -> s.initPeriodic(opModeType));
 
         Scheduler.execute();
 
@@ -125,13 +114,7 @@ public class Robot {
     public void start() {
         Scheduler.reset();
 
-        subsystems.forEach(s -> {
-            s.start();
-            switch (opModeType) {
-                case TELEOP: s.teleopStart(); break;
-                case AUTO: s.autoStart(); break;
-            }
-        });
+        subsystems.forEach(s -> s.start(opModeType));
 
         loopTimer.reset();
     }
@@ -141,13 +124,7 @@ public class Robot {
         lastLoopTimeMs = loopTimer.milliseconds();
         loopTimer.reset();
 
-        subsystems.forEach(s -> {
-            s.periodic();
-            switch (opModeType) {
-                case TELEOP: s.teleopPeriodic(); break;
-                case AUTO: s.autoPeriodic(); break;
-            }
-        });
+        subsystems.forEach(s -> s.periodic(opModeType));
 
         Scheduler.execute();
 
@@ -155,13 +132,7 @@ public class Robot {
     }
 
     public void stop() {
-        subsystems.forEach(s -> {
-            s.stop();
-            switch (opModeType) {
-                case TELEOP: s.teleopStop(); break;
-                case AUTO: s.autoStop(); break;
-            }
-        });
+        subsystems.forEach(s -> s.stop(opModeType));
 
         Scheduler.reset();
     }

@@ -7,6 +7,7 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
@@ -50,7 +51,7 @@ public class Intake extends Subsystem {
     }
 
     @Override
-    public void periodic() {
+    public void periodic(OpModeType opModeType) {
         intake.setPower(state.power);
 
         context.log("Intake - State", state);

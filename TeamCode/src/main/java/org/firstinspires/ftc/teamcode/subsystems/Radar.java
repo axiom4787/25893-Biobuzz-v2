@@ -6,6 +6,7 @@ import com.pedropathing.utils.Angle;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -235,7 +236,7 @@ public class Radar extends Subsystem {
         return count;
     }
     @Override
-    public void periodic() {
+    public void periodic(OpModeType opModeType) {
         Position turretPos = robot.drivetrain.getTurretPos();
         boolean isLeft = turretPos.y > FieldConstants.HALF_FIELD_WIDTH;
 

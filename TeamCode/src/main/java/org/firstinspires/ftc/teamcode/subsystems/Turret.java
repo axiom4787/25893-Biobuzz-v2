@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 import org.firstinspires.ftc.teamcode.util.TrapezoidalMotionProfile;
 
@@ -73,8 +74,10 @@ public class Turret extends Subsystem {
     }
 
     @Override
-    public void autoInit() {
-        resetPosition();
+    public void init(OpModeType opModeType) {
+        if (opModeType == OpModeType.AUTO) {
+            resetPosition();
+        }
     }
 
     public void resetPosition() {
@@ -127,7 +130,7 @@ public class Turret extends Subsystem {
     }
 
     @Override
-    public void periodic() {
+    public void periodic(OpModeType opModeType) {
         switch (state) {
             case DISABLED:
                 turret.setPower(0);

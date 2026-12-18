@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver.LayerHeight;
 import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -43,7 +44,7 @@ public class Lights extends Subsystem {
 
     @Override
     @SuppressWarnings("StatementWithEmptyBody")
-    public void periodic() {
+    public void periodic(OpModeType opModeType) {
         State lastState = state;
 
         double turretErrDeg = Math.toDegrees(Math.abs(robot.turret.getErrorRadians()));
