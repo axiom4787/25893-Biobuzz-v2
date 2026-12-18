@@ -17,11 +17,12 @@ import java.util.List;
 
 
 public class LimeLight extends Subsystem {
-    public boolean active = false;
+    public boolean active = true;
     private static final double ACCEPTABLE_FIDUCIAL_PITCH = 0.0;
     private static final double ACCEPTABLE_FIDUCIAL_PITCH_PM_RANGE = 2.0; // The +- range that a fiducial's yaw must be within at ACCEPTABLE_FIDUCIAL_YAW to be valid
     private static final int AUDI_SIDE_PIPELINE = 0;
     private static final int SCORE_SIDE_PIPELINE = 1;
+    private static final int ACCEPTABLE_TAG_NUMBER = 4;
     private static final double MINIMUM_CONF = 0.7;
     private static final boolean isRedAlliance = true; // TODO: make selectable
     private final Limelight3A limeLight;
@@ -66,7 +67,7 @@ public class LimeLight extends Subsystem {
         if (true) return false;
         if (Math.hypot(robot.drivetrain.velocity().vx, robot.drivetrain.velocity().vy) > 2.0) return false;
         if (Math.abs(robot.drivetrain.velocity().omega) > Math.toRadians(20)) return false;
-        if (current_result.getFiducialResults().size() < 2) return false;
+        if (current_result.getFiducialResults().size() < ACCEPTABLE_TAG_NUMBER) return false;
 
         /*List<LLResultTypes.FiducialResult> results = current_result.getFiducialResults();
         for (int i = 0; i < results.size(); i++) {
@@ -79,11 +80,19 @@ public class LimeLight extends Subsystem {
         return true;
     }
 
+    public void recordCurrentTagAngle() {
+        return;
+    }
+
+    public boolean hasTipped() {
+        return false;
+    }
+
     public void updateRobotPoseToVisionPose() { robot.drivetrain.setPose(getVisionPose()); }
 
     @Override
     public void periodic() {
-        if (++loop % 50 != 0 || !active) return;
+        //if (++loop % 50 != 0 || !active) return;
 
         int pipelineIndex = getPipelineByPose();
         if (limeLight.getStatus().getPipelineIndex() != pipelineIndex) limeLight.pipelineSwitch(pipelineIndex);
@@ -95,20 +104,21 @@ public class LimeLight extends Subsystem {
         botpose = current_result.getBotpose();
 
         // Maybe move to drivetrain?
-        if (active && shouldUpdate()) {
-            updateRobotPoseToVisionPose();
-        }
+        //if (active && shouldUpdate()) {
+        //    updateRobotPoseToVisionPose();
+        //}
 
 
         if (current_result == null) return;
-        robot.telemetry.addLine("== Lime Light ==");
+        context.log("== Lime Light ==");
 
         List<LLResultTypes.FiducialResult> res = current_result.getFiducialResults();
         for (int i = 0; i < res.toArray().length; i++) {
-            robot.telemetry.addData("Tag id ", res.get(i).getFiducialId());
-            robot.telemetry.addData("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
+            context.log("Tag id ", res.get(i).getFiducialId());
+            context.log("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
+            context.log("Height", res.get(i).getTargetPoseCameraSpace().getPosition().z);
         }
 
-        robot.telemetry.addData("Botpose", getVisionPose());
+        context.log("Botpose", getVisionPose());
     }
 }
