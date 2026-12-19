@@ -6,6 +6,7 @@ import com.pedropathing.utils.Angle;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -104,7 +105,7 @@ public class Radar extends Subsystem {
                 : Double.POSITIVE_INFINITY;
 
         boolean valid = Double.isFinite(velocity)
-                && pitch < FieldConstants.MAX_HOOD_ANGLE
+                && pitch < RobotConstants.MAX_HOOD_ANGLE
                 && passesInFrontOfCylinder(launchPos, targetPos, h, cylStart, slopeM, C);
 
         return new ShotSolution(velocity, pitch, yaw, valid);

@@ -41,7 +41,7 @@ public class Shooter extends Subsystem {
         super(robot);
 
         shooter = context.motorEx("shooter");
-        shooter.setDirection(DcMotorSimple.Direction.FORWARD);
+        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         voltageSensor = new CachingVoltageSensor(context.hardwareMap());

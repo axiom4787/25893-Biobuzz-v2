@@ -12,8 +12,8 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 public class Hood extends Subsystem {
     private final CachingServo hood;
 
-    public static final double UP_POSITION = 1;
-    public static final double DOWN_POSITION = 0.27;
+    public static final double UP_POSITION = 0.03;
+    public static final double DOWN_POSITION = 0.666;
 
     public enum State {
         RADAR, // Use Radar to determine the hood angle

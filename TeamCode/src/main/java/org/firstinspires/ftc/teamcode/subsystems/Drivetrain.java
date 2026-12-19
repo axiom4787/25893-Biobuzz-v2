@@ -16,6 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -60,9 +61,9 @@ public class Drivetrain extends Subsystem {
         Pose robotPose = pose();
         double heading = robotPose.heading();
         return new Position(DistanceUnit.INCH,
-                robotPose.x() + FieldConstants.TURRET_FORWARD_OFFSET * Math.cos(heading),
-                robotPose.y() + FieldConstants.TURRET_FORWARD_OFFSET * Math.sin(heading),
-                FieldConstants.BALL_LAUNCH_HEIGHT,
+                robotPose.x() + RobotConstants.TURRET_FORWARD_OFFSET * Math.cos(heading),
+                robotPose.y() + RobotConstants.TURRET_FORWARD_OFFSET * Math.sin(heading),
+                RobotConstants.BALL_LAUNCH_HEIGHT,
                 0);
     }
 

@@ -8,6 +8,7 @@ import com.pedropathing.utils.Angle;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
+import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -34,13 +35,13 @@ public class SOTM extends Subsystem {
     public static double TPSFromLaunchVel(double velInS) {
         // multiply vel by 2 since angular vel will be 2x ball velocity
         // bc ball rolling against hood makes it move at half the wheel's surface speed
-        double angVelRadS = (2.0 * velInS) / (FieldConstants.FLYWHEEL_RADIUS * EFFICIENCY_FACTOR);
-        return Math.min(angVelRadS * RADS_TO_TPS, FieldConstants.MAX_SAFE_SHOOTER_TPS);
+        double angVelRadS = (2.0 * velInS) / (RobotConstants.FLYWHEEL_RADIUS * EFFICIENCY_FACTOR);
+        return Math.min(angVelRadS * RADS_TO_TPS, RobotConstants.MAX_SAFE_SHOOTER_TPS);
     }
 
     public static double HoodPosFromAngle(double launchAngle) {
-        return (FieldConstants.MAX_HOOD_ANGLE - launchAngle)
-                / (FieldConstants.MAX_HOOD_ANGLE - FieldConstants.MIN_HOOD_ANGLE);
+        return (RobotConstants.MAX_HOOD_ANGLE - launchAngle)
+                / (RobotConstants.MAX_HOOD_ANGLE - RobotConstants.MIN_HOOD_ANGLE);
     }
 
     public static final double g = 386.09; // gravity, inches/sec/sec
@@ -64,15 +65,15 @@ public class SOTM extends Subsystem {
         double futureRobotY = robotPose.y() + robotVel.vy * SYSTEM_LATENCY_SEC;
 
         // tangential velocity of the turret at future heading when ball is released
-        double vRotFieldX = -omega * FieldConstants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
-        double vRotFieldY = omega * FieldConstants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
+        double vRotFieldX = -omega * RobotConstants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
+        double vRotFieldY = omega * RobotConstants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
 
         // combined robot velocity + turret tangential velocity at launch time = ultimate butter chicken order
         double turretVelX = robotVel.vx + vRotFieldX;
         double turretVelY = robotVel.vy + vRotFieldY;
 
-        double futureTurretX = futureRobotX + FieldConstants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
-        double futureTurretY = futureRobotY + FieldConstants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
+        double futureTurretX = futureRobotX + RobotConstants.TURRET_FORWARD_OFFSET * Math.cos(futureHeading);
+        double futureTurretY = futureRobotY + RobotConstants.TURRET_FORWARD_OFFSET * Math.sin(futureHeading);
 
         Position targetPos = robot.drivetrain.getGoalPos();
 
@@ -91,8 +92,8 @@ public class SOTM extends Subsystem {
         double hoodAngle = Math.atan2(launchVelZ, launchVelXY);
 
         // Hood can only aim so high/low, we may need to compensate with extra velocity at max/min angle
-        if (hoodAngle > FieldConstants.MAX_HOOD_ANGLE) {
-            hoodAngle = FieldConstants.MAX_HOOD_ANGLE;
+        if (hoodAngle > RobotConstants.MAX_HOOD_ANGLE) {
+            hoodAngle = RobotConstants.MAX_HOOD_ANGLE;
 
             double dh = Math.hypot(dx, dy); // horizontal dist from robot -> target
 
@@ -104,13 +105,13 @@ public class SOTM extends Subsystem {
 //            double effectiveDx = dx * scale;
 //            double effectiveDy = dy * scale;
 
-            timeOfFlight = Math.sqrt(2*(dhClamped*Math.tan(FieldConstants.MAX_HOOD_ANGLE)-dz)/g); // works on my machine
+            timeOfFlight = Math.sqrt(2*(dhClamped*Math.tan(RobotConstants.MAX_HOOD_ANGLE)-dz)/g); // works on my machine
 
             // recalc velocities using new TOF + turret velocity
             launchVelX = dx/timeOfFlight - turretVelX;
             launchVelY = dy/timeOfFlight - turretVelY;
             launchVelXY = Math.hypot(launchVelX, launchVelY);
-            launchVelZ = launchVelXY*Math.tan(FieldConstants.MAX_HOOD_ANGLE);
+            launchVelZ = launchVelXY*Math.tan(RobotConstants.MAX_HOOD_ANGLE);
         }
 
         this.launchVel3D = Math.hypot(launchVelXY, launchVelZ);
@@ -127,7 +128,7 @@ public class SOTM extends Subsystem {
         double robotSpeed = robotVel.toVector2D().magnitude();
         double dynamicMinDistance = FieldConstants.MIN_HORIZONTAL_FROM_GOAL + 0.08 * robotSpeed;
         double dhReal = Math.hypot(dx, dy);
-        this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < FieldConstants.MAX_SAFE_SHOOTER_TPS);
+        this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < RobotConstants.MAX_SAFE_SHOOTER_TPS);
 
 
         context.log("Shooter Commanded Vel", launchVel3D);

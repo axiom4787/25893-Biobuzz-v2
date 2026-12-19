@@ -49,7 +49,7 @@ public class Turret extends Subsystem {
     private final Controller turnControllerVelocity = Controller.proportionalFeedforward(0.075);
 
     private static final double CCW_LIMIT_RAD = Math.toRadians(90);
-    private static final double CW_LIMIT_RAD = Math.toRadians(-145);
+    private static final double CW_LIMIT_RAD = Math.toRadians(-180);
     private static final double ENCODER_TICKS_PER_TURRET_ROTATION;
 
     static {

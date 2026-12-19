@@ -135,28 +135,23 @@ public class FieldConstants {
             GOAL_CENTER_X, LEFT_GOAL_LIP_Y, TARGET_HEIGHT, 0);
 
     // turret constraints
-    public static final double MAX_SAFE_SHOOTER_TPS = 2200;
-    public static final double FLYWHEEL_RADIUS = 1.89;
-    public static final double TURRET_FORWARD_OFFSET = -0.762; // the cad does not lie
-    public static final double BALL_LAUNCH_HEIGHT = 11.36; // top of turret-ish, inches
-    public static final double MAX_HOOD_ANGLE = Math.toRadians(65); // radians
-    public static final double MIN_HOOD_ANGLE = Math.toRadians(17.5); // radians, just for ref
-    public static final double GOAL_ABOVE_TURRET = TARGET_HEIGHT - BALL_LAUNCH_HEIGHT;
+    public static final double GOAL_ABOVE_TURRET = TARGET_HEIGHT - RobotConstants.BALL_LAUNCH_HEIGHT;
     public static final double MIN_HORIZONTAL_FROM_GOAL = 30.5; // calculated with desmos I promise
-//    public static final double RIGHT_SCORING_ZONE_BOUND
-//            = RIGHT_GOAL_LIP_Y - MIN_HORIZONTAL_FROM_GOAL;
-//    public static final double LEFT_SCORING_ZONE_BOUND = FIELD_WIDTH - RIGHT_SCORING_ZONE_BOUND;
 
     public static final PolygonZone RIGHT_SCORING_ZONE = new PolygonZone(
             new Point(0, 0),
             new Point(FIELD_WIDTH, 0),
-            new Point(FIELD_WIDTH, RIGHT_GOAL_LIP_Y),
-            new Point(0, RIGHT_GOAL_LIP_Y)
+            new Point(FIELD_WIDTH, 20),
+            new Point(FIELD_WIDTH - 31, 39),
+            new Point(31, 39),
+            new Point(0, 20)
     );
     public static final PolygonZone LEFT_SCORING_ZONE = new PolygonZone(
             new Point(0, FIELD_WIDTH),
             new Point(FIELD_WIDTH, FIELD_WIDTH),
-            new Point(FIELD_WIDTH, LEFT_GOAL_LIP_Y),
-            new Point(0, LEFT_GOAL_LIP_Y)
+            new Point(FIELD_WIDTH, FIELD_WIDTH - 20),
+            new Point(FIELD_WIDTH - 31, FIELD_WIDTH - 39),
+            new Point(31, FIELD_WIDTH - 39),
+            new Point(0, FIELD_WIDTH - 20)
     );
 }
