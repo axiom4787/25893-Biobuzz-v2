@@ -32,6 +32,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.Context;
+import org.firstinspires.ftc.teamcode.util.LoopTimer;
 import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.RobotConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
@@ -39,6 +40,7 @@ import org.firstinspires.ftc.teamcode.util.Subsystem;
 import java.util.List;
 
 import dev.anygeneric.blazeftc.BlazeDummyPlug;
+import dev.anygeneric.blazeftc.BlazeFTC;
 import dev.anygeneric.blazeftc.DummyPlugOpMode;
 import dev.anygeneric.blazeftc.Hub;
 import dev.anygeneric.blazeftc_pedro.Pedro3SingleDataLocalizer;
@@ -56,11 +58,11 @@ public class Robot {
     public final TelemetryManager telemetry;
     public final Gamepad gamepad;
 
+    public final boolean useBlaze;
+
     private final List<LynxModule> allHubs;
-    private final ElapsedTime loopTimer = new ElapsedTime();
-    public final ElapsedTime pinpointLoopTimer = new ElapsedTime();
-    public double lastLoopTimeMs = 0;
-    public double lastPinpointLoopTimeMs = 0;
+    public final LoopTimer mainLoopTimer = new LoopTimer();
+    public final LoopTimer pinpointLoopTimer = new LoopTimer();
 
     public final Drivetrain drivetrain;
     public final Intake intake;
@@ -78,7 +80,12 @@ public class Robot {
     public final List<Subsystem> subsystems;
 
     public Robot(OpMode o) {
+        this(o, false);
+    }
+
+    public Robot(OpMode o, boolean useBlaze) {
         context = new Context(o);
+        this.useBlaze = useBlaze;
 
         this.o = o;
         telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
@@ -102,11 +109,21 @@ public class Robot {
         subsystems = List.of(drivetrain, intake, transfer, blocker, descorer, radar, sotm, shooter, turret, hood, lights, limeLight);
 
         allHubs = o.hardwareMap.getAll(LynxModule.class);
-        allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
+        if (!useBlaze) allHubs.forEach((m) -> m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL));
     }
 
     public void init() {
         Scheduler.reset();
+
+        if (useBlaze) {
+            BlazeDummyPlug.initializeBlazeFTC(hardwareMap);
+            BlazeDummyPlug.engageMotorAccel(hardwareMap);
+
+            Pedro3SingleDataLocalizer.setup(drivetrain.follower(), () -> {
+                subsystems.forEach(Subsystem::onNewPinpointData);
+            });
+            BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> { subsystems.forEach(Subsystem::onNewCtrlHubBulkData); return Unit.INSTANCE; });
+        }
 
         subsystems.forEach(s -> s.init(opModeType));
     }
@@ -119,32 +136,29 @@ public class Robot {
         telemetry.update();
     }
 
-    public void applyAccelerations() {
-        Pedro3SingleDataLocalizer.setup(drivetrain.follower(), drivetrain::onNewPinpointDataAvailable);
-
-        BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> Unit.INSTANCE);
-    }
-
     public void start() {
         Scheduler.reset();
 
         subsystems.forEach(s -> s.start(opModeType));
 
-        loopTimer.reset();
+        mainLoopTimer.reset();
         pinpointLoopTimer.reset();
+
+        if (useBlaze) {
+            BlazeFTC.run(0);
+        }
     }
 
     public void periodic() {
         allHubs.forEach(LynxModule::clearBulkCache);
-        lastLoopTimeMs = loopTimer.milliseconds();
-        loopTimer.reset();
+        mainLoopTimer.update();
 
         subsystems.forEach(s -> s.periodic(opModeType));
 
         Scheduler.execute();
 
-        telemetry.addData("Misc - Last loop time (ms)", lastLoopTimeMs);
-        telemetry.addData("Misc - Last pinpoint loop time (ms)", lastPinpointLoopTimeMs);
+        telemetry.addData("Misc - Last loop time (ms)", mainLoopTimer.getLastLoopTimeMs());
+        telemetry.addData("Misc - Last pinpoint loop time (ms)", pinpointLoopTimer.getLastLoopTimeMs());
 //         telemetry.update(); // Non panels
         telemetry.update(o.telemetry); // Panels
         telemetry.update();
@@ -154,20 +168,22 @@ public class Robot {
         subsystems.forEach(s -> s.stop(opModeType));
 
         Scheduler.reset();
+
+        if (useBlaze) {
+            BlazeDummyPlug.closeBlazeFTC();
+        }
     }
 
 
-
-    /// Shoot all possessed game elements.
+    /// Shoot all possessed game elements (with slow intake + transfer).
     /// Runs for a configured amount of time.
-    public Command shootAll() {
-        return shootAll(0);
-    }
-
     public Command shootAllSlow() {
         return shootAllSlow(0);
     }
 
+
+    /// Shoot all possessed game elements (with slow intake + transfer).
+    /// Runs for a configured amount of time + `additionalShootTime`.
     public Command shootAllSlow(double additionalShootTime) {
         return sequential(
                 blocker.unblock(),
@@ -181,6 +197,11 @@ public class Robot {
     }
 
 
+    /// Shoot all possessed game elements.
+    /// Runs for a configured amount of time.
+    public Command shootAll() {
+        return shootAll(0);
+    }
 
     /// Shoot all possessed game elements.
     /// Runs for a configured amount of time + `additionalShootTime`.
@@ -256,6 +277,7 @@ public class Robot {
 
 
     /// Collect pollen from flowers by lowering the descorer and running the intake.
+    /// Runs until interrupted.
     public Command collectFlower() {
         return new CommandBuilder()
                 .setStart(() -> Scheduler.schedule(
@@ -275,7 +297,8 @@ public class Robot {
     }
 
 
-    /// Lower the flower arm
+    /// Lower the flower arm.
+    /// Runs until interrupted.
     public Command lowerFlowerArm() {
         return new CommandBuilder()
                 .setStart(() -> Scheduler.schedule(
@@ -290,14 +313,15 @@ public class Robot {
     }
 
 
-    /// Disable the robot
+    /// Disable the robot.
     public Command disable() {
         return instant(() -> Scheduler.schedule(
                 intake.idle(),
                 transfer.idle(),
                 turret.setState(Turret.State.DISABLED),
                 shooter.setState(Shooter.State.DISABLED),
-                instant(() -> drivetrain.follower().stop())
+                instant(() -> drivetrain.follower().stop()),
+                instant(o::requestOpModeStop)
         )).setPriority(25893).requiring(intake, transfer, blocker, descorer, turret, shooter, drivetrain);
     }
 

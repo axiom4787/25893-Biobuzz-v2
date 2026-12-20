@@ -26,4 +26,12 @@ public class Subsystem {
 
     /// Called once when an opmode stops
     public void stop(OpModeType opModeType) {}
+
+    /// When new data is available from the control hub. This only runs if blaze
+    /// is enabled. Subsystems should make sure that they function without blaze
+    public void onNewCtrlHubBulkData() {}
+
+    /// When new pinpoint data is available. This only runs if blaze is enabled.
+    /// Subsystems should make sure that they function without blaze.
+    public void onNewPinpointData() {}
 }

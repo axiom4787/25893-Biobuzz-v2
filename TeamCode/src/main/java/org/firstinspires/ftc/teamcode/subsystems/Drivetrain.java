@@ -98,10 +98,9 @@ public class Drivetrain extends Subsystem {
         return follower;
     }
 
-
-    public void onNewPinpointDataAvailable() {
-        r.lastPinpointLoopTimeMs = r.pinpointLoopTimer.milliseconds();
-        r.pinpointLoopTimer.reset();
+    @Override
+    public void onNewPinpointData() {
+        robot.pinpointLoopTimer.update();
 
         if (poseToSet != null) {
             follower.setPose(poseToSet);
@@ -123,7 +122,7 @@ public class Drivetrain extends Subsystem {
     @Override
     @SuppressLint("DefaultLocale")
     public void periodic(OpModeType opModeType) {
-        follower.update();
+        if (!robot.useBlaze) follower.update();
 
         context.log("Drivetrain:");
         context.log(

@@ -11,9 +11,11 @@ public abstract class RobotOpMode extends OpMode {
 
     public abstract OpModeType opModeType();
 
+    public boolean useBlaze() { return false; }
+
     @Override
     public void init() {
-        robot = new Robot(this);
+        robot = new Robot(this, useBlaze());
         robot.opModeType = opModeType();
         robot.init();
     }
