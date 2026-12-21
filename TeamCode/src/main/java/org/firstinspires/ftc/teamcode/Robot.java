@@ -93,6 +93,9 @@ public class Robot {
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
+        BlazeDummyPlug.initializeBlazeFTC(hardwareMap);
+        BlazeDummyPlug.engageMotorAccel(hardwareMap);
+
         drivetrain = new Drivetrain(this);
         intake = new Intake(this);
         transfer = new Transfer(this);
@@ -116,9 +119,6 @@ public class Robot {
         Scheduler.reset();
 
         if (useBlaze) {
-            BlazeDummyPlug.initializeBlazeFTC(hardwareMap);
-            BlazeDummyPlug.engageMotorAccel(hardwareMap);
-
             Pedro3SingleDataLocalizer.setup(drivetrain.follower(), () -> {
                 subsystems.forEach(Subsystem::onNewPinpointData);
             });
@@ -139,14 +139,14 @@ public class Robot {
     public void start() {
         Scheduler.reset();
 
+        if (useBlaze) {
+            BlazeFTC.run(0);
+        }
+
         subsystems.forEach(s -> s.start(opModeType));
 
         mainLoopTimer.reset();
         pinpointLoopTimer.reset();
-
-        if (useBlaze) {
-            BlazeFTC.run(0);
-        }
     }
 
     public void periodic() {
