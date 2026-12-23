@@ -158,7 +158,7 @@ public class Turret extends Subsystem {
         canAchieveTarget = unclippedTargetAngleRadians == clipped;
         clippedTargetAngleRadians = clipped;
 
-        double dtSec = robot.lastLoopTimeMs / 1000.0;
+        double dtSec = robot.mainLoopTimer.getLastLoopTimeMs() / 1000.0;
         if (dtSec > 0.001) {
             profile.setConstraints(
                     Math.toRadians(MAX_VELOCITY_DEG_PER_SEC),

@@ -16,7 +16,6 @@ import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
@@ -41,7 +40,6 @@ import java.util.List;
 
 import dev.anygeneric.blazeftc.BlazeDummyPlug;
 import dev.anygeneric.blazeftc.BlazeFTC;
-import dev.anygeneric.blazeftc.DummyPlugOpMode;
 import dev.anygeneric.blazeftc.Hub;
 import dev.anygeneric.blazeftc_pedro.Pedro3SingleDataLocalizer;
 import kotlin.Unit;
@@ -93,8 +91,10 @@ public class Robot {
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
-        BlazeDummyPlug.initializeBlazeFTC(hardwareMap);
-        BlazeDummyPlug.engageMotorAccel(hardwareMap);
+        if (useBlaze) {
+            BlazeDummyPlug.initializeBlazeFTC(hardwareMap);
+            BlazeDummyPlug.engageMotorAccel(hardwareMap);
+        }
 
         drivetrain = new Drivetrain(this);
         intake = new Intake(this);

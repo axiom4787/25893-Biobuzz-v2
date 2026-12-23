@@ -30,7 +30,7 @@ public class SOTM extends Subsystem {
 
     /**
      * @param velInS desired launch velocity, inches/sec
-     * @return RPM required to shoot at desired launch velocity
+     * @return TPS required to shoot at desired launch velocity
      */
     public static double TPSFromLaunchVel(double velInS) {
         // multiply vel by 2 since angular vel will be 2x ball velocity

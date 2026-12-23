@@ -6,8 +6,8 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.onbotjava.handlers.file.TemplateFile.OpModeType;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;

@@ -1,7 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.util;
 
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,7 +10,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
-@TeleOp(name = "Tune & SysId Turret", group = "Util")
+
+@Utility(name = "Tune & SysId Turret")
 public class TuneTurret extends LinearOpMode {
 
     private static final double ENCODER_TICKS_PER_TURRET_ROTATION;
