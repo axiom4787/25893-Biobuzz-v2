@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;
@@ -34,7 +33,7 @@ public class Hood extends Subsystem {
 
     @Override
     @SuppressWarnings("DefaultLocale")
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         switch (state) {
             case RADAR:
                 if (robot.radar.getIsValid()) {

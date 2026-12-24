@@ -8,7 +8,6 @@ import com.pedropathing.utils.Angle;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -51,7 +50,7 @@ public class SOTM extends Subsystem {
     private boolean isShotValid = false;
 
     @Override
-    public void periodic(OpModeType opModeType)
+    public void periodic()
     {
         Pose robotPose = robot.drivetrain.pose();
         Velocity robotVel = robot.drivetrain.follower().velocity();

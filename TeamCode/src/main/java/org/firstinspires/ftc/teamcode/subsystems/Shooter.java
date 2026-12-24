@@ -10,7 +10,6 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.CachingVoltageSensor;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
@@ -80,7 +79,7 @@ public class Shooter extends Subsystem {
 
     @Override
     @SuppressWarnings("DefaultLocale")
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         switch (state) {
             case DISABLED:
                 shooter.setPower(0);

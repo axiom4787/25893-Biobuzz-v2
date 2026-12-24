@@ -11,7 +11,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import java.util.List;
@@ -92,7 +91,7 @@ public class LimeLight extends Subsystem {
     public void updateRobotPoseToVisionPose() { robot.drivetrain.setPose(getVisionPose()); }
 
     @Override
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         //if (++loop % 50 != 0 || !active) return;
 
         int pipelineIndex = getPipelineByPose();

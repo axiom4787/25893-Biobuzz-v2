@@ -13,19 +13,19 @@ public class Subsystem {
         this.context = robot.context;
     }
 
-    public void init(OpModeType opModeType) {}
+    public void init() {}
 
     /// Called periodically during init
-    public void initPeriodic(OpModeType opModeType) {}
+    public void initPeriodic() {}
 
     /// Called when start is pressed
-    public void start(OpModeType opModeType) {}
+    public void start() {}
 
     /// Called periodically after start
-    public void periodic(OpModeType opModeType) {}
+    public void periodic() {}
 
     /// Called once when an opmode stops
-    public void stop(OpModeType opModeType) {}
+    public void stop() {}
 
     /// When new data is available from the control hub. This only runs if blaze
     /// is enabled. Subsystems should make sure that they function without blaze

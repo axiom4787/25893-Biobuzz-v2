@@ -17,7 +17,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 
@@ -115,13 +114,13 @@ public class Drivetrain extends Subsystem {
     }
 
     @Override
-    public void init(OpModeType opModeType) {
+    public void init() {
         pinpoint.resetPosAndIMU();
     }
 
     @Override
     @SuppressLint("DefaultLocale")
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         if (!robot.useBlaze) follower.update();
 
         context.log("Drivetrain:");

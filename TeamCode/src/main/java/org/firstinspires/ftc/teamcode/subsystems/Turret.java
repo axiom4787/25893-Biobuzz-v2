@@ -74,8 +74,8 @@ public class Turret extends Subsystem {
     }
 
     @Override
-    public void init(OpModeType opModeType) {
-        if (opModeType == OpModeType.AUTO) {
+    public void init() {
+        if (robot.opModeType == OpModeType.AUTO) {
             resetPosition();
         }
     }
@@ -130,7 +130,7 @@ public class Turret extends Subsystem {
     }
 
     @Override
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         switch (state) {
             case DISABLED:
                 turret.setPower(0);

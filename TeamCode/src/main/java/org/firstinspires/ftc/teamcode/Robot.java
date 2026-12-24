@@ -125,11 +125,11 @@ public class Robot {
             BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> { subsystems.forEach(Subsystem::onNewCtrlHubBulkData); return Unit.INSTANCE; });
         }
 
-        subsystems.forEach(s -> s.init(opModeType));
+        subsystems.forEach(s -> s.init());
     }
 
     public void initPeriodic() {
-        subsystems.forEach(s -> s.initPeriodic(opModeType));
+        subsystems.forEach(s -> s.initPeriodic());
 
         Scheduler.execute();
 
@@ -143,7 +143,7 @@ public class Robot {
             BlazeFTC.run(0);
         }
 
-        subsystems.forEach(s -> s.start(opModeType));
+        subsystems.forEach(s -> s.start());
 
         mainLoopTimer.reset();
         pinpointLoopTimer.reset();
@@ -153,7 +153,7 @@ public class Robot {
         allHubs.forEach(LynxModule::clearBulkCache);
         mainLoopTimer.update();
 
-        subsystems.forEach(s -> s.periodic(opModeType));
+        subsystems.forEach(s -> s.periodic());
 
         Scheduler.execute();
 
@@ -165,7 +165,7 @@ public class Robot {
     }
 
     public void stop() {
-        subsystems.forEach(s -> s.stop(opModeType));
+        subsystems.forEach(s -> s.stop());
 
         Scheduler.reset();
 

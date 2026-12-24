@@ -7,7 +7,6 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.util.OpModeType;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;
@@ -48,7 +47,7 @@ public class FlowerDescorer extends Subsystem {
     }
 
     @Override
-    public void periodic(OpModeType opModeType) {
+    public void periodic() {
         left.setPosition(state.pos);
         right.setPosition(state.pos);
 
