@@ -8,7 +8,7 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.Robot;
 
 
-public abstract class SimpleAutoOpMode extends RobotOpMode {
+public abstract class AutoOpMode extends RobotOpMode {
     public Robot robot;
 
     @Override

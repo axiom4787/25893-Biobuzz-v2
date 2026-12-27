@@ -14,11 +14,11 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.RobotConstants;
-import org.firstinspires.ftc.teamcode.util.SimpleAutoOpMode;
+import org.firstinspires.ftc.teamcode.util.AutoOpMode;
 
 
 @Autonomous(name = "Solo | 2-Tip | R Start | Careful", preselectTeleOp = "Teleop")
-public class SoloRightTwoTipCareful extends SimpleAutoOpMode {
+public class SoloRightTwoTipCareful extends AutoOpMode {
     @Override
     public Path startPath() {
         return Paths.StartToGarden;

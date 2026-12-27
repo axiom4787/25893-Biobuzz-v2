@@ -12,11 +12,11 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
-import org.firstinspires.ftc.teamcode.util.SimpleAutoOpMode;
+import org.firstinspires.ftc.teamcode.util.AutoOpMode;
 
 
 @Autonomous(name = "Park only | L Start", preselectTeleOp = "Teleop")
-public class LeftNoTipPark extends SimpleAutoOpMode {
+public class LeftNoTipPark extends AutoOpMode {
     public Command auto() {
         return sequential(
                 robot.follow(Paths.StartToPark),
