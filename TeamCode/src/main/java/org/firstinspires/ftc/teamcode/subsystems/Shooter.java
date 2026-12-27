@@ -6,6 +6,7 @@ import static com.pedropathing.ivy.commands.Commands.*;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -16,7 +17,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 
 public class Shooter extends Subsystem {
-    private final CachingDcMotorEx shooter;
+    private final DcMotorEx shooter;
     private final CachingVoltageSensor voltageSensor;
 
     private double targetVelocity = 0;
@@ -120,14 +121,14 @@ public class Shooter extends Subsystem {
         if (Double.isFinite(power)) {
             shooter.setPower(power > 0 ? power : 0);
         } else {
-            context.log("shooter bad :(", power);
+            robot.log("shooter bad :(", power);
         }
 
 
-        context.log("Shooter");
-        context.log("- Actual Velocity", (int) getActualVelocity());
-        context.log("- Target Velocity", (int) targetVelocity);
-        context.log("- Regression Velocity", (int) getVelocityForDistance(robot.drivetrain.getDistanceToGoal()));
-        context.log("- Velocity Error", (int) getVelocityError());
+        robot.log("Shooter");
+        robot.log("- Actual Velocity", (int) getActualVelocity());
+        robot.log("- Target Velocity", (int) targetVelocity);
+        robot.log("- Regression Velocity", (int) getVelocityForDistance(robot.drivetrain.getDistanceToGoal()));
+        robot.log("- Velocity Error", (int) getVelocityError());
     }
 }

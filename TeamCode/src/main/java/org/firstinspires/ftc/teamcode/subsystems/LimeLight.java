@@ -34,7 +34,7 @@ public class LimeLight extends Subsystem {
     public LimeLight(Robot robot) {
         super(robot);
 
-        this.limeLight = context.hardwareMap().get(Limelight3A.class, "limelight");
+        this.limeLight = context.limelight();
 
         LLStatus status = limeLight.getStatus();
 
@@ -110,15 +110,15 @@ public class LimeLight extends Subsystem {
 
 
         if (current_result == null) return;
-        context.log("== Lime Light ==");
+        robot.log("== Lime Light ==");
 
         List<LLResultTypes.FiducialResult> res = current_result.getFiducialResults();
         for (int i = 0; i < res.toArray().length; i++) {
-            context.log("Tag id ", res.get(i).getFiducialId());
-            context.log("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
-            context.log("Height", res.get(i).getTargetPoseCameraSpace().getPosition().z);
+            robot.log("Tag id ", res.get(i).getFiducialId());
+            robot.log("Pitch ", res.get(i).getTargetPoseRobotSpace().getOrientation().getPitch());
+            robot.log("Height", res.get(i).getTargetPoseCameraSpace().getPosition().z);
         }
 
-        context.log("Botpose", getVisionPose());
+        robot.log("Botpose", getVisionPose());
     }
 }

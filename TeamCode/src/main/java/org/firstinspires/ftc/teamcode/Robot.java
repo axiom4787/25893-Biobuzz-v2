@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
+import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
@@ -17,6 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerDescorer;
@@ -52,8 +54,7 @@ public class Robot {
 
     public final OpMode o;
     public final HardwareMap hardwareMap;
-//    public final Telemetry telemetry;
-    public final TelemetryManager telemetry;
+    public final Telemetry telemetry;
     public final Gamepad gamepad;
 
     public final boolean useBlaze;
@@ -86,8 +87,12 @@ public class Robot {
         this.useBlaze = useBlaze;
 
         this.o = o;
-        telemetry = PanelsTelemetry.INSTANCE.getTelemetry(); // Panels
-//        telemetry = o.telemetry; // Non panels
+
+        telemetry = new JoinedTelemetry(
+                o.telemetry,
+                PanelsTelemetry.INSTANCE.getFtcTelemetry()
+        );
+
         hardwareMap = o.hardwareMap;
         gamepad = o.gamepad1;
 
@@ -125,11 +130,11 @@ public class Robot {
             BlazeDummyPlug.engageBulkReadAcceleration(hardwareMap, Hub.CtrlHub, 1, () -> { subsystems.forEach(Subsystem::onNewCtrlHubBulkData); return Unit.INSTANCE; });
         }
 
-        subsystems.forEach(s -> s.init());
+        subsystems.forEach(Subsystem::init);
     }
 
     public void initPeriodic() {
-        subsystems.forEach(s -> s.initPeriodic());
+        subsystems.forEach(Subsystem::initPeriodic);
 
         Scheduler.execute();
 
@@ -143,7 +148,7 @@ public class Robot {
             BlazeFTC.run(0);
         }
 
-        subsystems.forEach(s -> s.start());
+        subsystems.forEach(Subsystem::start);
 
         mainLoopTimer.reset();
         pinpointLoopTimer.reset();
@@ -153,19 +158,18 @@ public class Robot {
         allHubs.forEach(LynxModule::clearBulkCache);
         mainLoopTimer.update();
 
-        subsystems.forEach(s -> s.periodic());
+        subsystems.forEach(Subsystem::periodic);
 
         Scheduler.execute();
 
         telemetry.addData("Misc - Last loop time (ms)", mainLoopTimer.getLastLoopTimeMs());
         telemetry.addData("Misc - Last pinpoint loop time (ms)", pinpointLoopTimer.getLastLoopTimeMs());
-//         telemetry.update(); // Non panels
-        telemetry.update(o.telemetry); // Panels
+
         telemetry.update();
     }
 
     public void stop() {
-        subsystems.forEach(s -> s.stop());
+        subsystems.forEach(Subsystem::stop);
 
         Scheduler.reset();
 
@@ -329,5 +333,17 @@ public class Robot {
     /// Follow a path
     public Command follow(Path path) {
         return PedroCommands.follow(drivetrain.follower(), path);
+    }
+
+    public void log(String line) {
+        telemetry.addLine(line);
+    }
+
+    public void log(String key, Object value) {
+        telemetry.addData(key, value);
+    }
+
+    public void log(String key, String format, Object... args) {
+        telemetry.addData(key, format, args);
     }
 }

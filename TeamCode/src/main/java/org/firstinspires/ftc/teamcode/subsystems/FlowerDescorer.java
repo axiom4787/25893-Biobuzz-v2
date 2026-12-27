@@ -13,7 +13,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 
 public class FlowerDescorer extends Subsystem {
-    private final CachingServo left, right;
+    private final Servo left, right;
 
     private enum State {
         STOWED(0.0), DEPLOYED(0.475);
@@ -51,6 +51,6 @@ public class FlowerDescorer extends Subsystem {
         left.setPosition(state.pos);
         right.setPosition(state.pos);
 
-        context.log("Flower Descorer - State", state);
+        robot.log("Flower Descorer - State", state);
     }
 }

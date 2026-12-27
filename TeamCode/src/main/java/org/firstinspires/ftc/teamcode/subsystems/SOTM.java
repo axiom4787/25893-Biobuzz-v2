@@ -130,8 +130,8 @@ public class SOTM extends Subsystem {
         this.isShotValid = (dhReal >= dynamicMinDistance) && (this.flywheelTPS < FieldConstants.MAX_SAFE_SHOOTER_TPS);
 
 
-        context.log("Shooter Commanded Vel", launchVel3D);
-        context.log("SOTM - Shot Valid", isShotValid);
+        robot.log("Shooter Commanded Vel", launchVel3D);
+        robot.log("SOTM - Shot Valid", isShotValid);
     }
 
     public boolean isShotValid() {

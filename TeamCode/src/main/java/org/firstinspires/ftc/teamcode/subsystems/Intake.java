@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -13,7 +14,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
 
 
 public class Intake extends Subsystem {
-    private final CachingDcMotor intake;
+    private final DcMotor intake;
 
     private enum State {
         IN(1), OUT(-1), IDLE(0), SLOW(0.85);
@@ -53,6 +54,6 @@ public class Intake extends Subsystem {
     public void periodic() {
         intake.setPower(state.power);
 
-        context.log("Intake - State", state);
+        robot.log("Intake - State", state);
     }
 }

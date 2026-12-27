@@ -1,12 +1,18 @@
 package org.firstinspires.ftc.teamcode.util;
 
 
+import com.pedropathing.follower.Follower;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
+import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingCRServo;
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
@@ -23,19 +29,6 @@ public class Context {
 
         voltageSensor = new CachingVoltageSensor(opMode.hardwareMap);
     }
-
-    public void log(String line) {
-        opMode.telemetry.addLine(line);
-    }
-
-    public void log(String key, Object value) {
-        opMode.telemetry.addData(key, value);
-    }
-
-    public void log(String key, String format, Object... args) {
-        opMode.telemetry.addData(key, format, args);
-    }
-
 
     /// Create a new DcMotor with specified name
     public CachingDcMotor motor(String name) {
@@ -64,5 +57,21 @@ public class Context {
 
     public HardwareMap hardwareMap() {
         return opMode.hardwareMap;
+    }
+
+    public GoBildaPinpointDriver pinpoint() {
+        return opMode.hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+    }
+
+    public Follower createFollower() {
+        return PedroConstants.create(opMode.hardwareMap);
+    }
+
+    public GoBildaPrismDriver prismDriver() {
+        return opMode.hardwareMap.get(GoBildaPrismDriver.class, "lights");
+    }
+
+    public Limelight3A limelight() {
+        return opMode.hardwareMap.get(Limelight3A.class, "limelight");
     }
 }

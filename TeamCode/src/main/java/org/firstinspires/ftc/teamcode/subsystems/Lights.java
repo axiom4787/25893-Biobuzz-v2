@@ -37,7 +37,7 @@ public class Lights extends Subsystem {
     public Lights(Robot robot) {
         super(robot);
 
-        lights = context.hardwareMap().get(GoBildaPrismDriver.class, "lights");
+        lights = context.prismDriver();
         lights.setStripLength(24);
     }
 
@@ -94,6 +94,6 @@ public class Lights extends Subsystem {
                 break;
         }
 
-        context.log("Lights - State", state);
+        robot.log("Lights - State", state);
     }
 }

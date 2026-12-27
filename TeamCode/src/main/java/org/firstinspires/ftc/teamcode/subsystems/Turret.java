@@ -7,6 +7,7 @@ import com.pedropathing.controllers.Controller;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Angle;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.Range;
 
@@ -20,7 +21,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 
 public class Turret extends Subsystem {
-    private final CachingDcMotorEx turret;
+    private final DcMotorEx turret;
 
     private static double turretZeroOffsetTicks = 0;
 
@@ -189,16 +190,16 @@ public class Turret extends Subsystem {
         double profilePosDeg = Math.toDegrees(profile.getPosition());
         double profileVelDeg = Math.toDegrees(profile.getVelocity());
 
-        context.log("Turret:");
-        context.log("- Angle (actual)", actualAngleDeg);
-        context.log("- Angle (target)", targetAngleDeg);
-        context.log("- Angle (profile pos)", profilePosDeg);
-        context.log("- Profile vel (deg/s)", profileVelDeg);
-        context.log("- Angle (error)", angleErrorDeg);
-        context.log("- Turret power", turret.getPower());
-        context.log("- Current position (ticks)", getTurretTicks());
-        context.log("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
-        context.log("- State", state);
+        robot.log("Turret:");
+        robot.log("- Angle (actual)", actualAngleDeg);
+        robot.log("- Angle (target)", targetAngleDeg);
+        robot.log("- Angle (profile pos)", profilePosDeg);
+        robot.log("- Profile vel (deg/s)", profileVelDeg);
+        robot.log("- Angle (error)", angleErrorDeg);
+        robot.log("- Turret power", turret.getPower());
+        robot.log("- Current position (ticks)", getTurretTicks());
+        robot.log("- Unclipped", Math.toDegrees(unclippedTargetAngleRadians));
+        robot.log("- State", state);
     }
 
     public void adjustZeroPosition(double offsetDegrees) {

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -10,7 +11,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 
 public class Hood extends Subsystem {
-    private final CachingServo hood;
+    private final Servo hood;
 
     public static final double UP_POSITION = 1;
     public static final double DOWN_POSITION = 0.27;
@@ -53,6 +54,6 @@ public class Hood extends Subsystem {
                 break;
         }
 
-        context.log("Hood - Position", String.format("%1.2f", percentPos));
+        robot.log("Hood - Position", String.format("%1.2f", percentPos));
     }
 }

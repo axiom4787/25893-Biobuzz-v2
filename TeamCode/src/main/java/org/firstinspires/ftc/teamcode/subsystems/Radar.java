@@ -267,7 +267,7 @@ public class Radar extends Subsystem {
         turretAngleRad = s.getTurretAngle(robot.drivetrain.pose().heading());
         isValid = s.isValid;
 
-        context.log("Radar - Shot Valid", isValid);
+        robot.log("Radar - Shot Valid", isValid);
     }
 
     public double getFlywheelTPS() {

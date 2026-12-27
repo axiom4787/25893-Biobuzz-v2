@@ -15,7 +15,6 @@ import com.skeletonarmy.marrow.zones.Point;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.util.FieldConstants;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
 
@@ -32,8 +31,8 @@ public class Drivetrain extends Subsystem {
     public Drivetrain(Robot robot) {
         super(robot);
 
-        follower = PedroConstants.create(context.hardwareMap());
-        pinpoint = context.hardwareMap().get(GoBildaPinpointDriver.class, "pinpoint");
+        follower = context.createFollower();
+        pinpoint = context.pinpoint();
     }
 
     public void drive(DrivePowers powers, boolean hold) {
@@ -123,8 +122,8 @@ public class Drivetrain extends Subsystem {
     public void periodic() {
         if (!robot.useBlaze) follower.update();
 
-        context.log("Drivetrain:");
-        context.log(
+        robot.log("Drivetrain:");
+        robot.log(
                 "- Position",
                 String.format(
                         "X=%3.2f, Y=%3.2f, H=%5.2f°",
@@ -133,7 +132,7 @@ public class Drivetrain extends Subsystem {
                         Math.toDegrees(pose().heading())
                 )
         );
-        context.log(
+        robot.log(
                 "- Velocity",
                 String.format(
                         "X=%2.2f, Y=%2.2f, H=%3.2f",
@@ -142,7 +141,7 @@ public class Drivetrain extends Subsystem {
                         follower.velocity().omega
                 )
         );
-        context.log("- Distance to goal", getDistanceToGoal());
-        context.log("- Follower state", follower.mode());
+        robot.log("- Distance to goal", getDistanceToGoal());
+        robot.log("- Follower state", follower.mode());
     }
 }

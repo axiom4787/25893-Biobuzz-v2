@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.util.Subsystem;
@@ -12,7 +13,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 
 public class Blocker extends Subsystem {
-    private final CachingServo blocker;
+    private final Servo blocker;
 
     public Blocker(Robot robot) {
         super(robot);
@@ -49,6 +50,6 @@ public class Blocker extends Subsystem {
     public void periodic() {
         blocker.setPosition(state.pos);
 
-        context.log("Blocker - State", state);
+        robot.log("Blocker - State", state);
     }
 }
